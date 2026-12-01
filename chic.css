@@ -1,0 +1,81 @@
+/* chic editorial version: big photos with type on top */
+.hero::before,.hero::after{display:none}
+.photo-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--tealx);color:#fff;padding:0;overflow:hidden}
+.photo-hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.photo-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,29,24,0) 25%,rgba(43,29,24,.55) 52%,rgba(43,29,24,.95) 78%)}
+.photo-hero .wrap{position:relative;z-index:1;padding:46vh 20px 52px;width:100%}
+.photo-hero .menorah{height:84px;margin-bottom:14px}
+.photo-hero .candle{width:12px;height:40px}.photo-hero .candle.shamash{height:54px}
+.photo-hero .candle.shamash{--c:var(--ylw)}
+.photo-hero h1{color:var(--ylw);transform:none;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.photo-hero h1 .o{color:var(--ylw)}
+.photo-hero .song{color:var(--red)}
+.photo-hero .kicker{background:var(--ylw);color:var(--deep)}
+.photo-hero .lead{color:#F6EBDD}
+.photo-hero .tree{background:var(--red);color:var(--deep);box-shadow:3px 3px 0 var(--ylw)}
+.photo-hero .facts span{background:rgba(255,255,255,.06);border-color:var(--ylw);color:var(--ylw)}
+.photo-hero .facts span:nth-child(3){background:var(--ylw);color:var(--deep)}
+.photo-hero .under{color:#D9C9BC}
+.photo-hero .btn{background:var(--red);color:var(--deep);border-color:var(--red);box-shadow:5px 5px 0 var(--ylw)}
+.photo-hero .btn:hover{box-shadow:3px 3px 0 var(--ylw)}
+@media (min-width:900px){
+  .photo-hero{align-items:center;text-align:right}
+  .photo-hero .bg{left:0;right:auto;width:58%;object-position:50% 18%}
+  .photo-hero .shade{background:linear-gradient(to left,var(--tealx) 0,var(--tealx) 42%,rgba(43,29,24,0) 70%)}
+  .photo-hero .wrap{max-width:600px;margin:0 7vw 0 0;padding:80px 0}
+  .photo-hero .menorah,.photo-hero .facts{justify-content:flex-start}
+  .photo-hero .menorah{margin-right:0}
+}
+
+/* split sections with photos */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;max-width:1040px}
+.split.rev{grid-template-columns:.9fr 1.1fr}
+.split figure{margin:0}
+.split figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+section.quiet figure img{object-position:50% 30%;box-shadow:10px 10px 0 var(--red)}
+section.choice figure img{object-position:50% 20%;box-shadow:-10px 10px 0 var(--ylw)}
+.choice .panel{box-shadow:none;border:0;background:transparent;padding:0}
+.choice .panel h2{font-size:clamp(32px,6vw,46px)}
+
+/* final with photo */
+.photo-final{position:relative;overflow:hidden;padding:120px 0}
+.photo-final .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.photo-final .shade{position:absolute;inset:0;background:rgba(43,29,24,.72)}
+.photo-final .wrap{position:relative;z-index:1}
+.photo-final .menorah{display:none}
+
+@media (max-width:899px){
+  .split,.split.rev{grid-template-columns:1fr;gap:28px}
+  .split.rev figure{order:2}
+  .split figure img{aspect-ratio:1/1}
+}
+
+/* fixes */
+@media (max-width:899px){
+  .photo-hero .menorah{display:none}
+  .photo-hero .wrap{padding-top:58vh}
+  .photo-final .bg{object-position:50% 30%}
+}
+@media (min-width:900px){
+  .photo-final{padding:0;min-height:640px;display:flex;align-items:center;text-align:right}
+  .photo-final .bg{left:0;right:auto;width:50%;object-position:50% 30%}
+  .photo-final .shade{background:linear-gradient(to left,var(--tealx) 0,var(--tealx) 46%,rgba(43,29,24,0) 72%)}
+  .photo-final .wrap{max-width:560px;margin:0 7vw 0 0;padding:80px 0}
+}
+
+/* mood photos */
+.photo-hero .menorah{display:none}
+.photo-hero .bg{object-position:50% 50%}
+@media (min-width:900px){.photo-hero .bg{object-position:40% 50%}}
+section.quiet figure img{object-position:60% 50%}
+section.choice figure img{object-position:35% 50%}
+.photo-final .bg{object-position:50% 50%}
+@media (max-width:899px){.photo-hero .wrap{padding-top:40vh}}
+
+/* her mood photos */
+.photo-hero .bg{object-position:50% 35%}
+.photo-hero .shade{background:linear-gradient(180deg,rgba(43,29,24,0) 20%,rgba(43,29,24,.5) 48%,rgba(43,29,24,.93) 75%)}
+@media (min-width:900px){.photo-hero .bg{object-position:50% 40%}.photo-hero .shade{background:linear-gradient(to left,var(--tealx) 0,var(--tealx) 42%,rgba(43,29,24,0) 72%)}}
+section.quiet figure img{object-position:50% 40%}
+section.choice figure img{object-position:50% 40%}
+.photo-final .bg{object-position:50% 50%}

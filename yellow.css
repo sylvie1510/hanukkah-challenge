@@ -1,0 +1,140 @@
+/* trial palette: "Nice together" — tomato red / pastel mint / peach / cream */
+:root{
+  --bg:#FFF3E2; --ink:#5A0E05; --soft:#8A4A3C;
+  --red:#C4200C; --deep:#7E1206; --mint:#DCFEB2; --peach:#EBA88A; --tan:#E9D0AA; --blush:#F4B3B0;
+  --orange:var(--red); --yellow:var(--mint); --pink:var(--blush); --teal:var(--deep); --blue:var(--red);
+  --flame:#FFD86B; --line:#EED9C2;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.12;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h2{color:var(--red)}
+
+.hero{background:var(--bg);color:var(--ink)}
+.hero::before{background:var(--mint);opacity:.7}
+.hero::after{background:var(--peach);opacity:.45}
+.hero h1{color:var(--red);transform:rotate(-2deg)}
+.hero h1 .o{color:var(--deep);font-size:1.08em}
+.hero .song{color:var(--red)}
+.hero .kicker{background:var(--deep);color:var(--mint)}
+.hero .lead{color:var(--ink)}
+.hero .tree{background:var(--mint);color:var(--deep);box-shadow:3px 3px 0 var(--red)}
+.hero .facts span{background:#fff;border-color:var(--deep);color:var(--deep)}
+.hero .facts span:nth-child(3){background:var(--mint)}
+.hero .under{color:var(--soft)}
+.btn{background:var(--red);color:#fff;border-color:var(--deep);box-shadow:5px 5px 0 var(--deep)}
+.hero .btn:hover{box-shadow:3px 3px 0 var(--deep)}
+
+.candle:nth-child(1),.candle:nth-child(6){--c:var(--mint)}
+.candle:nth-child(2),.candle:nth-child(7){--c:var(--peach)}
+.candle:nth-child(3),.candle:nth-child(8){--c:var(--tan)}
+.candle:nth-child(4),.candle:nth-child(9){--c:var(--blush)}
+.candle.shamash{--c:var(--red)}
+.candle:nth-child(1),.candle:nth-child(6){--c:var(--red)}
+.candle:nth-child(3),.candle:nth-child(8){--c:var(--deep)}
+
+.marquee{background:var(--deep);color:var(--mint)}
+.marquee i{color:var(--peach)}
+
+.big{color:var(--ink)}
+.big .o{color:var(--red)}
+.hl{background:linear-gradient(transparent 58%,var(--mint) 58%)}
+.panel{background:var(--mint);border-color:var(--deep);box-shadow:8px 8px 0 var(--red)}
+.panel h2{color:var(--deep)}
+
+.part{color:var(--ink)}
+.part:nth-child(1){background:var(--peach)}
+.part:nth-child(2){background:var(--mint)}
+.part:nth-child(3){background:var(--tan)}
+
+.fit ul{border-color:var(--deep)}
+.fit li::before{background:var(--red)}
+.fit .no li::before{background:var(--soft)}
+
+.me img{box-shadow:8px 8px 0 var(--mint);border-color:var(--deep)}
+details{border-color:var(--deep)}
+summary::after{background:var(--mint)}
+
+.final{background:var(--mint);color:var(--ink)}
+.final .song{color:var(--red)}
+.final h2{color:var(--deep)}
+.final .btn{background:var(--red);color:#fff;border-color:var(--deep);box-shadow:5px 5px 0 var(--deep)}
+.final .under{color:var(--soft)}
+
+/* yellow-type version: dark teal hero + footer, yellow lettering */
+:root{--ylw:#EEF26B; --tealx:#24403C}
+.hero{background:var(--tealx);color:#fff}
+.hero::before{background:var(--ylw);opacity:.10}
+.hero::after{background:var(--peach);opacity:.18}
+.hero h1,.hero h1 .o{color:var(--ylw)}
+.hero .song{color:var(--ylw);opacity:.9}
+.hero .kicker{background:var(--ylw);color:var(--tealx)}
+.hero .lead{color:#EAF0E6}
+.hero .tree{background:var(--red);color:var(--ylw);box-shadow:3px 3px 0 var(--ylw)}
+.hero .facts span{background:transparent;border-color:var(--ylw);color:var(--ylw)}
+.hero .facts span:nth-child(3){background:var(--ylw);color:var(--tealx)}
+.hero .under{color:#B9C9C2}
+.hero .btn{background:var(--ylw);color:var(--tealx);border-color:var(--ylw);box-shadow:5px 5px 0 var(--red)}
+.hero .btn:hover{box-shadow:3px 3px 0 var(--red)}
+.hero .candle.shamash{--c:var(--ylw)}
+.hero .candle:nth-child(3),.hero .candle:nth-child(8){--c:var(--ylw)}
+.marquee{background:var(--ylw);color:var(--tealx)}
+.marquee i{color:var(--red)}
+.hl{background:linear-gradient(transparent 55%,var(--ylw) 55%)}
+.panel{box-shadow:8px 8px 0 var(--ylw);border-color:var(--tealx)}
+.part:nth-child(2){background:var(--ylw)}
+.me img{box-shadow:8px 8px 0 var(--ylw)}
+summary::after{background:var(--ylw)}
+.final{background:var(--tealx);color:#fff}
+.final .song{color:var(--ylw)}
+.final h2{color:var(--ylw)}
+.final .btn{background:var(--ylw);color:var(--tealx);border-color:var(--ylw);box-shadow:5px 5px 0 var(--red)}
+.final .under{color:#B9C9C2}
+.final .candle.shamash{--c:var(--ylw)}
+
+/* no green: warm dark brown instead of teal, warm yellow, mint → blush */
+:root{--ylw:#F7E35A; --tealx:#2B1D18; --mint:#F7CFC4}
+.panel{background:#FBE3DA}
+.part:nth-child(3){background:var(--tan)}
+:root{--ylw:#F8E4A0}
+
+/* bubblegum pink instead of red */
+:root{--red:#FF74B8; --pinkd:#E2489C; --deep:#2B1D18; --ink:#3A2420; --soft:#7A5A52; --blush:#FFC2DD; --peach:#FFA3CC}
+h2,.big .o,.hero h2{color:var(--pinkd)}
+.panel h2{color:var(--pinkd)}
+.panel{background:#FFE3EF}
+.hero .tree{background:var(--red);color:var(--deep);box-shadow:3px 3px 0 var(--ylw)}
+.btn{background:var(--red);color:var(--deep);border-color:var(--deep)}
+.hero .btn,.final .btn{box-shadow:5px 5px 0 var(--red)}
+.marquee i{color:var(--pinkd)}
+.fit li::before{background:var(--pinkd)}
+.part:nth-child(1){background:var(--blush)}
+
+/* light hero first, brown after */
+.hero{background:var(--bg);color:var(--ink)}
+.hero::before{background:var(--blush);opacity:.55}
+.hero::after{background:var(--ylw);opacity:.6}
+.hero h1{color:var(--deep)}
+.hero h1 .o{color:var(--pinkd)}
+.hero .song{color:var(--pinkd);opacity:1}
+.hero .kicker{background:var(--deep);color:var(--ylw)}
+.hero .lead{color:var(--ink)}
+.hero .tree{background:var(--red);color:var(--deep);box-shadow:3px 3px 0 var(--deep)}
+.hero .facts span{background:#fff;border-color:var(--deep);color:var(--deep)}
+.hero .facts span:nth-child(3){background:var(--ylw);color:var(--deep)}
+.hero .under{color:var(--soft)}
+.hero .btn{background:var(--red);color:var(--deep);border-color:var(--deep);box-shadow:5px 5px 0 var(--deep)}
+.hero .btn:hover{box-shadow:3px 3px 0 var(--deep)}
+.hero .candle.shamash{--c:var(--deep)}
+.marquee{background:var(--ylw);color:var(--deep)}
+section.quiet{background:var(--tealx);color:var(--ylw)}
+section.quiet p{color:#F3E6C9}
+section.quiet .big{color:var(--ylw)}
+section.quiet .big .o{color:var(--red)}
+
+/* pink from the Honie Studio image */
+:root{--red:#EDB8CF; --pinkd:#C46A94; --blush:#F7DCE7; --peach:#F2C6D8}
+.panel{background:#FBEAF1}
+
+/* pink a touch livelier */
+:root{--red:#F39AC3; --pinkd:#D3589A; --blush:#F9D3E4; --peach:#F5B9D4}
+.panel{background:#FCE6F0}
