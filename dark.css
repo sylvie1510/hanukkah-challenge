@@ -1,0 +1,7 @@
+/* trial: darker brown */
+:root{--brown:#3A271C; --brown-d:#24170F}
+.photo-hero .shade{background:linear-gradient(180deg,rgba(58,39,28,0) 20%,rgba(58,39,28,.6) 48%,rgba(58,39,28,.96) 75%)}
+@media (min-width:900px){.photo-hero .shade{background:linear-gradient(to left,var(--brown) 0,var(--brown) 42%,rgba(58,39,28,0) 72%)}}
+.photo-final .shade{background:rgba(58,39,28,.8)}
+@media (min-width:900px){.photo-final .shade{background:linear-gradient(to left,var(--brown) 0,var(--brown) 46%,rgba(58,39,28,0) 72%)}}
+.photo-hero .tree{background:#5E4231}

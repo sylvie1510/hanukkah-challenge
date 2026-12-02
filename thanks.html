@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="yellow.css">
 <link rel="stylesheet" href="heart.css">
 <link rel="stylesheet" href="bag.css">
+<link rel="stylesheet" href="dark.css">
 <style>
   body{min-height:100vh;display:flex;align-items:stretch;background:var(--tealx)}
   .ty{position:relative;flex:1;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
@@ -49,6 +50,9 @@
   .steps b{color:var(--wine)}
   .help{color:#DCCBBB}
   @media (min-width:900px){.ty .shade{background:linear-gradient(to left,var(--brown) 0,var(--brown) 46%,rgba(94,66,49,0) 72%)}}
+  /* darker brown */
+  .ty .shade{background:linear-gradient(180deg,rgba(58,39,28,0) 15%,rgba(58,39,28,.6) 42%,rgba(58,39,28,.96) 70%)}
+  @media (min-width:900px){.ty .shade{background:linear-gradient(to left,var(--brown) 0,var(--brown) 46%,rgba(58,39,28,0) 72%)}}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1091707738920472');fbq('track','PageView');fbq('track','Purchase',{value:8,currency:'ILS'});</script>
 </head>
