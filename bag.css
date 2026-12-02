@@ -1,0 +1,33 @@
+/* bag palette: wood brown + deep red + bright red (small) + touch of romantic pink */
+:root{
+  --brown:#5E4231; --brown-d:#3E2A1F; --wine:#781114; --bright:#E3242B; --rose:#E2A7BF;
+  --bg:#F5EEE6; --ink:#3A2419; --soft:#7A6253;
+  --tealx:var(--brown); --deep:var(--brown-d);
+  --ylw:#F5EBDD; --red:#CFB291; --pinkd:var(--wine);
+  --blush:#EEDFD0; --peach:#E2CCB2; --tan:#CFB291;
+}
+/* hero: brown */
+.photo-hero .shade{background:linear-gradient(180deg,rgba(94,66,49,0) 20%,rgba(94,66,49,.55) 48%,rgba(94,66,49,.95) 75%)}
+@media (min-width:900px){.photo-hero .shade{background:linear-gradient(to left,var(--brown) 0,var(--brown) 42%,rgba(94,66,49,0) 72%)}}
+.photo-hero .song{color:var(--rose)}
+.photo-hero .tree{background:var(--rose);color:var(--wine);box-shadow:3px 3px 0 var(--wine)}
+.photo-hero .under{color:#DCCBBB}
+/* pain section: deep red */
+section.quiet{background:var(--wine)}
+section.quiet p{color:#F2DFD6}
+section.quiet .big .o{color:var(--rose)}
+section.quiet figure img{box-shadow:10px 10px 0 var(--brown)}
+.marquee{background:var(--brown-d);color:var(--ylw)}
+.marquee i{color:var(--bright)}
+section.choice figure img{box-shadow:-10px 10px 0 var(--rose)}
+.part:nth-child(1){background:var(--blush)} .part:nth-child(2){background:var(--peach)} .part:nth-child(3){background:var(--tan)}
+.me img{box-shadow:8px 8px 0 var(--wine);border-color:var(--brown-d)}
+.fit ul,details{border-color:var(--brown)}
+/* final: brown */
+.photo-final .shade{background:rgba(94,66,49,.78)}
+@media (min-width:900px){.photo-final .shade{background:linear-gradient(to left,var(--brown) 0,var(--brown) 46%,rgba(94,66,49,0) 72%)}}
+.photo-final .song{color:var(--rose)}
+.photo-final .under{color:#DCCBBB}
+.btn,.photo-hero .btn,.photo-final .btn{box-shadow:5px 5px 0 var(--wine)}
+.photo-hero .btn:hover,.photo-final .btn:hover{box-shadow:3px 3px 0 var(--wine)}
+.photo-hero .tree{background:var(--wine);color:var(--ylw);box-shadow:3px 3px 0 var(--rose)}

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="yellow.css">
 <link rel="stylesheet" href="heart.css">
+<link rel="stylesheet" href="bag.css">
 <style>
   body{min-height:100vh;display:flex;align-items:stretch;background:var(--tealx)}
   .ty{position:relative;flex:1;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
@@ -40,6 +41,14 @@
   .steps b{color:var(--bright)}
   .help{color:#E9CFC9}
   @media (min-width:900px){.ty .shade{background:linear-gradient(to left,var(--tealx) 0,var(--tealx) 46%,rgba(120,17,20,0) 72%)}}
+  /* bag palette */
+  body{background:var(--brown)}
+  .ty .shade{background:linear-gradient(180deg,rgba(94,66,49,0) 15%,rgba(94,66,49,.6) 42%,rgba(94,66,49,.95) 70%)}
+  .wa{box-shadow:5px 5px 0 var(--wine)}
+  .wa:hover{box-shadow:3px 3px 0 var(--wine)}
+  .steps b{color:var(--wine)}
+  .help{color:#DCCBBB}
+  @media (min-width:900px){.ty .shade{background:linear-gradient(to left,var(--brown) 0,var(--brown) 46%,rgba(94,66,49,0) 72%)}}
 </style>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1091707738920472');fbq('track','PageView');fbq('track','Purchase',{value:8,currency:'ILS'});</script>
 </head>
