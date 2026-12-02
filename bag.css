@@ -31,3 +31,5 @@ section.choice figure img{box-shadow:-10px 10px 0 var(--rose)}
 .btn,.photo-hero .btn,.photo-final .btn{box-shadow:5px 5px 0 var(--wine)}
 .photo-hero .btn:hover,.photo-final .btn:hover{box-shadow:3px 3px 0 var(--wine)}
 .photo-hero .tree{background:var(--wine);color:var(--ylw);box-shadow:3px 3px 0 var(--rose)}
+.marquee{background:var(--rose);color:var(--wine)}
+.marquee i{color:var(--bright)}
