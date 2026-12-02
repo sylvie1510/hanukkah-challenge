@@ -34,3 +34,4 @@ section.choice figure img{box-shadow:-10px 10px 0 var(--rose)}
 .marquee{background:var(--rose);color:var(--wine)}
 .marquee i{color:var(--bright)}
 .photo-hero .tree{background:var(--brown-d);color:var(--ylw);box-shadow:3px 3px 0 var(--rose)}
+.me img{box-shadow:8px 8px 0 var(--rose)}
