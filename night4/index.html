@@ -77,10 +77,13 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 </style>
 <style>
 .candles i.on:nth-child(4)::before{animation-delay:1.2s}
-.flip{background:var(--blush);border:3px solid var(--bd);border-radius:18px;padding:16px 18px;margin:0 0 22px;font-size:18px;line-height:1.5}
-.flip b{display:block;font-size:15px;color:var(--soft);margin-bottom:4px}
-.flip input{font:inherit;font-weight:900;font-size:17px;border:0;border-bottom:2px dashed var(--bd);background:transparent;color:var(--ink);width:150px;padding:0 4px;text-align:center}
-.flip p+p{margin-top:8px;font-size:15px;color:var(--soft)}
+.cat{background:var(--bg);border-radius:16px;padding:12px 12px 6px;margin-bottom:12px}
+.cat h3{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px}
+.cat h3 i{font-style:normal;font-size:13px;font-weight:900;background:var(--brown);color:var(--butter);border-radius:20px;padding:1px 9px}
+.cat .own{margin-top:8px}
+.cat .list{margin-top:8px}
+.cat .list li{background:#fff}
+.cat .list li.said{background:var(--brown)}
 .list{list-style:none;margin-top:12px}
 .list li{display:flex;align-items:center;gap:10px;background:var(--blush);border-radius:14px;padding:9px 12px;margin-bottom:8px;font-size:16px;line-height:1.4}
 .list li span{flex:1}
@@ -111,19 +114,12 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
   <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
   <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 4</div></div>
   <p class="shift">פשוט תודה. <span class="hl">כלום לא מובן מאליו.</span></p>
-  <p class="intro">היום מפעילות את המוח החיובי: מחפשות בעיני הנץ שלך כל מחווה, פעולה, מעשה, אמירה או הצעה חיובית. גם את מה שנראה לך מובן מאליו.</p>
+  <p class="intro">היום את מסתכלת עליו <b>בעיניים של מאוהבת</b> ומחפשת כל מחווה שהוא עשה: בשבילך, בשביל הבית ובשביל הילדים. גם את מה שנראה לך מובן מאליו.</p>
 
-  <div class="flip">
-    <b>רגע, תהפכי את זה:</b>
-    <p>אם זה היה הפוך, היית בסדר עם זה שמבחינתו כשאת <input id="flipIn" placeholder="עושה ___" maxlength="40"> זה מובן מאליו?</p>
-    <p>כולנו משוועים לתחושה שמעריכים אותנו, רואים אותנו ומוקירים אותנו על מי שאנחנו ועל המאמצים שלנו.</p>
-  </div>
 
   <section class="step" id="s1">
-    <div class="sh"><div class="n">1</div><div><h2>עיני הנץ</h2><p>כל דבר טוב שהוא עושה היום, קטן ככל שיהיה. רשמי אותו כאן.</p></div></div>
-    <div class="own"><input id="addIn" placeholder="הוא..." maxlength="120"><button id="addBtn" type="button">+ לרשימה</button></div>
-    <ul class="list" id="list"></ul>
-    <p class="empty" id="empty">עוד לא רשמת כלום. תתחילי מהדבר הכי קטן.</p>
+    <div class="sh"><div class="n">1</div><div><h2>בעיניים של מאוהבת</h2><p>כל מחווה, קטנה ככל שתהיה. רשמי אותה כאן במהלך היום.</p></div></div>
+    <div id="cats"></div>
   </section>
 
   <section class="step locked" id="s2">
@@ -163,10 +159,10 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY="night4-v1";
+const KEY="night4-v2";
 const FEARS=["שלא יעלה לו","שלא יזרוק זין פתאום","שלא יחשוב שזה פוטר אותו ממה שהוא עשה אתמול"];
-const PH=["הוא...","למשל: הכין לי קפה","למשל: שאל איך היה לי","למשל: לקח את הילדים לגינה","למשל: החזיק לי את היד"];
-const fresh=()=>({flip:"",items:[],way:null,msg:"",fears:[],extraFears:[]});
+const CATS=[["me","בשבילי","למשל: הכין לי קפה בבוקר"],["home","בשביל הבית","למשל: עשה קניות בדרך הביתה"],["kids","בשביל הילדים","למשל: הקריא להם סיפור לפני השינה"]];
+const fresh=()=>({items:[],way:null,msg:"",fears:[],extraFears:[]});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -175,9 +171,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 
 function renderList(){
-  $("list").innerHTML=st.items.map((it,i)=>`<li class="${it.said?"said":""}"><span>${esc(it.t)}</span><button type="button" class="tick" data-i="${i}">${it.said?"✓ אמרתי":"אמרתי?"}</button><button type="button" class="del" data-d="${i}" aria-label="מחיקה">×</button></li>`).join("");
-  $("empty").classList.toggle("hide",st.items.length>0);
-  $("addIn").placeholder=PH[st.items.length%PH.length];
+  $("cats").innerHTML=CATS.map(([k,name,ph])=>{
+    const its=st.items.map((it,i)=>[it,i]).filter(([it])=>(it.c||"me")===k);
+    return `<div class="cat"><h3>${name}${its.length?`<i>${its.length}</i>`:""}</h3>
+      <ul class="list">${its.map(([it,i])=>`<li class="${it.said?"said":""}"><span>${esc(it.t)}</span><button type="button" class="tick" data-i="${i}">${it.said?"✓ אמרתי":"אמרתי?"}</button><button type="button" class="del" data-d="${i}" aria-label="מחיקה">×</button></li>`).join("")}</ul>
+      <div class="own"><input data-c="${k}" placeholder="${ph}" maxlength="120"><button type="button" class="add" data-c="${k}">+ הוסיפי</button></div></div>`}).join("");
 }
 function renderWays(){
   document.querySelectorAll(".way").forEach(b=>b.classList.toggle("on",b.dataset.k===st.way));
@@ -195,17 +193,16 @@ function gate(){
   $("s4").classList.toggle("hide",said===0);
   $("doneBig").textContent= said===1?"אמרת לו היום תודה אחת. זה כבר הרבה.":`אמרת לו היום ${said} תודות.`;
 }
-function all(){$("flipIn").value=st.flip;renderList();renderWays();renderFears();gate();save()}
+function all(){renderList();renderWays();renderFears();gate();save()}
 
-function addItem(){const v=$("addIn").value.trim();if(!v)return;st.items.push({t:v,said:false});$("addIn").value="";all()}
-$("addBtn").onclick=addItem;
-$("addIn").addEventListener("keydown",e=>{if(e.key==="Enter")addItem()});
-$("list").addEventListener("click",e=>{
+function addItem(c){const inp=document.querySelector(`#cats input[data-c="${c}"]`);const v=inp.value.trim();if(!v)return;st.items.push({t:v,c,said:false});all();const n=document.querySelector(`#cats input[data-c="${c}"]`);n&&n.focus()}
+$("cats").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.c)addItem(e.target.dataset.c)});
+$("cats").addEventListener("click",e=>{
+  const a=e.target.closest(".add");if(a){addItem(a.dataset.c);return}
   const t=e.target.closest(".tick"), d=e.target.closest(".del");
   if(t){const it=st.items[+t.dataset.i];it.said=!it.said;all();if(it.said)toast("איזה יופי 💛")}
   if(d){st.items.splice(+d.dataset.d,1);all()}
 });
-$("flipIn").addEventListener("input",e=>{st.flip=e.target.value;save()});
 $("ways").addEventListener("click",e=>{const b=e.target.closest(".way");if(!b)return;st.way=b.dataset.k;renderWays();save()});
 $("msg").addEventListener("input",()=>{st.msg=$("msg").value;updWa();save()});
 $("copy").onclick=async()=>{const t=$("msg").value;
