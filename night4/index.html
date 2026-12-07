@@ -101,10 +101,6 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .way.on{background:var(--brown);color:#F6EBDD}
 .way.on b{color:var(--butter)}
 .panel{margin-top:14px}
-.fears{display:flex;flex-direction:column;gap:8px}
-.fear{display:flex;gap:10px;align-items:center;font-size:17px;background:var(--bg);border:2px solid var(--bd);border-radius:14px;padding:9px 14px;cursor:pointer}
-.fear input{width:20px;height:20px;accent-color:var(--bright);flex:none}
-.fear.on{background:var(--blush)}
 .after{margin-top:14px;font-size:17px;line-height:1.5}
 .after b{display:block;font-size:20px}
 </style>
@@ -140,12 +136,6 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
     <p class="how">אחרי שאמרת, לחצי <b>"✓ אמרתי"</b> ליד הדבר ברשימה.</p>
   </section>
 
-  <section class="step locked" id="s3">
-    <div class="sh"><div class="n">3</div><div><h2>כן, חשוף מדי</h2><p>הפעולה הכי קטנה ובסיסית, להגיד תודה, מרגישה לפעמים נורא חשופה. מה עובר לך בראש?</p></div></div>
-    <div class="fears" id="fears"></div>
-    <div class="own"><input id="fearIn" placeholder="מחשבה אחרת שעולה לי..." maxlength="80"><button id="fearBtn" type="button">+ הוסיפי</button></div>
-    <p class="after"><b>בעיקר פחדים ומגננות שמפרידים ביניכם.</b>בואי תנסי. מקסימום תופתעי.</p>
-  </section>
 
   <section class="step done hide" id="s4">
     <p class="big" id="doneBig"></p>
@@ -160,9 +150,8 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 
 <script>
 const KEY="night4-v2";
-const FEARS=["שלא יעלה לו","שלא יזרוק זין פתאום","שלא יחשוב שזה פוטר אותו ממה שהוא עשה אתמול"];
 const CATS=[["me","בשבילי","למשל: הכין לי קפה בבוקר"],["home","בשביל הבית","למשל: עשה קניות בדרך הביתה"],["kids","בשביל הילדים","למשל: הקריא להם סיפור לפני השינה"]];
-const fresh=()=>({items:[],way:null,msg:"",fears:[],extraFears:[]});
+const fresh=()=>({items:[],way:null,msg:""});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -182,18 +171,14 @@ function renderWays(){
   $("msgPanel").classList.toggle("hide",st.way!=="msg");
   $("msg").value=st.msg;updWa();
 }
-function renderFears(){
-  $("fears").innerHTML=[...FEARS,...st.extraFears].map(f=>{const on=st.fears.includes(f);return `<label class="fear${on?" on":""}"><input type="checkbox" data-f="${esc(f)}"${on?" checked":""}>"${esc(f)}"</label>`}).join("");
-}
 function updWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent($("msg").value)}
 function gate(){
   const has=st.items.length>0, said=st.items.filter(x=>x.said).length;
   $("s2").classList.toggle("locked",!has);
-  $("s3").classList.toggle("locked",!has);
   $("s4").classList.toggle("hide",said===0);
   $("doneBig").textContent= said===1?"אמרת לו היום תודה אחת. זה כבר הרבה.":`אמרת לו היום ${said} תודות.`;
 }
-function all(){renderList();renderWays();renderFears();gate();save()}
+function all(){renderList();renderWays();gate();save()}
 
 function addItem(c){const inp=document.querySelector(`#cats input[data-c="${c}"]`);const v=inp.value.trim();if(!v)return;st.items.push({t:v,c,said:false});all();const n=document.querySelector(`#cats input[data-c="${c}"]`);n&&n.focus()}
 $("cats").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.c)addItem(e.target.dataset.c)});
@@ -208,11 +193,6 @@ $("msg").addEventListener("input",()=>{st.msg=$("msg").value;updWa();save()});
 $("copy").onclick=async()=>{const t=$("msg").value;
   try{await navigator.clipboard.writeText(t)}catch(e){const a=$("msg");a.select();try{document.execCommand("copy")}catch(_){}}
   toast("הועתק 💛")};
-$("fears").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;
-  st.fears=e.target.checked?[...st.fears,f]:st.fears.filter(x=>x!==f);renderFears();save()});
-function addFear(){const v=$("fearIn").value.trim();if(!v)return;if(!st.extraFears.includes(v))st.extraFears.push(v);if(!st.fears.includes(v))st.fears.push(v);$("fearIn").value="";all()}
-$("fearBtn").onclick=addFear;
-$("fearIn").addEventListener("keydown",e=>{if(e.key==="Enter")addFear()});
 $("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
 all();
 </script>
