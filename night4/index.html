@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נר 4 | פשוט תודה</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="polin.css">
+<style>
+:root{--ink:#3A2419;--soft:#7A6253;--bd:#5E4231;--brown:#3A271C;--wine:#781114;--bright:#E3242B;--rose:#E2A7BF;--bg:#F5EEE6;--blush:#EEDFD0;--butter:#FAE08A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:Polin,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.5;font-size:17px}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+b,strong{font-weight:900}
+.hl{background:linear-gradient(transparent 62%,var(--rose) 62%)}
+
+/* header */
+.candles{display:flex;gap:9px;height:46px;align-items:flex-end;margin-bottom:12px}
+.candles i{width:10px;height:32px;border-radius:3px;position:relative;background:repeating-linear-gradient(-45deg,var(--wine) 0 5px,var(--rose) 5px 8px);opacity:.25}
+.candles i.on{opacity:1}
+.candles i.on::before{content:"";position:absolute;left:50%;top:-18px;width:10px;height:15px;margin-left:-5px;background:radial-gradient(circle at 50% 70%,#fff3c0 0 30%,#F5C24A 32% 70%,var(--bright) 100%);border-radius:50%/62% 62% 38% 38%;animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candles i.on:nth-child(2)::before{animation-delay:.4s}.candles i.on:nth-child(3)::before{animation-delay:.8s}
+@keyframes fl{to{transform:scale(.9,1.08) rotate(3deg)}}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-weight:900;font-size:44px;line-height:1.05}
+.tag{background:var(--brown);color:var(--butter);font-weight:900;font-size:16px;padding:4px 14px;border-radius:30px;transform:rotate(-3deg)}
+.shift{font-size:19px;font-weight:900;margin:12px 0 4px}
+
+.intro{font-size:18px;color:var(--soft);margin-bottom:22px}
+
+/* steps */
+.step{background:#fff;border:3px solid var(--bd);border-radius:20px;padding:20px 18px;margin-bottom:18px;transition:opacity .35s,transform .35s}
+.step.locked{opacity:.38;pointer-events:none;filter:grayscale(.4)}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bright);color:#FFF4EC;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--wine)}
+.sh h2{font-size:21px;font-weight:900;line-height:1.3}
+.sh p{font-size:15px;color:var(--soft);margin-top:2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;background:var(--bg);border:2px solid var(--bd);border-radius:30px;padding:5px 14px;color:var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--brown);color:var(--butter);font-weight:900;transform:rotate(-2deg)}
+.chip.dim{opacity:.4}
+.own{display:flex;gap:8px;margin-top:12px}
+.own input{flex:1;font:inherit;font-size:16px;border:2px dashed var(--bd);border-radius:30px;padding:6px 14px;background:transparent;color:var(--ink);min-width:0}
+.own button,.btn{font:inherit;font-weight:900;cursor:pointer;border-radius:30px;border:3px solid var(--brown)}
+.own button{background:var(--butter);color:var(--ink);font-size:15px;padding:4px 14px;border-width:2px}
+.count{margin-top:12px;font-size:15px;color:var(--soft)}
+.count b{color:var(--bright)}
+
+.moment{background:var(--blush);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.moment label{display:block;font-weight:900;font-size:17px;margin-bottom:6px}
+.moment label em{font-style:normal;background:var(--brown);color:var(--butter);border-radius:20px;padding:1px 10px;margin-left:4px}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;border:2px solid var(--bd);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink);resize:vertical;min-height:62px}
+textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.msg{min-height:110px;font-size:17px;font-weight:900;background:var(--blush)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font-size:17px;padding:11px 22px;background:var(--bright);color:#FFF4EC;box-shadow:4px 4px 0 var(--brown);transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--brown)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.how{font-size:15px;line-height:1.5;margin-top:14px;padding-right:12px;border-right:4px solid var(--rose);color:var(--soft)}
+.how b{color:var(--ink)}
+
+.done{text-align:center;padding:26px 18px;background:var(--brown);color:#F6EBDD;border-color:var(--brown)}
+.done .big{font-size:26px;font-weight:900;color:var(--butter);line-height:1.25;margin-bottom:10px}
+.done p{font-size:17px}
+.go{display:inline-block;background:var(--butter);color:var(--brown);font-weight:900;padding:4px 16px;border-radius:30px;margin-top:10px;font-size:20px;transform:rotate(-2deg)}
+.hide{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brown);color:var(--butter);font-weight:900;padding:10px 20px;border-radius:30px;transition:transform .3s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.reset{display:block;margin:26px auto 0;background:none;border:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:14px}
+.sig{text-align:center;color:var(--soft);font-size:14px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.candles i.on:nth-child(4)::before{animation-delay:1.2s}
+.flip{background:var(--blush);border:3px solid var(--bd);border-radius:18px;padding:16px 18px;margin:0 0 22px;font-size:18px;line-height:1.5}
+.flip b{display:block;font-size:15px;color:var(--soft);margin-bottom:4px}
+.flip input{font:inherit;font-weight:900;font-size:17px;border:0;border-bottom:2px dashed var(--bd);background:transparent;color:var(--ink);width:150px;padding:0 4px;text-align:center}
+.flip p+p{margin-top:8px;font-size:15px;color:var(--soft)}
+.list{list-style:none;margin-top:12px}
+.list li{display:flex;align-items:center;gap:10px;background:var(--blush);border-radius:14px;padding:9px 12px;margin-bottom:8px;font-size:16px;line-height:1.4}
+.list li span{flex:1}
+.list li.said{background:var(--brown);color:#F6EBDD}
+.tick{flex:none;font:inherit;font-weight:900;font-size:14px;border:2px solid var(--bd);border-radius:30px;padding:3px 12px;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.said .tick{background:var(--butter);border-color:var(--butter);color:var(--brown)}
+.del{flex:none;background:none;border:0;font:inherit;font-size:20px;color:var(--soft);cursor:pointer;padding:0 4px;line-height:1}
+.said .del{color:#C9B6A6}
+.empty{font-size:15px;color:var(--soft);margin-top:10px}
+.starters{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.starters div{background:var(--blush);border-right:5px solid var(--rose);border-radius:10px;padding:8px 12px;font-weight:900;font-size:17px}
+.ways{display:flex;flex-direction:column;gap:8px}
+.way{font:inherit;text-align:right;background:var(--bg);border:2px solid var(--bd);border-radius:14px;padding:10px 14px;color:var(--ink);cursor:pointer;font-size:16px;line-height:1.4}
+.way b{display:block;font-size:17px}
+.way.on{background:var(--brown);color:#F6EBDD}
+.way.on b{color:var(--butter)}
+.panel{margin-top:14px}
+.fears{display:flex;flex-direction:column;gap:8px}
+.fear{display:flex;gap:10px;align-items:center;font-size:17px;background:var(--bg);border:2px solid var(--bd);border-radius:14px;padding:9px 14px;cursor:pointer}
+.fear input{width:20px;height:20px;accent-color:var(--bright);flex:none}
+.fear.on{background:var(--blush)}
+.after{margin-top:14px;font-size:17px;line-height:1.5}
+.after b{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 4</div></div>
+  <p class="shift">פשוט תודה. <span class="hl">כלום לא מובן מאליו.</span></p>
+  <p class="intro">היום מפעילות את המוח החיובי: מחפשות בעיני הנץ שלך כל מחווה, פעולה, מעשה, אמירה או הצעה חיובית. גם את מה שנראה לך מובן מאליו.</p>
+
+  <div class="flip">
+    <b>רגע, תהפכי את זה:</b>
+    <p>אם זה היה הפוך, היית בסדר עם זה שמבחינתו כשאת <input id="flipIn" placeholder="עושה ___" maxlength="40"> זה מובן מאליו?</p>
+    <p>כולנו משוועים לתחושה שמעריכים אותנו, רואים אותנו ומוקירים אותנו על מי שאנחנו ועל המאמצים שלנו.</p>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="sh"><div class="n">1</div><div><h2>עיני הנץ</h2><p>כל דבר טוב שהוא עושה היום, קטן ככל שיהיה. רשמי אותו כאן.</p></div></div>
+    <div class="own"><input id="addIn" placeholder="הוא..." maxlength="120"><button id="addBtn" type="button">+ לרשימה</button></div>
+    <ul class="list" id="list"></ul>
+    <p class="empty" id="empty">עוד לא רשמת כלום. תתחילי מהדבר הכי קטן.</p>
+  </section>
+
+  <section class="step locked" id="s2">
+    <div class="sh"><div class="n">2</div><div><h2>תתחילי להגיד</h2><p>משפט פשוט אחד מספיק:</p></div></div>
+    <div class="starters"><div>"תודה על..."</div><div>"אני מעריכה אותך על זה ש..."</div></div>
+    <div class="ways" id="ways">
+      <button type="button" class="way" data-k="now"><b>מיד, עם הפעולה</b>ברגע שהוא עושה, את אומרת.</button>
+      <button type="button" class="way" data-k="eve"><b>בסוף היום, מהרשימה</b>בלי לחכות לרגע קסום. פשוט ברגע שאתם לבד: "חשוב לי להגיד לך תודה היום על..."</button>
+      <button type="button" class="way" data-k="msg"><b>בהודעה</b>אם לא מתאפשר להגיד, או שזה מרגיש חשוף מדי ומוקדם מדי. גם זה עושה את העבודה.</button>
+    </div>
+    <div class="panel hide" id="msgPanel">
+      <textarea class="msg" id="msg"></textarea>
+      <div class="row">
+        <a class="btn" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+        <button class="btn ghost" id="copy" type="button">העתקה</button>
+      </div>
+    </div>
+    <p class="how">אחרי שאמרת, לחצי <b>"✓ אמרתי"</b> ליד הדבר ברשימה.</p>
+  </section>
+
+  <section class="step locked" id="s3">
+    <div class="sh"><div class="n">3</div><div><h2>כן, חשוף מדי</h2><p>הפעולה הכי קטנה ובסיסית, להגיד תודה, מרגישה לפעמים נורא חשופה. מה עובר לך בראש?</p></div></div>
+    <div class="fears" id="fears"></div>
+    <div class="own"><input id="fearIn" placeholder="מחשבה אחרת שעולה לי..." maxlength="80"><button id="fearBtn" type="button">+ הוסיפי</button></div>
+    <p class="after"><b>בעיקר פחדים ומגננות שמפרידים ביניכם.</b>בואי תנסי. מקסימום תופתעי.</p>
+  </section>
+
+  <section class="step done hide" id="s4">
+    <p class="big" id="doneBig"></p>
+    <p>כי כלום לא מובן מאליו.<br>מה הרגשת כשאמרת? רשמי את זה בפנקס הזהב.</p>
+    <span class="go">אז יאללה, זוזי!</span>
+  </section>
+
+  <button class="reset" id="reset" type="button">להתחיל מחדש</button>
+  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="night4-v1";
+const FEARS=["שלא יעלה לו","שלא יזרוק זין פתאום","שלא יחשוב שזה פוטר אותו ממה שהוא עשה אתמול"];
+const PH=["הוא...","למשל: הכין לי קפה","למשל: שאל איך היה לי","למשל: לקח את הילדים לגינה","למשל: החזיק לי את היד"];
+const fresh=()=>({flip:"",items:[],way:null,msg:"",fears:[],extraFears:[]});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+
+function renderList(){
+  $("list").innerHTML=st.items.map((it,i)=>`<li class="${it.said?"said":""}"><span>${esc(it.t)}</span><button type="button" class="tick" data-i="${i}">${it.said?"✓ אמרתי":"אמרתי?"}</button><button type="button" class="del" data-d="${i}" aria-label="מחיקה">×</button></li>`).join("");
+  $("empty").classList.toggle("hide",st.items.length>0);
+  $("addIn").placeholder=PH[st.items.length%PH.length];
+}
+function renderWays(){
+  document.querySelectorAll(".way").forEach(b=>b.classList.toggle("on",b.dataset.k===st.way));
+  $("msgPanel").classList.toggle("hide",st.way!=="msg");
+  $("msg").value=st.msg;updWa();
+}
+function renderFears(){
+  $("fears").innerHTML=[...FEARS,...st.extraFears].map(f=>{const on=st.fears.includes(f);return `<label class="fear${on?" on":""}"><input type="checkbox" data-f="${esc(f)}"${on?" checked":""}>"${esc(f)}"</label>`}).join("");
+}
+function updWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent($("msg").value)}
+function gate(){
+  const has=st.items.length>0, said=st.items.filter(x=>x.said).length;
+  $("s2").classList.toggle("locked",!has);
+  $("s3").classList.toggle("locked",!has);
+  $("s4").classList.toggle("hide",said===0);
+  $("doneBig").textContent= said===1?"אמרת לו היום תודה אחת. זה כבר הרבה.":`אמרת לו היום ${said} תודות.`;
+}
+function all(){$("flipIn").value=st.flip;renderList();renderWays();renderFears();gate();save()}
+
+function addItem(){const v=$("addIn").value.trim();if(!v)return;st.items.push({t:v,said:false});$("addIn").value="";all()}
+$("addBtn").onclick=addItem;
+$("addIn").addEventListener("keydown",e=>{if(e.key==="Enter")addItem()});
+$("list").addEventListener("click",e=>{
+  const t=e.target.closest(".tick"), d=e.target.closest(".del");
+  if(t){const it=st.items[+t.dataset.i];it.said=!it.said;all();if(it.said)toast("איזה יופי 💛")}
+  if(d){st.items.splice(+d.dataset.d,1);all()}
+});
+$("flipIn").addEventListener("input",e=>{st.flip=e.target.value;save()});
+$("ways").addEventListener("click",e=>{const b=e.target.closest(".way");if(!b)return;st.way=b.dataset.k;renderWays();save()});
+$("msg").addEventListener("input",()=>{st.msg=$("msg").value;updWa();save()});
+$("copy").onclick=async()=>{const t=$("msg").value;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=$("msg");a.select();try{document.execCommand("copy")}catch(_){}}
+  toast("הועתק 💛")};
+$("fears").addEventListener("change",e=>{const f=e.target.dataset.f;if(!f)return;
+  st.fears=e.target.checked?[...st.fears,f]:st.fears.filter(x=>x!==f);renderFears();save()});
+function addFear(){const v=$("fearIn").value.trim();if(!v)return;if(!st.extraFears.includes(v))st.extraFears.push(v);if(!st.fears.includes(v))st.fears.push(v);$("fearIn").value="";all()}
+$("fearBtn").onclick=addFear;
+$("fearIn").addEventListener("keydown",e=>{if(e.key==="Enter")addFear()});
+$("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
+all();
+</script>
+</body>
+</html>
