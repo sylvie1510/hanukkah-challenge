@@ -100,7 +100,15 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .way b{display:block;font-size:17px}
 .way.on{background:var(--brown);color:#F6EBDD}
 .way.on b{color:var(--butter)}
-.panel{margin-top:14px}
+.panel{margin-top:4px}
+.lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
+.way{cursor:default}
+.rows{display:flex;flex-direction:column;gap:7px;margin-top:8px;padding-bottom:6px}
+.r{display:flex;gap:8px;align-items:center}
+.r input{flex:1;min-width:0;font:inherit;font-size:16px;border:2px solid var(--bd);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink)}
+.r .tick{visibility:hidden}
+.r.has .tick{visibility:visible}
+.r.said input{background:var(--brown);color:#F6EBDD;border-color:var(--brown)}
 .after{margin-top:14px;font-size:17px;line-height:1.5}
 .after b{display:block;font-size:20px}
 </style>
@@ -118,22 +126,24 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
     <div id="cats"></div>
   </section>
 
-  <section class="step locked" id="s2">
+  <section class="step" id="s2">
     <div class="sh"><div class="n">2</div><div><h2>תתחילי להגיד</h2><p>משפט פשוט אחד מספיק:</p></div></div>
     <div class="starters"><div>"תודה על..."</div><div>"אני מעריכה אותך על זה ש..."</div></div>
-    <div class="ways" id="ways">
-      <button type="button" class="way" data-k="now"><b>מיד, עם הפעולה</b>ברגע שהוא עושה, את אומרת.</button>
-      <button type="button" class="way" data-k="eve"><b>בסוף היום, מהרשימה</b>בלי לחכות לרגע קסום. פשוט ברגע שאתם לבד: "חשוב לי להגיד לך תודה היום על..."</button>
-      <button type="button" class="way" data-k="msg"><b>בהודעה</b>אם לא מתאפשר להגיד, או שזה מרגיש חשוף מדי ומוקדם מדי. גם זה עושה את העבודה.</button>
+    <p class="lbl">איך?</p>
+    <div class="ways">
+      <div class="way"><b>מיד, עם הפעולה</b>ברגע שהוא עושה, את אומרת.</div>
+      <div class="way"><b>בסוף היום, מהרשימה</b>בלי לחכות לרגע קסום. פשוט ברגע שאתם לבד: "חשוב לי להגיד לך תודה היום על..."</div>
+      <div class="way"><b>בהודעה</b>אם לא מתאפשר להגיד, או שזה מרגיש חשוף מדי ומוקדם מדי. גם זה עושה את העבודה.</div>
     </div>
-    <div class="panel hide" id="msgPanel">
+    <p class="lbl">רוצה לשלוח לו עכשיו?</p>
+    <div class="panel" id="msgPanel">
       <textarea class="msg" id="msg"></textarea>
       <div class="row">
         <a class="btn" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
         <button class="btn ghost" id="copy" type="button">העתקה</button>
       </div>
     </div>
-    <p class="how">אחרי שאמרת, לחצי <b>"✓ אמרתי"</b> ליד הדבר ברשימה.</p>
+    <p class="how">אחרי שאמרת, לחצי <b>"אמרתי?"</b> ליד המחווה ברשימה.</p>
   </section>
 
 
@@ -149,9 +159,10 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY="night4-v2";
+const KEY="night4-v3";
 const CATS=[["me","בשבילי","למשל: הכין לי קפה בבוקר"],["home","בשביל הבית","למשל: עשה קניות בדרך הביתה"],["kids","בשביל הילדים","למשל: הקריא להם סיפור לפני השינה"]];
-const fresh=()=>({items:[],way:null,msg:""});
+const blank=()=>({t:"",said:false});
+const fresh=()=>({cats:{me:[blank(),blank()],home:[blank(),blank()],kids:[blank(),blank()]},msg:"",sent:false});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -159,36 +170,34 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 
+const rowHtml=(k,j,it,ph)=>`<div class="r${it.t.trim()?" has":""}${it.said?" said":""}"><input data-c="${k}" data-j="${j}" value="${esc(it.t)}" placeholder="${j===0?ph:"ועוד..."}" maxlength="120"><button type="button" class="tick" data-c="${k}" data-j="${j}">${it.said?"✓ אמרתי":"אמרתי?"}</button></div>`;
 function renderList(){
-  $("cats").innerHTML=CATS.map(([k,name,ph])=>{
-    const its=st.items.map((it,i)=>[it,i]).filter(([it])=>(it.c||"me")===k);
-    return `<div class="cat"><h3>${name}${its.length?`<i>${its.length}</i>`:""}</h3>
-      <ul class="list">${its.map(([it,i])=>`<li class="${it.said?"said":""}"><span>${esc(it.t)}</span><button type="button" class="tick" data-i="${i}">${it.said?"✓ אמרתי":"אמרתי?"}</button><button type="button" class="del" data-d="${i}" aria-label="מחיקה">×</button></li>`).join("")}</ul>
-      <div class="own"><input data-c="${k}" placeholder="${ph}" maxlength="120"><button type="button" class="add" data-c="${k}">+ הוסיפי</button></div></div>`}).join("");
+  $("cats").innerHTML=CATS.map(([k,name,ph])=>`<div class="cat"><h3>${name}</h3><div class="rows" id="rows-${k}">${st.cats[k].map((it,j)=>rowHtml(k,j,it,ph)).join("")}</div></div>`).join("");
 }
-function renderWays(){
-  document.querySelectorAll(".way").forEach(b=>b.classList.toggle("on",b.dataset.k===st.way));
-  $("msgPanel").classList.toggle("hide",st.way!=="msg");
-  $("msg").value=st.msg;updWa();
-}
+function renderWays(){$("msg").value=st.msg;updWa()}
 function updWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent($("msg").value)}
 function gate(){
-  const has=st.items.length>0, said=st.items.filter(x=>x.said).length;
-  $("s2").classList.toggle("locked",!has);
-  $("s4").classList.toggle("hide",said===0);
-  $("doneBig").textContent= said===1?"אמרת לו היום תודה אחת. זה כבר הרבה.":`אמרת לו היום ${said} תודות.`;
+  const said=Object.values(st.cats).flat().filter(x=>x.said&&x.t.trim()).length;
+  $("s4").classList.toggle("hide",said===0&&!st.sent);
+  $("doneBig").textContent= said>1?`אמרת לו היום ${said} תודות.`: said===1?"אמרת לו היום תודה אחת. זה כבר הרבה.":"שלחת לו תודה. זה כבר הרבה.";
 }
 function all(){renderList();renderWays();gate();save()}
 
-function addItem(c){const inp=document.querySelector(`#cats input[data-c="${c}"]`);const v=inp.value.trim();if(!v)return;st.items.push({t:v,c,said:false});all();const n=document.querySelector(`#cats input[data-c="${c}"]`);n&&n.focus()}
-$("cats").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.c)addItem(e.target.dataset.c)});
-$("cats").addEventListener("click",e=>{
-  const a=e.target.closest(".add");if(a){addItem(a.dataset.c);return}
-  const t=e.target.closest(".tick"), d=e.target.closest(".del");
-  if(t){const it=st.items[+t.dataset.i];it.said=!it.said;all();if(it.said)toast("איזה יופי 💛")}
-  if(d){st.items.splice(+d.dataset.d,1);all()}
+$("cats").addEventListener("input",e=>{
+  const t=e.target, k=t.dataset.c; if(!k)return; const j=+t.dataset.j, arr=st.cats[k];
+  arr[j].t=t.value; const has=!!t.value.trim();
+  t.parentNode.classList.toggle("has",has);
+  if(!has&&arr[j].said){arr[j].said=false;t.parentNode.classList.remove("said");t.nextElementSibling.textContent="אמרתי?"}
+  if(has&&j===arr.length-1){arr.push(blank());$("rows-"+k).insertAdjacentHTML("beforeend",rowHtml(k,arr.length-1,arr[arr.length-1],""))}
+  gate();save();
 });
-$("ways").addEventListener("click",e=>{const b=e.target.closest(".way");if(!b)return;st.way=b.dataset.k;renderWays();save()});
+$("cats").addEventListener("click",e=>{
+  const b=e.target.closest(".tick");if(!b)return;
+  const it=st.cats[b.dataset.c][+b.dataset.j]; it.said=!it.said;
+  b.parentNode.classList.toggle("said",it.said); b.textContent=it.said?"✓ אמרתי":"אמרתי?";
+  if(it.said)toast("איזה יופי 💛"); gate();save();
+});
+$("wa").addEventListener("click",()=>{if(!$("msg").value.trim())return;st.sent=true;gate();save()});
 $("msg").addEventListener("input",()=>{st.msg=$("msg").value;updWa();save()});
 $("copy").onclick=async()=>{const t=$("msg").value;
   try{await navigator.clipboard.writeText(t)}catch(e){const a=$("msg");a.select();try{document.execCommand("copy")}catch(_){}}
