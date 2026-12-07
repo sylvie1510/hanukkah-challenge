@@ -118,11 +118,11 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
   <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
   <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 4</div></div>
   <p class="shift">פשוט תודה. <span class="hl">כלום לא מובן מאליו.</span></p>
-  <p class="intro">היום את מסתכלת עליו <b>בעיניים של מאוהבת</b> ומחפשת כל מחווה שהוא עשה: בשבילך, בשביל הבית ובשביל הילדים. גם את מה שנראה לך מובן מאליו.</p>
+  <p class="intro">היום את חוזרת לשלב <b>ירח הדבש</b>. השלב הזה שבו כל מה שהוא עושה, את אומרת: "יוווו, איזה חמודדד".<br>לא, זה לא זיוף. זה לשנות רגע את התקליט השבור, ולהחזיר את היכולת לראות את המחוות ולא לקחת אותן כמובן מאליו.</p>
 
 
   <section class="step" id="s1">
-    <div class="sh"><div class="n">1</div><div><h2>בעיניים של מאוהבת</h2><p>כל מחווה, קטנה ככל שתהיה. רשמי אותה כאן במהלך היום.</p></div></div>
+    <div class="sh"><div class="n">1</div><div><h2>בעיניים של מאוהבת</h2><p>מחווה אחת בכל אחד מהמקומות, קטנה ככל שתהיה.</p></div></div>
     <div id="cats"></div>
   </section>
 
@@ -159,10 +159,10 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY="night4-v3";
+const KEY="night4-v4";
 const CATS=[["me","בשבילי","למשל: הכין לי קפה בבוקר"],["home","בשביל הבית","למשל: עשה קניות בדרך הביתה"],["kids","בשביל הילדים","למשל: הקריא להם סיפור לפני השינה"]];
 const blank=()=>({t:"",said:false});
-const fresh=()=>({cats:{me:[blank(),blank()],home:[blank(),blank()],kids:[blank(),blank()]},msg:"",sent:false});
+const fresh=()=>({cats:{me:[blank()],home:[blank()],kids:[blank()]},msg:"",sent:false});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -170,7 +170,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 
-const rowHtml=(k,j,it,ph)=>`<div class="r${it.t.trim()?" has":""}${it.said?" said":""}"><input data-c="${k}" data-j="${j}" value="${esc(it.t)}" placeholder="${j===0?ph:"ועוד..."}" maxlength="120"><button type="button" class="tick" data-c="${k}" data-j="${j}">${it.said?"✓ אמרתי":"אמרתי?"}</button></div>`;
+const rowHtml=(k,j,it,ph)=>`<div class="r${it.t.trim()?" has":""}${it.said?" said":""}"><input data-c="${k}" data-j="${j}" value="${esc(it.t)}" placeholder="${ph}" maxlength="120"><button type="button" class="tick" data-c="${k}" data-j="${j}">${it.said?"✓ אמרתי":"אמרתי?"}</button></div>`;
 function renderList(){
   $("cats").innerHTML=CATS.map(([k,name,ph])=>`<div class="cat"><h3>${name}</h3><div class="rows" id="rows-${k}">${st.cats[k].map((it,j)=>rowHtml(k,j,it,ph)).join("")}</div></div>`).join("");
 }
@@ -188,7 +188,6 @@ $("cats").addEventListener("input",e=>{
   arr[j].t=t.value; const has=!!t.value.trim();
   t.parentNode.classList.toggle("has",has);
   if(!has&&arr[j].said){arr[j].said=false;t.parentNode.classList.remove("said");t.nextElementSibling.textContent="אמרתי?"}
-  if(has&&j===arr.length-1){arr.push(blank());$("rows-"+k).insertAdjacentHTML("beforeend",rowHtml(k,arr.length-1,arr[arr.length-1],""))}
   gate();save();
 });
 $("cats").addEventListener("click",e=>{
