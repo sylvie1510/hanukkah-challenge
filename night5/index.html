@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נר 5 | הזמנות לחיבור</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="polin.css">
+<style>
+:root{--ink:#3A2419;--soft:#7A6253;--bd:#5E4231;--brown:#3A271C;--wine:#781114;--bright:#E3242B;--rose:#E2A7BF;--bg:#F5EEE6;--blush:#EEDFD0;--butter:#FAE08A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:Polin,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.5;font-size:17px}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+b,strong{font-weight:900}
+.hl{background:linear-gradient(transparent 62%,var(--rose) 62%)}
+
+/* header */
+.candles{display:flex;gap:9px;height:46px;align-items:flex-end;margin-bottom:12px}
+.candles i{width:10px;height:32px;border-radius:3px;position:relative;background:repeating-linear-gradient(-45deg,var(--wine) 0 5px,var(--rose) 5px 8px);opacity:.25}
+.candles i.on{opacity:1}
+.candles i.on::before{content:"";position:absolute;left:50%;top:-18px;width:10px;height:15px;margin-left:-5px;background:radial-gradient(circle at 50% 70%,#fff3c0 0 30%,#F5C24A 32% 70%,var(--bright) 100%);border-radius:50%/62% 62% 38% 38%;animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candles i.on:nth-child(2)::before{animation-delay:.4s}.candles i.on:nth-child(3)::before{animation-delay:.8s}
+@keyframes fl{to{transform:scale(.9,1.08) rotate(3deg)}}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-weight:900;font-size:44px;line-height:1.05}
+.tag{background:var(--brown);color:var(--butter);font-weight:900;font-size:16px;padding:4px 14px;border-radius:30px;transform:rotate(-3deg)}
+.shift{font-size:19px;font-weight:900;margin:12px 0 4px}
+
+.intro{font-size:18px;color:var(--soft);margin-bottom:22px}
+
+/* steps */
+.step{background:#fff;border:3px solid var(--bd);border-radius:20px;padding:20px 18px;margin-bottom:18px;transition:opacity .35s,transform .35s}
+.step.locked{opacity:.38;pointer-events:none;filter:grayscale(.4)}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bright);color:#FFF4EC;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--wine)}
+.sh h2{font-size:21px;font-weight:900;line-height:1.3}
+.sh p{font-size:15px;color:var(--soft);margin-top:2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;background:var(--bg);border:2px solid var(--bd);border-radius:30px;padding:5px 14px;color:var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--brown);color:var(--butter);font-weight:900;transform:rotate(-2deg)}
+.chip.dim{opacity:.4}
+.own{display:flex;gap:8px;margin-top:12px}
+.own input{flex:1;font:inherit;font-size:16px;border:2px dashed var(--bd);border-radius:30px;padding:6px 14px;background:transparent;color:var(--ink);min-width:0}
+.own button,.btn{font:inherit;font-weight:900;cursor:pointer;border-radius:30px;border:3px solid var(--brown)}
+.own button{background:var(--butter);color:var(--ink);font-size:15px;padding:4px 14px;border-width:2px}
+.count{margin-top:12px;font-size:15px;color:var(--soft)}
+.count b{color:var(--bright)}
+
+.moment{background:var(--blush);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.moment label{display:block;font-weight:900;font-size:17px;margin-bottom:6px}
+.moment label em{font-style:normal;background:var(--brown);color:var(--butter);border-radius:20px;padding:1px 10px;margin-left:4px}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;border:2px solid var(--bd);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink);resize:vertical;min-height:62px}
+textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.msg{min-height:110px;font-size:17px;font-weight:900;background:var(--blush)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font-size:17px;padding:11px 22px;background:var(--bright);color:#FFF4EC;box-shadow:4px 4px 0 var(--brown);transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--brown)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.how{font-size:15px;line-height:1.5;margin-top:14px;padding-right:12px;border-right:4px solid var(--rose);color:var(--soft)}
+.how b{color:var(--ink)}
+
+.done{text-align:center;padding:26px 18px;background:var(--brown);color:#F6EBDD;border-color:var(--brown)}
+.done .big{font-size:26px;font-weight:900;color:var(--butter);line-height:1.25;margin-bottom:10px}
+.done p{font-size:17px}
+.go{display:inline-block;background:var(--butter);color:var(--brown);font-weight:900;padding:4px 16px;border-radius:30px;margin-top:10px;font-size:20px;transform:rotate(-2deg)}
+.hide{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brown);color:var(--butter);font-weight:900;padding:10px 20px;border-radius:30px;transition:transform .3s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.reset{display:block;margin:26px auto 0;background:none;border:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:14px}
+.sig{text-align:center;color:var(--soft);font-size:14px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.candles i.on:nth-child(4)::before{animation-delay:1.2s}.candles i.on:nth-child(5)::before{animation-delay:.2s}
+.note{font-size:16px;line-height:1.5;background:var(--blush);border-right:5px solid var(--rose);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
+.log{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.log li{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:7px 10px;font-size:16px}
+.log li span{flex:1;font-weight:900}
+.yn{font:inherit;font-size:14px;font-weight:900;border:2px solid var(--bd);border-radius:30px;padding:3px 11px;background:#fff;color:var(--ink);cursor:pointer}
+.yn.on.yy{background:var(--brown);color:var(--butter);border-color:var(--brown)}
+.yn.on.nn{background:var(--soft);color:#fff;border-color:var(--soft)}
+.del{flex:none;background:none;border:0;font:inherit;font-size:20px;color:var(--soft);cursor:pointer;padding:0 4px;line-height:1}
+.score{margin-top:12px;font-size:16px;color:var(--soft)}
+.score b{color:var(--bright);font-size:20px}
+.square{border:3px solid var(--bd);border-radius:6px;padding:16px;margin:18px 0;background:#fff;box-shadow:6px 6px 0 var(--rose)}
+.square h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:16px}
+.inv div::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bright);margin-left:8px;vertical-align:middle}
+.stat{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line,#E2CCB2)}
+.bar{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px}
+.bar .t{width:118px;flex:none;line-height:1.25}
+.bar .tr{flex:1;height:26px;background:var(--bg);border-radius:20px;overflow:hidden}
+.bar .f{height:100%;border-radius:20px;display:flex;align-items:center;justify-content:flex-start;padding-right:10px;font-weight:900;color:#fff;font-size:15px}
+.bar .f.a{background:var(--brown);color:var(--butter)}
+.bar .f.b{background:var(--soft)}
+.src{font-size:12px;color:var(--soft);margin-top:8px}
+.r{display:flex;gap:8px;align-items:center}
+.r input{flex:1;min-width:0;font:inherit;font-size:16px;border:2px solid var(--bd);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink)}
+.try{font-weight:900;font-size:19px;margin-top:14px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 5</div></div>
+  <p class="shift">הזמנות לחיבור. <span class="hl">לראות את ההזמנה ולהיענות.</span></p>
+  <p class="intro">היום שימי לב לכל הזמנה שלו: מבט, שאלה, סרטון, נגיעה, "תראי את זה".</p>
+
+  <section class="step" id="s1">
+    <div class="sh"><div class="n">1</div><div><h2>שימי לב, והיעני</h2><p>בכל פעם שהוא מזמין, לחצי על סוג ההזמנה.</p></div></div>
+    <div class="note"><b>להיענות בחיוב,</b> גם אם זה "לא עכשיו, אבל תכף". באדיבות ובנחמדות.</div>
+    <div class="chips" id="types"></div>
+    <ul class="log" id="log"></ul>
+    <p class="score" id="score"></p>
+  </section>
+
+  <div class="square">
+    <h3>מה נחשב להזמנה לחיבור?</h3>
+    <div class="inv"><div>מבט</div><div>שאלה</div><div>סרטון או מם</div><div>נגיעה</div><div>"תראי את זה"</div><div>סיפור מהיום שלו</div><div>בדיחה</div><div>אנחה</div><div>הודעה באמצע היום</div><div>"בואי נ..."</div></div>
+    <div class="stat">
+      <b>זוגות שנשארים יחד לאורך זמן ומאושרים נענים להזמנות 86% מהפעמים. זוגות שהתגרשו: 33%.</b>
+      <div class="bar"><span class="t">ביחד ומאושרים</span><div class="tr"><div class="f a" style="width:86%">86%</div></div></div>
+      <div class="bar"><span class="t">התגרשו</span><div class="tr"><div class="f b" style="width:33%">33%</div></div></div>
+    </div>
+  </div>
+
+  <section class="step" id="s2">
+    <div class="sh"><div class="n">2</div><div><h2>הזמיני אותו לחיבור, בשפה שלו</h2><p>מה הכי מדבר אליו?</p></div></div>
+    <div class="chips" id="langs"></div>
+    <p class="lbl">ההזמנה שלי היום:</p>
+    <div class="r"><input id="plan" maxlength="140"></div>
+    <p class="lbl">רוצה לשלוח לו עכשיו?</p>
+    <textarea class="msg" id="msg"></textarea>
+    <div class="row">
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+      <button class="btn ghost" id="copy" type="button">העתקה</button>
+    </div>
+    <div class="row"><button class="btn ghost" id="did" type="button">✓ הזמנתי</button></div>
+  </section>
+
+  <section class="step done hide" id="s4">
+    <p class="big" id="doneBig"></p>
+    <p>כל היענות קטנה היא עוד לבנה בחיבור.<br>מה הרגשת? רשמי את זה בפנקס הזהב.</p>
+    <span class="go">אז יאללה, זוזי!</span>
+  </section>
+
+  <button class="reset" id="reset" type="button">להתחיל מחדש</button>
+  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="night5-v1";
+const TYPES=["מבט","שאלה","סרטון","נגיעה","\"תראי את זה\"","סיפור","בדיחה","הודעה","משהו אחר"];
+const LANGS=[["touch","מגע","למשל: חיבוק ארוך כשהוא חוזר הביתה"],["words","מילים","למשל: \"התגעגעתי אלייך היום\""],["act","מחווה ספציפית","למשל: להכין לו את התה שהוא אוהב"]];
+const fresh=()=>({log:[],lang:null,plan:"",msg:"",did:false});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+
+function renderLog(){
+  $("types").innerHTML=TYPES.map(t=>`<button type="button" class="chip" data-t="${esc(t)}">+ ${esc(t)}</button>`).join("");
+  $("log").innerHTML=st.log.map((x,i)=>`<li><span>${esc(x.t)}</span>נעניתי?<button type="button" class="yn yy${x.r===true?" on":""}" data-i="${i}" data-r="1">כן</button><button type="button" class="yn nn${x.r===false?" on":""}" data-i="${i}" data-r="0">פספסתי</button><button type="button" class="del" data-d="${i}" aria-label="מחיקה">×</button></li>`).join("");
+  const ans=st.log.filter(x=>x.r!==null), yes=ans.filter(x=>x.r).length;
+  $("score").innerHTML= st.log.length? (ans.length?`הוא הזמין <b>${st.log.length}</b> פעמים. נענית ל־<b>${Math.round(yes/ans.length*100)}%</b>`:`הוא הזמין <b>${st.log.length}</b> פעמים`) : "עוד לא סימנת הזמנות. הן קטנות יותר ממה שנדמה.";
+}
+function renderLang(){
+  $("langs").innerHTML=LANGS.map(([k,n])=>`<button type="button" class="chip${st.lang===k?" on":""}" data-k="${k}">${n}</button>`).join("");
+  const L=LANGS.find(x=>x[0]===st.lang); $("plan").placeholder=L?L[2]:"בחרי שפה, וכתבי מה תעשי";
+  $("plan").value=st.plan; $("msg").value=st.msg; updWa();
+}
+function updWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent($("msg").value)}
+function gate(){
+  const ans=st.log.filter(x=>x.r!==null), yes=ans.filter(x=>x.r).length;
+  const show=yes>0||st.did; $("s4").classList.toggle("hide",!show);
+  $("doneBig").textContent= yes>1?`נענית לו היום ${yes} פעמים.`: yes===1?"נענית לו היום. זה כבר הרבה.":"הזמנת אותו לחיבור. זה כבר הרבה.";
+}
+function all(){renderLog();renderLang();gate();save()}
+
+$("types").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.log.push({t:b.dataset.t,r:null});all()});
+$("log").addEventListener("click",e=>{
+  const y=e.target.closest(".yn"),d=e.target.closest(".del");
+  if(y){const x=st.log[+y.dataset.i],r=y.dataset.r==="1";x.r=(x.r===r)?null:r;all();if(x.r)toast("איזה יופי 💛")}
+  if(d){st.log.splice(+d.dataset.d,1);all()}
+});
+$("langs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.lang=b.dataset.k;renderLang();save()});
+$("plan").addEventListener("input",e=>{st.plan=e.target.value;save()});
+$("msg").addEventListener("input",()=>{st.msg=$("msg").value;updWa();save()});
+$("wa").addEventListener("click",()=>{if(!$("msg").value.trim())return;st.did=true;gate();save()});
+$("copy").onclick=async()=>{const t=$("msg").value;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=$("msg");a.select();try{document.execCommand("copy")}catch(_){}}
+  toast("הועתק 💛")};
+$("did").onclick=()=>{st.did=true;gate();save();toast("איזה יופי 💛")};
+$("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
+all();
+</script>
+</body>
+</html>
