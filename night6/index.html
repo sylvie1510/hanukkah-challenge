@@ -80,6 +80,9 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .r{display:flex;gap:8px;align-items:center}
 .r input{flex:1;min-width:0;font:inherit;font-size:16px;border:2px solid var(--bd);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink)}
 .formula{background:var(--blush);border-right:5px solid var(--rose);border-radius:10px;padding:9px 14px;font-weight:900;font-size:18px;margin-bottom:10px}
+.plain{list-style:none;display:flex;flex-direction:column;gap:5px}
+.plain li{position:relative;padding-right:20px;font-size:17px}
+.plain li::before{content:"";position:absolute;right:2px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--bright)}
 .checks{display:flex;flex-direction:column;gap:7px;margin-top:12px}
 .lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
 .ck{display:flex;gap:10px;align-items:center;font-size:16px;background:var(--bg);border:2px solid var(--bd);border-radius:12px;padding:8px 12px;cursor:pointer}
@@ -113,8 +116,7 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
     <div class="formula">"אני צריכה... מה אתה יכול...?"</div>
     <textarea class="msg" id="msg"></textarea>
     <p class="lbl">לפני שמבקשת, בדקי:</p>
-    <div class="checks" id="checks"></div>
-    <p class="allok hide" id="allok">בקשה נקייה. עכשיו רק לבקש.</p>
+    <ul class="plain"><li>בלי ביקורת</li><li>בלי האשמה</li><li>בלי להצדיק את הבקשה</li><li>מה כן, ולא מה לא</li></ul>
   </section>
 
   <section class="step" id="s4">
@@ -141,24 +143,17 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 
 <script>
 const KEY="night6-v1";
-const CHECKS=["בלי ביקורת","בלי האשמה","בלי להצדיק את הבקשה","מה כן, ולא מה לא"];
-const fresh=()=>({complaint:"",need:"",msg:"",checks:[],did:false});
+const fresh=()=>({complaint:"",need:"",msg:"",did:false});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
-function renderChecks(){
-  $("checks").innerHTML=CHECKS.map((c,i)=>{const on=st.checks.includes(i);return `<label class="ck${on?" on":""}"><input type="checkbox" data-i="${i}"${on?" checked":""}>${c}</label>`}).join("");
-  $("allok").classList.toggle("hide",st.checks.length<CHECKS.length);
-}
 function updWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent($("msg").value)}
 function gate(){$("s5").classList.toggle("hide",!st.did)}
-function all(){$("complaint").value=st.complaint;$("need").value=st.need;$("msg").value=st.msg;updWa();renderChecks();gate();save()}
+function all(){$("complaint").value=st.complaint;$("need").value=st.need;$("msg").value=st.msg;updWa();gate();save()}
 ["complaint","need"].forEach(k=>$(k).addEventListener("input",e=>{st[k]=e.target.value;save()}));
 $("msg").addEventListener("input",()=>{st.msg=$("msg").value;updWa();save()});
-$("checks").addEventListener("change",e=>{const i=+e.target.dataset.i;
-  st.checks=e.target.checked?[...st.checks,i]:st.checks.filter(x=>x!==i);renderChecks();save()});
 $("wa").addEventListener("click",e=>{if(!$("msg").value.trim()){e.preventDefault();toast("קודם נסחי את הבקשה בשלב 3");$("msg").focus();return}st.did=true;gate();save()});
 $("copy").onclick=async()=>{const t=$("msg").value;if(!t.trim()){toast("קודם נסחי את הבקשה בשלב 3");return}
   try{await navigator.clipboard.writeText(t)}catch(e){const a=$("msg");a.select();try{document.execCommand("copy")}catch(_){}}
