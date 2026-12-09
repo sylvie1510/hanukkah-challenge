@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נר 6 | לבקש מה כן</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="polin.css">
+<style>
+:root{--ink:#3A2419;--soft:#7A6253;--bd:#5E4231;--brown:#3A271C;--wine:#781114;--bright:#E3242B;--rose:#E2A7BF;--bg:#F5EEE6;--blush:#EEDFD0;--butter:#FAE08A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:Polin,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.5;font-size:17px}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+b,strong{font-weight:900}
+.hl{background:linear-gradient(transparent 62%,var(--rose) 62%)}
+
+/* header */
+.candles{display:flex;gap:9px;height:46px;align-items:flex-end;margin-bottom:12px}
+.candles i{width:10px;height:32px;border-radius:3px;position:relative;background:repeating-linear-gradient(-45deg,var(--wine) 0 5px,var(--rose) 5px 8px);opacity:.25}
+.candles i.on{opacity:1}
+.candles i.on::before{content:"";position:absolute;left:50%;top:-18px;width:10px;height:15px;margin-left:-5px;background:radial-gradient(circle at 50% 70%,#fff3c0 0 30%,#F5C24A 32% 70%,var(--bright) 100%);border-radius:50%/62% 62% 38% 38%;animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candles i.on:nth-child(2)::before{animation-delay:.4s}.candles i.on:nth-child(3)::before{animation-delay:.8s}
+@keyframes fl{to{transform:scale(.9,1.08) rotate(3deg)}}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-weight:900;font-size:44px;line-height:1.05}
+.tag{background:var(--brown);color:var(--butter);font-weight:900;font-size:16px;padding:4px 14px;border-radius:30px;transform:rotate(-3deg)}
+.shift{font-size:19px;font-weight:900;margin:12px 0 4px}
+
+.intro{font-size:18px;color:var(--soft);margin-bottom:22px}
+
+/* steps */
+.step{background:#fff;border:3px solid var(--bd);border-radius:20px;padding:20px 18px;margin-bottom:18px;transition:opacity .35s,transform .35s}
+.step.locked{opacity:.38;pointer-events:none;filter:grayscale(.4)}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bright);color:#FFF4EC;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--wine)}
+.sh h2{font-size:21px;font-weight:900;line-height:1.3}
+.sh p{font-size:15px;color:var(--soft);margin-top:2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;background:var(--bg);border:2px solid var(--bd);border-radius:30px;padding:5px 14px;color:var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--brown);color:var(--butter);font-weight:900;transform:rotate(-2deg)}
+.chip.dim{opacity:.4}
+.own{display:flex;gap:8px;margin-top:12px}
+.own input{flex:1;font:inherit;font-size:16px;border:2px dashed var(--bd);border-radius:30px;padding:6px 14px;background:transparent;color:var(--ink);min-width:0}
+.own button,.btn{font:inherit;font-weight:900;cursor:pointer;border-radius:30px;border:3px solid var(--brown)}
+.own button{background:var(--butter);color:var(--ink);font-size:15px;padding:4px 14px;border-width:2px}
+.count{margin-top:12px;font-size:15px;color:var(--soft)}
+.count b{color:var(--bright)}
+
+.moment{background:var(--blush);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.moment label{display:block;font-weight:900;font-size:17px;margin-bottom:6px}
+.moment label em{font-style:normal;background:var(--brown);color:var(--butter);border-radius:20px;padding:1px 10px;margin-left:4px}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;border:2px solid var(--bd);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink);resize:vertical;min-height:62px}
+textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.msg{min-height:110px;font-size:17px;font-weight:900;background:var(--blush)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font-size:17px;padding:11px 22px;background:var(--bright);color:#FFF4EC;box-shadow:4px 4px 0 var(--brown);transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--brown)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.how{font-size:15px;line-height:1.5;margin-top:14px;padding-right:12px;border-right:4px solid var(--rose);color:var(--soft)}
+.how b{color:var(--ink)}
+
+.done{text-align:center;padding:26px 18px;background:var(--brown);color:#F6EBDD;border-color:var(--brown)}
+.done .big{font-size:26px;font-weight:900;color:var(--butter);line-height:1.25;margin-bottom:10px}
+.done p{font-size:17px}
+.go{display:inline-block;background:var(--butter);color:var(--brown);font-weight:900;padding:4px 16px;border-radius:30px;margin-top:10px;font-size:20px;transform:rotate(-2deg)}
+.hide{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brown);color:var(--butter);font-weight:900;padding:10px 20px;border-radius:30px;transition:transform .3s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.reset{display:block;margin:26px auto 0;background:none;border:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:14px}
+.sig{text-align:center;color:var(--soft);font-size:14px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.candles i.on:nth-child(4)::before{animation-delay:1.2s}.candles i.on:nth-child(5)::before{animation-delay:.2s}.candles i.on:nth-child(6)::before{animation-delay:.6s}
+.r{display:flex;gap:8px;align-items:center}
+.r input{flex:1;min-width:0;font:inherit;font-size:16px;border:2px solid var(--bd);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink)}
+.formula{background:var(--blush);border-right:5px solid var(--rose);border-radius:10px;padding:9px 14px;font-weight:900;font-size:18px;margin-bottom:10px}
+.checks{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
+.ck{display:flex;gap:10px;align-items:center;font-size:16px;background:var(--bg);border:2px solid var(--bd);border-radius:12px;padding:8px 12px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--brown);flex:none}
+.ck.on{background:var(--brown);color:#F6EBDD;border-color:var(--brown)}
+.allok{margin-top:10px;font-weight:900;color:var(--bright);font-size:17px}
+.note{font-size:16px;line-height:1.5;background:var(--blush);border-right:5px solid var(--rose);border-radius:10px;padding:10px 14px;margin-bottom:6px}
+.lead2{font-size:19px;font-weight:900;line-height:1.45;margin:4px 0 22px}
+.lead2 span{color:var(--soft);font-weight:300;text-decoration:line-through;text-decoration-color:var(--bright)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+  <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 6</div></div>
+  <p class="shift">לבקש מה כן. <span class="hl">מתלונה לבקשה.</span></p>
+  <p class="lead2">תבקשי בלי לבקר, להאשים או להצדיק את הבקשה.<br>פשוט מה כן, במקום מה לא.</p>
+
+  <section class="step" id="s1">
+    <div class="sh"><div class="n">1</div><div><h2>תלונה אחת שחוזרת אצלך</h2><p>זאת שעולה שוב ושוב, גם אם רק בראש.</p></div></div>
+    <div class="r"><input id="complaint" maxlength="160" placeholder="למשל: הוא כל הערב בטלפון"></div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="sh"><div class="n">2</div><div><h2>מה אני בעצם צריכה?</h2><p>מה מסתתר מתחת לתלונה?</p></div></div>
+    <div class="r"><input id="need" maxlength="160" placeholder="למשל: להרגיש שהוא איתי"></div>
+  </section>
+
+  <section class="step" id="s3">
+    <div class="sh"><div class="n">3</div><div><h2>נסחי את זה כבקשה</h2></div></div>
+    <div class="formula">"אני צריכה... מה אתה יכול...?"</div>
+    <textarea class="msg" id="msg"></textarea>
+    <p class="lbl">לפני שמבקשת, בדקי:</p>
+    <div class="checks" id="checks"></div>
+    <p class="allok hide" id="allok">בקשה נקייה. עכשיו רק לבקש.</p>
+  </section>
+
+  <section class="step" id="s4">
+    <div class="sh"><div class="n">4</div><div><h2>בקשי אותה היום, ברגע רגוע</h2></div></div>
+    <div class="note">לא באמצע ריב, ולא כשמישהו עייף ורעב.</div>
+    <p class="lbl">רוצה לשלוח לו עכשיו?</p>
+    <div class="row">
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+      <button class="btn ghost" id="copy" type="button">העתקה</button>
+    </div>
+    <div class="row"><button class="btn ghost" id="did" type="button">✓ ביקשתי</button></div>
+  </section>
+
+  <section class="step done hide" id="s5">
+    <p class="big">ביקשת מה כן.</p>
+    <p>לא משנה מה הוא ענה, הראית את עצמך בלי ביקורת ובלי האשמה.<br>מה הרגשת? רשמי את זה בפנקס הזהב.</p>
+    <span class="go">אז יאללה, זוזי!</span>
+  </section>
+
+  <button class="reset" id="reset" type="button">להתחיל מחדש</button>
+  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="night6-v1";
+const CHECKS=["בלי ביקורת","בלי האשמה","בלי להצדיק את הבקשה","מה כן, ולא מה לא"];
+const fresh=()=>({complaint:"",need:"",msg:"",checks:[],did:false});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+function renderChecks(){
+  $("checks").innerHTML=CHECKS.map((c,i)=>{const on=st.checks.includes(i);return `<label class="ck${on?" on":""}"><input type="checkbox" data-i="${i}"${on?" checked":""}>${c}</label>`}).join("");
+  $("allok").classList.toggle("hide",st.checks.length<CHECKS.length);
+}
+function updWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent($("msg").value)}
+function gate(){$("s5").classList.toggle("hide",!st.did)}
+function all(){$("complaint").value=st.complaint;$("need").value=st.need;$("msg").value=st.msg;updWa();renderChecks();gate();save()}
+["complaint","need"].forEach(k=>$(k).addEventListener("input",e=>{st[k]=e.target.value;save()}));
+$("msg").addEventListener("input",()=>{st.msg=$("msg").value;updWa();save()});
+$("checks").addEventListener("change",e=>{const i=+e.target.dataset.i;
+  st.checks=e.target.checked?[...st.checks,i]:st.checks.filter(x=>x!==i);renderChecks();save()});
+$("wa").addEventListener("click",e=>{if(!$("msg").value.trim()){e.preventDefault();toast("קודם נסחי את הבקשה בשלב 3");$("msg").focus();return}st.did=true;gate();save()});
+$("copy").onclick=async()=>{const t=$("msg").value;if(!t.trim()){toast("קודם נסחי את הבקשה בשלב 3");return}
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=$("msg");a.select();try{document.execCommand("copy")}catch(_){}}
+  toast("הועתק 💛")};
+$("did").onclick=()=>{st.did=true;gate();save();toast("איזה יופי 💛");$("s5").scrollIntoView({behavior:"smooth",block:"center"})};
+$("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
+all();
+</script>
+</body>
+</html>
