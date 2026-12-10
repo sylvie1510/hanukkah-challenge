@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>נר 7 | TEMPO</title>
+<title>נר 7 | פרשנות נדיבה</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="polin.css">
 <style>
@@ -79,24 +79,29 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .candles i.on:nth-child(4)::before{animation-delay:1.2s}.candles i.on:nth-child(5)::before{animation-delay:.2s}.candles i.on:nth-child(6)::before{animation-delay:.6s}.candles i.on:nth-child(7)::before{animation-delay:1s}
 .lead2{font-size:18px;line-height:1.5;margin:4px 0 18px;color:var(--soft)}
 .lead2 b{color:var(--ink)}
-.chips{margin-bottom:8px}
+.chips{margin-bottom:4px}
 .chip.on{transform:none}
-.chip.s{font-size:14px;padding:3px 11px}
-.lt{flex:none;width:34px;height:34px;border-radius:9px;background:var(--brown);color:var(--butter);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
-.sh h2 small{font-size:14px;font-weight:300;color:var(--soft);margin-right:6px}
-.r{display:flex;gap:8px;align-items:center;margin-bottom:8px}
-.r input{flex:1;min-width:0;font:inherit;font-size:16px;border:2px solid var(--bd);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink)}
-.tline{display:flex;gap:6px;margin:0 0 16px;justify-content:center}
-.tline span{width:40px;height:40px;border-radius:50%;border:3px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;font-family:system-ui,sans-serif;background:#fff;transition:.25s}
-.tline span.ok{background:var(--brown);color:var(--butter);border-color:var(--brown)}
-.tline span.o{border-color:var(--bright)}
-.tline span.o.ok{background:var(--bright);color:#fff}
-.step.o{border-color:var(--bright);box-shadow:5px 5px 0 var(--rose)}
-.step.o .lt{background:var(--bright);color:#fff}
-.lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
+.event{background:var(--brown);color:#F6EBDD;border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.event .k{font-weight:900;font-size:14px;color:var(--butter);display:block;margin-bottom:6px}
+.event textarea{background:#fff;font-weight:900;min-height:50px}
+table{width:100%;border-collapse:separate;border-spacing:0;border:3px solid var(--bd);border-radius:16px;overflow:hidden;table-layout:fixed}
+th,td{padding:8px;vertical-align:top;border-bottom:2px solid var(--bd)}
+tr:last-child td{border-bottom:0}
+th{font-size:14px;font-weight:900;background:var(--bg)}
+th.h1{width:62px}
+th.gen{background:var(--blush);color:var(--wine)}
+td.rh{font-weight:900;font-size:14px;background:var(--bg);text-align:center;vertical-align:middle}
+td.gen{background:var(--blush)}
+td+td{border-right:2px solid var(--bd)}
+th+th{border-right:2px solid var(--bd)}
+td textarea{min-height:64px;resize:none;overflow:hidden;font-size:15px;padding:6px 8px;border-radius:9px;border-width:2px}
 @keyframes pop{from{background:var(--butter)}to{}}
 .pop{animation:pop 1.1s ease-out}
-.story{min-height:200px;font-weight:300;font-size:17px;line-height:1.55}
+.q{font-size:16px;line-height:1.5;margin-top:14px}
+.q ul{list-style:none;margin-top:6px}
+.q li{padding-right:18px;position:relative;margin-bottom:3px}
+.q li::before{content:"";position:absolute;right:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--bright)}
+.lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
 </style>
 </head>
 <body>
@@ -104,49 +109,37 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
   <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
   <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 7</div></div>
   <p class="shift">הסיפור שאני מספרת. <span class="hl">מעובדה לפרשנות נדיבה.</span></p>
-  <p class="lead2">כשמשהו קטן מצית אותנו, זה קורה בשניות: טריגר, רגש, סיפור, הגנה. <b>היום מאטות את הרגע, מפרקות אותו לחלקים, ומארגנות את הסיפור מחדש.</b></p>
-
-  <div class="tline" id="tline" dir="ltr"><span data-l="T">T</span><span data-l="E">E</span><span data-l="M">M</span><span data-l="P">P</span><span class="o" data-l="O">O</span></div>
+  <p class="lead2">לא האירוע קובע מה נרגיש ואיך נגיב. <b>הפרשנות שלנו קובעת.</b> ואת הפרשנות אפשר לבחור.</p>
 
   <section class="step">
-    <div class="sh"><div class="n">✦</div><div><h2>בחרי מצב שמוכר לך</h2><p>והשלבים יתמלאו לבד. אפשר לשנות כל מילה.</p></div></div>
+    <div class="sh"><div class="n">1</div><div><h2>בחרי מצב שמוכר לך</h2><p>והטבלה תתמלא לבד. אפשר לשנות כל מילה.</p></div></div>
     <div class="chips" id="presets"></div>
   </section>
 
   <section class="step">
-    <div class="sh"><div class="lt">T</div><div><h2>טריגר <small>Trigger</small></h2><p>מה קרה? רק העובדה, מה שמצלמה הייתה רואה.</p></div></div>
-    <div class="r"><input data-k="t" maxlength="160"></div>
+    <div class="sh"><div class="n">2</div><div><h2>אירוע, פרשנות, רגש, תגובה</h2></div></div>
+    <div class="event"><span class="k">האירוע (רק העובדה)</span><textarea data-k="ev"></textarea></div>
+    <table>
+      <tr><th class="h1"></th><th>מה קרה אצלי</th><th class="gen">פרשנות נדיבה</th></tr>
+      <tr><td class="rh">פרשנות</td><td><textarea data-k="a1"></textarea></td><td class="gen"><textarea data-k="b1" placeholder="מה עוד יכול להיות נכון?"></textarea></td></tr>
+      <tr><td class="rh">רגש</td><td><textarea data-k="a2"></textarea></td><td class="gen"><textarea data-k="b2"></textarea></td></tr>
+      <tr><td class="rh">תגובה</td><td><textarea data-k="a3"></textarea></td><td class="gen"><textarea data-k="b3"></textarea></td></tr>
+    </table>
+    <div class="q">תקועה בפרשנות הנדיבה? נסי:
+      <ul><li>"מה אם הוא בכלל לא התכוון...?"</li><li>"מה עובר עליו עכשיו?"</li><li>"איך הייתי מפרשת את זה אצל חברה טובה?"</li></ul>
+    </div>
   </section>
 
   <section class="step">
-    <div class="sh"><div class="lt">E</div><div><h2>רגש <small>Emotion</small></h2><p>מה הרגשתי? לא מה חשבתי.</p></div></div>
-    <div class="r"><input data-k="e" maxlength="120"></div>
-    <div class="chips" data-add="e"></div>
-  </section>
-
-  <section class="step">
-    <div class="sh"><div class="lt">M</div><div><h2>משמעות <small>Meaning</small></h2><p>מה זה אמר לי עליי, עליו, עלינו? איזה סיפור סיפרתי לעצמי?</p></div></div>
-    <div class="r"><input data-k="m" maxlength="160"></div>
-  </section>
-
-  <section class="step">
-    <div class="sh"><div class="lt">P</div><div><h2>הגנה <small>Protection</small></h2><p>מה עשיתי כדי לא להרגיש את זה?</p></div></div>
-    <div class="r"><input data-k="p" maxlength="160"></div>
-    <div class="chips" data-add="p"></div>
-  </section>
-
-  <section class="step o">
-    <div class="sh"><div class="lt">O</div><div><h2>ארגון מחדש של הסיפור <small>Organize</small></h2><p>מה באמת רציתי, מתחת להגנה?</p></div></div>
-    <div class="r"><input data-k="n" maxlength="160"></div>
-    <div class="row"><button class="btn ghost" id="build" type="button">סדרי לי את הסיפור ↓</button></div>
-    <p class="lbl">הסיפור החדש שלי:</p>
-    <textarea class="msg story" data-k="o"></textarea>
-    <div class="row"><button class="btn ghost" id="did" type="button">✓ סידרתי את הסיפור</button></div>
+    <div class="sh"><div class="n">3</div><div><h2>בפעם הבאה</h2><p>לא חייבים להאמין לפרשנות הנדיבה כדי לנסות אותה.</p></div></div>
+    <p class="lbl">מה אעשה אחרת:</p>
+    <textarea class="msg" data-k="next"></textarea>
+    <div class="row"><button class="btn" id="did" type="button">✓ בחרתי בפרשנות הנדיבה</button></div>
   </section>
 
   <section class="step done hide" id="s4">
-    <p class="big">סידרת את הסיפור מחדש.</p>
-    <p>מתחת להגנה תמיד יש צורך. כשרואים אותו, אפשר לבקש אותו, ולא להילחם עליו.<br>מה הרגשת? רשמי את זה בפנקס הזהב.</p>
+    <p class="big">בחרת סיפור אחר.</p>
+    <p>זה לא אומר שאין עובדות. זה אומר שאת בוחרת איזה סיפור להאכיל.<br>מה הרגשת? רשמי את זה בפנקס הזהב.</p>
     <span class="go">אז יאללה, זוזי!</span>
   </section>
 
@@ -156,22 +149,9 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY="night7t-v1";
-const KS=["t","e","m","p","n"];
-const P=[
-["הוא חזר הביתה ולא אמר שלום","עלבון, בדידות","אני לא חשובה לו","עקצתי: \"שלום גם לך!\"","להרגיש שהוא שמח לראות אותי"],
-["הוא אמר שיחזור בשמונה וחזר בעשר","אכזבה, לבד","אני לא בראש סדר העדיפויות שלו","שתקתי והייתי קרה כל הערב","לדעת שאני חשובה לו, גם כשהוא מתעכב"],
-["שלחתי לו הודעה והוא לא ענה שעות","חרדה, כעס","לא אכפת לו ממני","שלחתי עוד הודעה עוקצנית","להרגיש שאנחנו מחוברים גם באמצע היום"],
-["הוא בטלפון כשאני מדברת איתו","עלבון, לבד","מה שאני אומרת לא מעניין אותו","ביקרתי: \"אני מדברת לקיר\"","שיסתכל עליי ויקשיב"],
-["הוא שכח לשאול איך היה בפגישה החשובה שלי","פגיעה","הוא לא באמת מקשיב לי","הסתגרתי ולא סיפרתי לו כלום","שיתעניין במה שחשוב לי"],
-["הוא הציע פתרון כשרק רציתי שיקשיב","תסכול, בדידות","הוא לא מבין אותי","אמרתי \"עזוב\" והתרחקתי","שיקשיב ויהיה איתי ברגש"],
-["הוא נרדם מול הטלוויזיה בערב שתכננו יחד","דחייה, עצב","לא בא לו עליי","הלכתי לישון פגועה, ובבוקר הייתי קרה","להרגיש שהוא רוצה אותי ובוחר בזמן איתי"],
-["הוא העיר לי על משהו ליד חברים","בושה, כעס","הוא מזלזל בי","עקצתי בחזרה מול כולם","להרגיש שהוא בצד שלי"],
-["הוא לא שאל איך היה לי היום","בדידות","לא מעניין אותו מה עובר עליי","שתקתי והתרחקתי","שיראה אותי"],
-["הוא אמר \"לא\" לבקשה שלי","דחייה","אין טעם לבקש","ויתרתי והפסקתי לבקש","לדעת שמותר לי לבקש, גם כשהתשובה היא לא"]
-];
-const EM=["עלבון","פחד","בדידות","כעס","עצב","בושה","דחייה","אכזבה","תסכול","חרדה"];
-const PR=["תקפתי","ביקרתי","עקצתי","שתקתי","התרחקתי","הסתגרתי","ויתרתי","עשיתי כאילו לא אכפת לי"];
+const KEY="night7c-v1";
+const KS=["ev","a1","a2","a3","b1","b2","b3"];
+const P=[["הוא חזר הביתה ולא אמר שלום", "לא אכפת לו ממני", "עלבון, כעס", "\"שלום גם לך!\" בציניות", "כנראה היה לו יום קשה", "סקרנות, חמלה", "\"היי, יום קשה?\" וחיבוק"], ["הוא אמר שיחזור בשמונה וחזר בעשר", "אני לא בראש סדר העדיפויות שלו", "עלבון, בדידות", "שתיקה רועמת, או \"כרגיל\"", "משהו התעכב, והוא בטח לחוץ בעצמו", "אכזבה, אבל גם חמלה", "\"התבאסתי שהתעכבת. מה קרה?\""], ["שלחתי לו הודעה והוא לא ענה שעות", "לא אכפת לו ממני", "חרדה, כעס", "\"נחמד שאתה עונה...\"", "הוא בעומס ולא רואה את הטלפון", "שקט, סקרנות", "\"יום עמוס? חושבת עליך\""], ["הוא בטלפון כשאני מדברת איתו", "מה שאני אומרת לא מעניין אותו", "עלבון, לבד", "\"תמשיך בטלפון, אני מדברת לקיר\"", "הוא באמצע משהו ולא קלט שהתחלתי שיחה", "סבלנות", "\"חשוב לי לספר לך משהו. יש לך דקה?\""], ["הוא שכח לשאול איך היה בפגישה החשובה שלי", "הוא לא באמת מקשיב לי", "פגיעה", "\"ברור ששכחת\"", "יש לו הרבה על הראש. זה לא אומר שאני לא חשובה", "אכזבה, עם רכות", "\"רציתי לספר לך איך היה בפגישה\""], ["הוא הציע פתרון כשרק רציתי שיקשיב", "הוא לא מבין אותי", "תסכול", "\"עזוב, אין טעם\"", "ככה הוא מנסה לעזור לי", "הוקרה", "\"תודה. עכשיו אני רק צריכה שתקשיב\""], ["הוא נרדם מול הטלוויזיה בערב שתכננו יחד", "לא בא לו עליי", "דחייה", "הולכת לישון פגועה", "הוא פשוט גמור", "עצב קטן, חמלה", "שמה עליו שמיכה. מחר: \"בא לי שנשלים את הערב שלנו\""], ["הוא העיר לי על משהו ליד חברים", "הוא מזלזל בי", "בושה, כעס", "עוקצת בחזרה", "הוא לא שם לב איך זה נשמע", "פגיעה, אבל בלי מלחמה", "אחר כך, לבד: \"מה שאמרת שם פגע בי\""], ["הוא לא שאל איך היה לי היום", "לא מעניין אותו מה עובר עליי", "בדידות", "שותקת ומתרחקת", "הוא עוד לא נחת מהיום שלו", "סבלנות", "\"בא לי לספר לך על היום שלי\""], ["הוא אמר \"לא\" לבקשה שלי", "הוא לא מתחשב בי", "דחייה", "\"ידעתי. אין טעם לבקש\"", "הלא שלו הוא לא נגדי, אלא בעדו", "אכזבה, וגאווה שביקשתי", "\"אוקיי. מתי כן יתאים?\""]];
 const fresh=()=>({f:{},pre:null,did:false});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
@@ -179,39 +159,22 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const Q=k=>document.querySelector(`[data-k="${k}"]`);
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
-function compose(){
-  const f=st.f, c=x=>(x||"").trim().replace(/[.!]+$/,"");
-  if(!c(f.t))return "";
-  let s=`כש${c(f.t)}`;
-  s+= c(f.e)?`, הרגשתי ${c(f.e)}.`:".";
-  if(c(f.m)) s+=` סיפרתי לעצמי ש${c(f.m)}.`;
-  if(c(f.p)) s+=` כדי להגן על עצמי, ${c(f.p)}.`;
-  if(c(f.n)) s+=`\nאבל מה שבאמת רציתי זה ${c(f.n)}.`;
-  return s;
-}
 function renderPre(){$("presets").innerHTML=P.map((x,i)=>`<button type="button" class="chip${st.pre===i?" on":""}" data-i="${i}">${x[0]}</button>`).join("")+`<button type="button" class="chip${st.pre===-1?" on":""}" data-i="-1">✍️ משהו אחר, אכתוב בעצמי</button>`}
-function renderAdd(){
-  document.querySelector('[data-add="e"]').innerHTML=EM.map(w=>`<button type="button" class="chip s" data-w="${w}">+ ${w}</button>`).join("");
-  document.querySelector('[data-add="p"]').innerHTML=PR.map(w=>`<button type="button" class="chip s" data-w="${w}">+ ${w}</button>`).join("");
-}
-function tline(){document.querySelectorAll("#tline span").forEach(s=>{const k={T:"t",E:"e",M:"m",P:"p",O:"o"}[s.dataset.l];s.classList.toggle("ok",!!(st.f[k]||"").trim())})}
-function all(){renderPre();document.querySelectorAll("[data-k]").forEach(t=>t.value=st.f[t.dataset.k]||"");tline();$("s4").classList.toggle("hide",!st.did);save()}
+const grow=t=>{if(!t.closest("td"))return;t.style.height="auto";t.style.height=Math.max(64,t.scrollHeight+4)+"px"};
+function all(){renderPre();document.querySelectorAll("[data-k]").forEach(t=>{t.value=st.f[t.dataset.k]||"";grow(t)});$("s4").classList.toggle("hide",!st.did);save()}
 function fill(i){
-  st.pre=i; KS.forEach((k,j)=>{st.f[k]=i<0?"":P[i][j]}); st.f.o=i<0?"":compose(); all();
-  if(i<0){Q("t").focus();return}
-  [...KS,"o"].forEach((k,j)=>{const t=Q(k);t.classList.remove("pop");setTimeout(()=>{void t.offsetWidth;t.classList.add("pop")},j*130)});
+  st.pre=i; KS.forEach((k,j)=>{st.f[k]=i<0?"":P[i][j]}); all();
+  if(i<0){Q("ev").focus();return}
+  KS.forEach((k,j)=>{const t=Q(k);t.classList.remove("pop");setTimeout(()=>{void t.offsetWidth;t.classList.add("pop")},j*120)});
+  document.querySelector(".event").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("presets").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
-  const typed=[...KS,"o"].some(k=>(st.f[k]||"").trim());
+  const typed=KS.some(k=>(st.f[k]||"").trim());
   if(typed&&st.pre===null&&!confirm("להחליף את מה שכתבת בדוגמה?"))return; fill(+b.dataset.i)});
-document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;tline();save()});
-document.querySelectorAll("[data-add]").forEach(box=>box.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
-  const k=box.dataset.add, cur=(st.f[k]||"").trim(); st.f[k]=cur?cur+", "+b.dataset.w:b.dataset.w; Q(k).value=st.f[k]; tline(); save()}));
-$("build").onclick=()=>{const s=compose();if(!s){toast("קודם כתבי מה קרה (T)");Q("t").focus();return}
-  st.f.o=s;Q("o").value=s;Q("o").classList.remove("pop");void Q("o").offsetWidth;Q("o").classList.add("pop");tline();save()};
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;grow(e.target);save()});
 $("did").onclick=()=>{st.did=true;all();toast("איזה יופי 💛");$("s4").scrollIntoView({behavior:"smooth",block:"center"})};
 $("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
-renderAdd();all();
+all();
 </script>
 </body>
 </html>
