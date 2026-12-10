@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נר 7 | פרשנות נדיבה</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="polin.css">
+<style>
+:root{--ink:#3A2419;--soft:#7A6253;--bd:#5E4231;--brown:#3A271C;--wine:#781114;--bright:#E3242B;--rose:#E2A7BF;--bg:#F5EEE6;--blush:#EEDFD0;--butter:#FAE08A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:Polin,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.5;font-size:17px}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+b,strong{font-weight:900}
+.hl{background:linear-gradient(transparent 62%,var(--rose) 62%)}
+
+/* header */
+.candles{display:flex;gap:9px;height:46px;align-items:flex-end;margin-bottom:12px}
+.candles i{width:10px;height:32px;border-radius:3px;position:relative;background:repeating-linear-gradient(-45deg,var(--wine) 0 5px,var(--rose) 5px 8px);opacity:.25}
+.candles i.on{opacity:1}
+.candles i.on::before{content:"";position:absolute;left:50%;top:-18px;width:10px;height:15px;margin-left:-5px;background:radial-gradient(circle at 50% 70%,#fff3c0 0 30%,#F5C24A 32% 70%,var(--bright) 100%);border-radius:50%/62% 62% 38% 38%;animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candles i.on:nth-child(2)::before{animation-delay:.4s}.candles i.on:nth-child(3)::before{animation-delay:.8s}
+@keyframes fl{to{transform:scale(.9,1.08) rotate(3deg)}}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-weight:900;font-size:44px;line-height:1.05}
+.tag{background:var(--brown);color:var(--butter);font-weight:900;font-size:16px;padding:4px 14px;border-radius:30px;transform:rotate(-3deg)}
+.shift{font-size:19px;font-weight:900;margin:12px 0 4px}
+
+.intro{font-size:18px;color:var(--soft);margin-bottom:22px}
+
+/* steps */
+.step{background:#fff;border:3px solid var(--bd);border-radius:20px;padding:20px 18px;margin-bottom:18px;transition:opacity .35s,transform .35s}
+.step.locked{opacity:.38;pointer-events:none;filter:grayscale(.4)}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bright);color:#FFF4EC;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--wine)}
+.sh h2{font-size:21px;font-weight:900;line-height:1.3}
+.sh p{font-size:15px;color:var(--soft);margin-top:2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;background:var(--bg);border:2px solid var(--bd);border-radius:30px;padding:5px 14px;color:var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--brown);color:var(--butter);font-weight:900;transform:rotate(-2deg)}
+.chip.dim{opacity:.4}
+.own{display:flex;gap:8px;margin-top:12px}
+.own input{flex:1;font:inherit;font-size:16px;border:2px dashed var(--bd);border-radius:30px;padding:6px 14px;background:transparent;color:var(--ink);min-width:0}
+.own button,.btn{font:inherit;font-weight:900;cursor:pointer;border-radius:30px;border:3px solid var(--brown)}
+.own button{background:var(--butter);color:var(--ink);font-size:15px;padding:4px 14px;border-width:2px}
+.count{margin-top:12px;font-size:15px;color:var(--soft)}
+.count b{color:var(--bright)}
+
+.moment{background:var(--blush);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.moment label{display:block;font-weight:900;font-size:17px;margin-bottom:6px}
+.moment label em{font-style:normal;background:var(--brown);color:var(--butter);border-radius:20px;padding:1px 10px;margin-left:4px}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;border:2px solid var(--bd);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink);resize:vertical;min-height:62px}
+textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.msg{min-height:110px;font-size:17px;font-weight:900;background:var(--blush)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font-size:17px;padding:11px 22px;background:var(--bright);color:#FFF4EC;box-shadow:4px 4px 0 var(--brown);transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--brown)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.how{font-size:15px;line-height:1.5;margin-top:14px;padding-right:12px;border-right:4px solid var(--rose);color:var(--soft)}
+.how b{color:var(--ink)}
+
+.done{text-align:center;padding:26px 18px;background:var(--brown);color:#F6EBDD;border-color:var(--brown)}
+.done .big{font-size:26px;font-weight:900;color:var(--butter);line-height:1.25;margin-bottom:10px}
+.done p{font-size:17px}
+.go{display:inline-block;background:var(--butter);color:var(--brown);font-weight:900;padding:4px 16px;border-radius:30px;margin-top:10px;font-size:20px;transform:rotate(-2deg)}
+.hide{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brown);color:var(--butter);font-weight:900;padding:10px 20px;border-radius:30px;transition:transform .3s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.reset{display:block;margin:26px auto 0;background:none;border:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:14px}
+.sig{text-align:center;color:var(--soft);font-size:14px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.candles i.on:nth-child(4)::before{animation-delay:1.2s}.candles i.on:nth-child(5)::before{animation-delay:.2s}.candles i.on:nth-child(6)::before{animation-delay:.6s}.candles i.on:nth-child(7)::before{animation-delay:1s}
+.lead2{font-size:18px;line-height:1.5;margin:4px 0 22px;color:var(--soft)}
+.lead2 b{color:var(--ink)}
+.event{background:var(--brown);color:#F6EBDD;border-radius:20px;padding:16px;text-align:center}
+.event .k{display:inline-block;background:var(--butter);color:var(--brown);font-weight:900;font-size:14px;border-radius:20px;padding:2px 12px;margin-bottom:8px}
+.event textarea{background:#fff;text-align:center;font-weight:900;min-height:56px}
+.event small{display:block;font-size:13px;color:#DCCBBB;margin-top:6px}
+.split{display:flex;justify-content:space-around;height:34px;position:relative}
+.split::before,.split::after{content:"";position:absolute;top:0;width:3px;height:100%;background:var(--bd)}
+.split::before{right:24%;transform:skewX(-30deg)}
+.split::after{left:24%;transform:skewX(30deg)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.door{border:3px solid var(--bd);border-radius:120px 120px 14px 14px;padding:30px 10px 14px;background:#fff;position:relative}
+.door.a{background:#EFE7E1}
+.door.b{background:var(--blush);border-color:var(--brown);box-shadow:5px 5px 0 var(--rose)}
+.door h3{text-align:center;font-size:16px;font-weight:900;line-height:1.2;margin-bottom:10px}
+.door h3 em{display:block;font-style:normal;font-size:12px;font-weight:300;color:var(--soft);margin-top:2px}
+.f{margin-bottom:9px}
+.f label{display:block;font-size:13px;font-weight:900;color:var(--soft);margin-bottom:3px}
+.door.b .f label{color:var(--wine)}
+.f textarea{min-height:58px;font-size:15px;padding:7px 9px;border-radius:10px}
+.door.a textarea{background:#fff}
+.exbtn{font:inherit;font-size:15px;font-weight:900;background:none;border:2px dashed var(--bd);border-radius:30px;padding:5px 14px;color:var(--ink);cursor:pointer;margin:0 0 14px}
+.exbox{background:#fff;border:2px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:18px;font-size:15px;line-height:1.45}
+.exbox .ev{text-align:center;font-weight:900;font-size:16px;margin-bottom:10px}
+.exbox .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exbox .cols div{border-radius:12px;padding:10px}
+.exbox .c1{background:#EFE7E1}.exbox .c2{background:var(--blush)}
+.exbox h4{font-size:14px;font-weight:900;margin-bottom:6px}
+.exbox p{margin-bottom:5px}.exbox p b{font-size:12px;display:block;color:var(--soft)}
+.q{font-size:16px;line-height:1.5;margin-top:16px}
+.q ul{list-style:none;margin-top:6px}
+.q li{padding-right:18px;position:relative;margin-bottom:3px}
+.q li::before{content:"";position:absolute;right:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--bright)}
+.lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 7</div></div>
+  <p class="shift">דלתות מסתובבות. <span class="hl">מעובדה לפרשנות נדיבה.</span></p>
+  <p class="lead2">אותו רגע בדיוק יכול להוביל לשני ערבים שונים לגמרי. <b>מה שקובע הוא לא מה שקרה, אלא הסיפור שאני מספרת לעצמי עליו.</b></p>
+
+  <button class="exbtn" id="exbtn" type="button">רוצה לראות דוגמה? ↓</button>
+  <div class="exbox hide" id="exbox">
+    <p class="ev">הוא חזר הביתה ולא אמר שלום.</p>
+    <div class="cols">
+      <div class="c1"><h4>דלת 1</h4>
+        <p><b>פרשנות</b>לא אכפת לו ממני.</p>
+        <p><b>רגש</b>עלבון, כעס.</p>
+        <p><b>תגובה</b>"שלום גם לך!" בציניות.</p>
+        <p><b>ואז?</b>ערב של ריחוק.</p></div>
+      <div class="c2"><h4>דלת 2</h4>
+        <p><b>פרשנות</b>כנראה היה לו יום קשה.</p>
+        <p><b>רגש</b>סקרנות, חמלה.</p>
+        <p><b>תגובה</b>"היי, יום קשה?" וחיבוק.</p>
+        <p><b>ואז?</b>הוא נפתח. אנחנו באותו צד.</p></div>
+    </div>
+  </div>
+
+  <section class="step" id="s1">
+    <div class="sh"><div class="n">1</div><div><h2>מה קרה?</h2><p>רק העובדה. מה מצלמה הייתה רואה.</p></div></div>
+    <div class="event"><span class="k">האירוע</span><textarea id="ev" data-k="ev"></textarea><small>בלי "תמיד", בלי "אף פעם", בלי למה.</small></div>
+    <div class="split"></div>
+    <div class="doors">
+      <div class="door a"><h3>דלת 1<em>הסיפור האוטומטי</em></h3>
+        <div class="f"><label>פרשנות</label><textarea data-k="a1"></textarea></div>
+        <div class="f"><label>רגש</label><textarea data-k="a2"></textarea></div>
+        <div class="f"><label>תגובה</label><textarea data-k="a3"></textarea></div>
+        <div class="f"><label>ואז מה קורה?</label><textarea data-k="a4"></textarea></div>
+      </div>
+      <div class="door b"><h3>דלת 2<em>הפרשנות הנדיבה</em></h3>
+        <div class="f"><label>פרשנות</label><textarea data-k="b1" placeholder="מה עוד יכול להיות נכון?"></textarea></div>
+        <div class="f"><label>רגש</label><textarea data-k="b2"></textarea></div>
+        <div class="f"><label>תגובה</label><textarea data-k="b3"></textarea></div>
+        <div class="f"><label>ואז מה קורה?</label><textarea data-k="b4"></textarea></div>
+      </div>
+    </div>
+    <div class="q">תקועה בדלת 2? נסי:
+      <ul><li>"מה אם הוא בכלל לא התכוון...?"</li><li>"מה עובר עליו עכשיו?"</li><li>"איך הייתי מפרשת את זה אצל חברה טובה?"</li></ul>
+    </div>
+  </section>
+
+  <section class="step" id="s2">
+    <div class="sh"><div class="n">2</div><div><h2>בפעם הבאה, באיזו דלת את נכנסת?</h2><p>לא חייבים להאמין לפרשנות הנדיבה כדי לנסות אותה. רק לפתוח את הדלת.</p></div></div>
+    <p class="lbl">מה אעשה אחרת:</p>
+    <textarea class="msg" data-k="next"></textarea>
+    <div class="row"><button class="btn" id="did" type="button">✓ בחרתי בדלת 2</button></div>
+  </section>
+
+  <section class="step done hide" id="s4">
+    <p class="big">פתחת דלת חדשה.</p>
+    <p>זה לא אומר שאין עובדות. זה אומר שאת בוחרת איזה סיפור להאכיל.<br>מה הרגשת? רשמי את זה בפנקס הזהב.</p>
+    <span class="go">אז יאללה, זוזי!</span>
+  </section>
+
+  <button class="reset" id="reset" type="button">להתחיל מחדש</button>
+  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="night7-v1";
+const fresh=()=>({f:{},did:false});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+const fields=()=>document.querySelectorAll("textarea[data-k]");
+function all(){fields().forEach(t=>t.value=st.f[t.dataset.k]||"");$("s4").classList.toggle("hide",!st.did);save()}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;save()});
+$("exbtn").onclick=()=>{const h=$("exbox").classList.toggle("hide");$("exbtn").textContent=h?"רוצה לראות דוגמה? ↓":"להסתיר את הדוגמה ↑"};
+$("did").onclick=()=>{st.did=true;all();toast("איזה יופי 💛");$("s4").scrollIntoView({behavior:"smooth",block:"center"})};
+$("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
+all();
+</script>
+</body>
+</html>
