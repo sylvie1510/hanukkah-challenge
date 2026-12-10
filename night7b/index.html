@@ -141,11 +141,6 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
     <div class="row"><button class="btn ghost" id="build" type="button">סדרי לי את הסיפור ↓</button></div>
     <p class="lbl">הסיפור החדש שלי:</p>
     <textarea class="msg story" data-k="o"></textarea>
-    <p class="lbl">רוצה לשתף אותו?</p>
-    <div class="row">
-      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
-      <button class="btn ghost" id="copy" type="button">העתקה</button>
-    </div>
     <div class="row"><button class="btn ghost" id="did" type="button">✓ סידרתי את הסיפור</button></div>
   </section>
 
@@ -200,8 +195,7 @@ function renderAdd(){
   document.querySelector('[data-add="p"]').innerHTML=PR.map(w=>`<button type="button" class="chip s" data-w="${w}">+ ${w}</button>`).join("");
 }
 function tline(){document.querySelectorAll("#tline span").forEach(s=>{const k={T:"t",E:"e",M:"m",P:"p",O:"o"}[s.dataset.l];s.classList.toggle("ok",!!(st.f[k]||"").trim())})}
-function updWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent(Q("o").value)}
-function all(){renderPre();document.querySelectorAll("[data-k]").forEach(t=>t.value=st.f[t.dataset.k]||"");tline();updWa();$("s4").classList.toggle("hide",!st.did);save()}
+function all(){renderPre();document.querySelectorAll("[data-k]").forEach(t=>t.value=st.f[t.dataset.k]||"");tline();$("s4").classList.toggle("hide",!st.did);save()}
 function fill(i){
   st.pre=i; KS.forEach((k,j)=>{st.f[k]=i<0?"":P[i][j]}); st.f.o=i<0?"":compose(); all();
   if(i<0){Q("t").focus();return}
@@ -210,15 +204,11 @@ function fill(i){
 $("presets").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
   const typed=[...KS,"o"].some(k=>(st.f[k]||"").trim());
   if(typed&&st.pre===null&&!confirm("להחליף את מה שכתבת בדוגמה?"))return; fill(+b.dataset.i)});
-document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;tline();if(k==="o")updWa();save()});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;tline();save()});
 document.querySelectorAll("[data-add]").forEach(box=>box.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
   const k=box.dataset.add, cur=(st.f[k]||"").trim(); st.f[k]=cur?cur+", "+b.dataset.w:b.dataset.w; Q(k).value=st.f[k]; tline(); save()}));
 $("build").onclick=()=>{const s=compose();if(!s){toast("קודם כתבי מה קרה (T)");Q("t").focus();return}
-  st.f.o=s;Q("o").value=s;Q("o").classList.remove("pop");void Q("o").offsetWidth;Q("o").classList.add("pop");tline();updWa();save()};
-$("wa").addEventListener("click",e=>{if(!Q("o").value.trim()){e.preventDefault();toast("קודם סדרי את הסיפור");}});
-$("copy").onclick=async()=>{const t=Q("o").value;if(!t.trim()){toast("קודם סדרי את הסיפור");return}
-  try{await navigator.clipboard.writeText(t)}catch(e){Q("o").select();try{document.execCommand("copy")}catch(_){}}
-  toast("הועתק 💛")};
+  st.f.o=s;Q("o").value=s;Q("o").classList.remove("pop");void Q("o").offsetWidth;Q("o").classList.add("pop");tline();save()};
 $("did").onclick=()=>{st.did=true;all();toast("איזה יופי 💛");$("s4").scrollIntoView({behavior:"smooth",block:"center"})};
 $("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
 renderAdd();all();
