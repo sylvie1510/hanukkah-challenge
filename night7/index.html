@@ -110,6 +110,10 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .q ul{list-style:none;margin-top:6px}
 .q li{padding-right:18px;position:relative;margin-bottom:3px}
 .q li::before{content:"";position:absolute;right:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--bright)}
+.chips{margin-bottom:14px}
+.chip.on{transform:none}
+@keyframes pop{from{background:var(--butter)}to{}}
+.pop{animation:pop 1.1s ease-out}
 .lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
 </style>
 </head>
@@ -120,25 +124,10 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
   <p class="shift">דלתות מסתובבות. <span class="hl">מעובדה לפרשנות נדיבה.</span></p>
   <p class="lead2">אותו רגע בדיוק יכול להוביל לשני ערבים שונים לגמרי. <b>מה שקובע הוא לא מה שקרה, אלא הסיפור שאני מספרת לעצמי עליו.</b></p>
 
-  <button class="exbtn" id="exbtn" type="button">רוצה לראות דוגמה? ↓</button>
-  <div class="exbox hide" id="exbox">
-    <p class="ev">הוא חזר הביתה ולא אמר שלום.</p>
-    <div class="cols">
-      <div class="c1"><h4>דלת 1</h4>
-        <p><b>פרשנות</b>לא אכפת לו ממני.</p>
-        <p><b>רגש</b>עלבון, כעס.</p>
-        <p><b>תגובה</b>"שלום גם לך!" בציניות.</p>
-        <p><b>ואז?</b>ערב של ריחוק.</p></div>
-      <div class="c2"><h4>דלת 2</h4>
-        <p><b>פרשנות</b>כנראה היה לו יום קשה.</p>
-        <p><b>רגש</b>סקרנות, חמלה.</p>
-        <p><b>תגובה</b>"היי, יום קשה?" וחיבוק.</p>
-        <p><b>ואז?</b>הוא נפתח. אנחנו באותו צד.</p></div>
-    </div>
-  </div>
 
   <section class="step" id="s1">
-    <div class="sh"><div class="n">1</div><div><h2>מה קרה?</h2><p>רק העובדה. מה מצלמה הייתה רואה.</p></div></div>
+    <div class="sh"><div class="n">1</div><div><h2>מה קרה?</h2><p>בחרי מצב שמוכר לך, והדלתות יתמלאו. אפשר לשנות כל מילה.</p></div></div>
+    <div class="chips" id="presets"></div>
     <div class="event"><span class="k">האירוע</span><textarea id="ev" data-k="ev"></textarea><small>בלי "תמיד", בלי "אף פעם", בלי למה.</small></div>
     <div class="split"></div>
     <div class="doors">
@@ -179,17 +168,29 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY="night7-v1";
-const fresh=()=>({f:{},did:false});
+const KEY="night7-v2";
+const P=[["הוא חזר הביתה ולא אמר שלום", "לא אכפת לו ממני", "עלבון, כעס", "\"שלום גם לך!\" בציניות", "ערב של ריחוק", "כנראה היה לו יום קשה", "סקרנות, חמלה", "\"היי, יום קשה?\" וחיבוק", "הוא נפתח, ואנחנו באותו צד"], ["הוא אמר שיחזור בשמונה וחזר בעשר", "אני לא בראש סדר העדיפויות שלו", "עלבון, בדידות", "שתיקה רועמת, או \"כרגיל\"", "הוא מתגונן, והערב קר", "משהו התעכב, והוא בטח לחוץ בעצמו", "אכזבה, אבל גם חמלה", "\"התבאסתי שהתעכבת. מה קרה?\"", "הוא מסביר, ואנחנו סוגרים את הערב יחד"], ["שלחתי לו הודעה והוא לא ענה שעות", "לא אכפת לו ממני", "חרדה, כעס", "\"נחמד שאתה עונה...\"", "הוא מרגיש מותקף ומתרחק", "הוא בעומס ולא רואה את הטלפון", "שקט, סקרנות", "\"יום עמוס? חושבת עליך\"", "הוא עונה כשמתפנה, בחום"], ["הוא בטלפון כשאני מדברת איתו", "מה שאני אומרת לא מעניין אותו", "עלבון, לבד", "\"תמשיך בטלפון, אני מדברת לקיר\"", "הריב הוא על הטלפון, ולא על מה שרציתי להגיד", "הוא באמצע משהו ולא קלט שהתחלתי שיחה", "סבלנות", "\"חשוב לי לספר לך משהו. יש לך דקה?\"", "הוא מניח את הטלפון ומקשיב"], ["הוא שכח לשאול איך היה בפגישה החשובה שלי", "הוא לא באמת מקשיב לי", "פגיעה", "\"ברור ששכחת\"", "הוא מתגונן, ואני נשארת לבד עם זה", "יש לו הרבה על הראש. זה לא אומר שאני לא חשובה", "אכזבה, עם רכות", "\"רציתי לספר לך איך היה בפגישה\"", "הוא שואל, ואני מקבלת את השיחה שרציתי"], ["הוא הציע פתרון כשרק רציתי שיקשיב", "הוא לא מבין אותי", "תסכול", "\"עזוב, אין טעם\"", "שנינו מתוסכלים", "ככה הוא מנסה לעזור לי", "הוקרה", "\"תודה. עכשיו אני רק צריכה שתקשיב\"", "הוא מקשיב, ואני מרגישה מובנת"], ["הוא נרדם מול הטלוויזיה בערב שתכננו יחד", "לא בא לו עליי", "דחייה", "הולכת לישון פגועה", "בוקר מתוח", "הוא פשוט גמור", "עצב קטן, חמלה", "שמה עליו שמיכה. מחר: \"בא לי שנשלים את הערב שלנו\"", "קובעים ערב חדש"], ["הוא העיר לי על משהו ליד חברים", "הוא מזלזל בי", "בושה, כעס", "עוקצת בחזרה", "ריב מול כולם", "הוא לא שם לב איך זה נשמע", "פגיעה, אבל בלי מלחמה", "אחר כך, לבד: \"מה שאמרת שם פגע בי\"", "הוא מבין, ואולי מתנצל"], ["הוא לא שאל איך היה לי היום", "לא מעניין אותו מה עובר עליי", "בדידות", "שותקת ומתרחקת", "שנינו בטלפונים", "הוא עוד לא נחת מהיום שלו", "סבלנות", "\"בא לי לספר לך על היום שלי\"", "שיחה אמיתית"], ["הוא אמר \"לא\" לבקשה שלי", "הוא לא מתחשב בי", "דחייה", "\"ידעתי. אין טעם לבקש\"", "אני מפסיקה לבקש", "הלא שלו הוא לא נגדי, אלא בעדו", "אכזבה, וגאווה שביקשתי", "\"אוקיי. מתי כן יתאים?\"", "מוצאים זמן אחר"]];
+const KS=["ev","a1","a2","a3","a4","b1","b2","b3","b4"];
+const fresh=()=>({f:{},did:false,pre:null});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
 const fields=()=>document.querySelectorAll("textarea[data-k]");
-function all(){fields().forEach(t=>t.value=st.f[t.dataset.k]||"");$("s4").classList.toggle("hide",!st.did);save()}
+function renderPre(){$("presets").innerHTML=P.map((x,i)=>`<button type="button" class="chip${st.pre===i?" on":""}" data-i="${i}">${x[0]}</button>`).join("")+`<button type="button" class="chip${st.pre===-1?" on":""}" data-i="-1">✍️ משהו אחר, אכתוב בעצמי</button>`}
+function fill(i){
+  st.pre=i; KS.forEach((k,j)=>{st.f[k]=i<0?"":P[i][j]}); all();
+  if(i<0){document.querySelector('[data-k="ev"]').focus();return}
+  KS.forEach((k,j)=>{const t=document.querySelector(`[data-k="${k}"]`);t.classList.remove("pop");setTimeout(()=>{void t.offsetWidth;t.classList.add("pop")},j*110)});
+  document.querySelector(".event").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function all(){renderPre();fields().forEach(t=>t.value=st.f[t.dataset.k]||"");$("s4").classList.toggle("hide",!st.did);save()}
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;save()});
-$("exbtn").onclick=()=>{const h=$("exbox").classList.toggle("hide");$("exbtn").textContent=h?"רוצה לראות דוגמה? ↓":"להסתיר את הדוגמה ↑"};
+$("presets").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const i=+b.dataset.i;
+  const typed=KS.some(k=>(st.f[k]||"").trim());
+  if(typed&&st.pre===null&&!confirm("להחליף את מה שכתבת בדוגמה?"))return;
+  fill(i)});
 $("did").onclick=()=>{st.did=true;all();toast("איזה יופי 💛");$("s4").scrollIntoView({behavior:"smooth",block:"center"})};
 $("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
 all();
