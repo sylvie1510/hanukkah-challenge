@@ -104,6 +104,10 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .note .w{font-size:21px;font-weight:900;line-height:1.4;text-align:center;margin-bottom:16px;color:var(--wine)}
 .note p{font-size:16px;line-height:1.6;padding:8px 0;border-top:1px solid #EADBCB}
 .note p b{display:inline-block;background:var(--brown);color:var(--butter);border-radius:20px;padding:0 10px;font-size:13px;margin-left:6px;line-height:1.7}
+.nt{display:block;width:100%;border:0;background:transparent;font:inherit;color:inherit;resize:none;overflow:hidden;padding:2px 0;min-height:0;border-radius:0;line-height:1.5}
+.nt:focus{outline:2px dashed var(--rose);outline-offset:2px}
+.note textarea.w{font-size:21px;font-weight:900;color:var(--wine);text-align:center}
+.note p .nt{margin-top:6px;font-size:17px}
 .note .sign{text-align:left;font-size:13px;color:var(--soft);margin-top:10px}
 @keyframes fold{0%{transform:none}30%{transform:perspective(700px) rotateX(70deg) scaleY(.6)}55%{transform:perspective(700px) rotateX(80deg) scale(.45,.3)}100%{transform:translateY(240px) scale(.12) rotate(-8deg);opacity:0}}
 .note.folding{animation:fold 1.7s cubic-bezier(.6,.05,.4,1) forwards}
@@ -124,35 +128,17 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
   <p class="shift">נר שמיני. <span class="hl">ויהי אור.</span></p>
   <p class="lead2">יש מנהג ששמעתי עליו: בלילה של הנר השמיני כותבים משאלה על פתק, ומשאירים אותו מתחת לחנוכייה אחרי שהנרות כבו. <b>הערב נכתוב פתק כזה.</b></p>
 
-  <section class="step" id="s1">
-    <div class="sh"><div class="n">1</div><div><h2>יהי אור: המשאלות</h2><p>תכתבי את מה שאת באמת רוצה. גם אם כבר הרבה זמן לא אמרת את זה בקול, אפילו לעצמך.</p></div></div>
-    <p class="lbl">מה אני מאחלת לנו בזוגיות שלנו?</p>
-    <textarea data-k="us"></textarea>
-    <p class="lbl">ומה אני מאחלת לעצמי להרגיש בתוכה?</p>
-    <div class="chips" id="feels"></div>
-    <div class="r"><input id="ownFeel" maxlength="60" placeholder="להרגיש..."><button id="ownBtn" type="button">+ הוסיפי</button></div>
-  </section>
 
-  <section class="step" id="s2">
-    <div class="sh"><div class="n">2</div><div><h2>תקראי, ותבחרי משאלה אחת</h2></div></div>
-    <div class="wishes" id="wishes"></div>
-  </section>
 
-  <section class="step" id="s3">
-    <div class="sh"><div class="n">3</div><div><h2>ויהי אור</h2><p>יש את הרגע של <b>יהי אור</b>, שבו אני אומרת מה אני מבקשת. ויש את הרגע של <b>ויהי אור</b>, שבו אני שואלת את עצמי מה אני יכולה לעשות היום כדי לתת למשאלה קצת מקום בחיים שלי.</p></div></div>
-    <div class="f"><label>איך אני רוצה שזה ייראה בינינו?</label><textarea data-k="how"></textarea></div>
-    <div class="f"><label>הצעד הקטן <small>פעם ביום, כדי להרגיש קצת מזה כבר עכשיו</small></label><textarea data-k="small"></textarea></div>
-    <div class="f"><label>הצעד הגדול יותר <small>פעם בשבוע, כדי לתת לזה מקום בינינו</small></label><textarea data-k="big"></textarea></div>
-  </section>
 
   <section class="step" id="s4">
-    <div class="sh"><div class="n">4</div><div><h2>הפתק שלי</h2><p>ואז תקפלי את הפתק ותשאירי אותו מתחת לחנוכייה.</p></div></div>
+    <div class="sh"><div class="n">✦</div><div><h2>הפתק שלי</h2><p>מה אני מאחלת לנו בזוגיות שלנו? ומה אני מאחלת לעצמי להרגיש בתוכה? תבחרי משאלה אחת, ומתחתיה שני צעדים. ואז תקפלי את הפתק ותשאירי אותו מתחת לחנוכייה.</p></div></div>
     <div class="stage">
       <div class="note" id="note">
         <h3>המשאלה שלי</h3>
-        <div class="w" id="nWish">...</div>
-        <p><b>פעם ביום</b><span id="nSmall"></span></p>
-        <p><b>פעם בשבוע</b><span id="nBig"></span></p>
+        <textarea class="w nt" data-k="wish" rows="1" placeholder="המשאלה שלי..."></textarea>
+        <p><b>פעם ביום</b><textarea class="nt" data-k="small" rows="1" placeholder="הצעד הקטן שאני יכולה לעשות כדי להרגיש קצת מזה כבר עכשיו"></textarea></p>
+        <p><b>פעם בשבוע</b><textarea class="nt" data-k="big" rows="1" placeholder="הצעד הגדול יותר כדי לתת לזה מקום בינינו"></textarea></p>
         <div class="sign">נר שמיני · ויהי אור</div>
       </div>
       <div class="menorah" id="menorah">
@@ -173,15 +159,6 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
     <div class="row hide" id="againRow"><button class="btn ghost" id="unfold" type="button">לפתוח את הפתק שוב</button><button class="btn ghost" id="saveImg2" type="button">שמירה כתמונה</button></div>
   </section>
 
-  <section class="step" id="s5">
-    <div class="sh"><div class="n">5</div><div><h2>לבקש מתוך מלאות <small style="font-weight:300;font-size:14px;color:var(--soft)">(לא חובה)</small></h2><p>הרצון שלי לקבל עדיין חשוב. ומתוך זה שכבר נתתי לזה קצת מקום, לפעמים קל לי יותר לבקש. יש לי מילים למה שאני רוצה, ויש בינינו רגע ממשי שאפשר לחזור אליו.</p></div></div>
-    <div class="quote">למשל: <b>"אתה יודע מה אני אוהבת? כשאתה יוזם משהו רק בשביל שנינו. זה גורם לי להרגיש שאתה רוצה להיות איתי. הייתי רוצה יותר מזה."</b></div>
-    <textarea class="msg" data-k="msg"></textarea>
-    <div class="row">
-      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
-      <button class="btn ghost" id="copy" type="button">העתקה</button>
-    </div>
-  </section>
 
   <section class="step done hide" id="s6">
     <p class="big">ויהי אור.</p>
@@ -195,78 +172,35 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY="night8-v1";
-const FEELS=[
- ["מחוזרת","להרגיש מחוזרת",["הודעה באמצע היום שאומרת \"חשבתי עלייך\". שאחד מאיתנו יגיד לשני: \"בא לי לצאת איתך, אני דואג להכול\".","לשלוח לו הודעה אחת באמצע היום: \"חשבתי עליך\".","להזמין אותו לדייט, ולדאוג להכול."]],
- ["קלילות","להרגיש שיש בינינו שוב קלילות",["לצחוק יחד, לעשות שטויות, לא לקחת כל דבר ללב.","לשלוח לו משהו שהצחיק אותי, או להציע \"בוא נעשה שטות\".","ערב של משחק או סרט מצחיק, בלי לדבר על לוגיסטיקה."]],
- ["שאנחנו צוות","להרגיש שאנחנו צוות",["להרגיש שאנחנו באותו צד מול העומס. מתכננים יחד, ולא כל אחד לבד.","לשאול אותו: \"במה אני יכולה לעזור לך היום?\"","ישיבת צוות קצרה: מה עובר על כל אחד ומה יעזור לנו השבוע."]],
- ["שיש לי על מי להישען","להרגיש שיש לי על מי להישען",["לספר לו מה קשה לי, ולהרגיש שהוא שם בשבילי.","לשתף אותו בדבר אחד שקשה לי היום.","לבקש ממנו עזרה בדבר אחד שאני תמיד סוחבת לבד."]],
- ["קרובה","להרגיש קרובה אליו",["מגע, מבט, זמן שקט שהוא רק שלנו.","חיבוק ארוך כשהוא חוזר הביתה.","ערב בלי מסכים, רק שנינו."]],
- ["נראית","להרגיש נראית",["שישאל, שיתעניין, שישים לב למה שעובר עליי.","לספר לו דבר אחד מהיום שלי, גם קטן.","חצי שעה של שיחה עלינו. לא על הילדים ולא על הלוגיסטיקה."]],
- ["נאהבת","להרגיש נאהבת",[ "","",""]],
- ["רצויה","להרגיש רצויה",["","",""]],
- ["בטוחה","להרגיש בטוחה",["","",""]],
- ["חופשייה","להרגיש חופשייה",["","",""]]
-];
-const fresh=()=>({f:{},feels:[],own:[],wish:null,folded:false});
+const KEY="night8-v2";
+const fresh=()=>({f:{},folded:false});
 let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
-const Q=k=>document.querySelector(`[data-k="${k}"]`);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
-
-function wishList(){
-  const out=[]; const us=(st.f.us||"").trim();
-  if(us) out.push({id:"us",t:us});
-  st.feels.forEach(i=>out.push({id:"f"+i,t:FEELS[i][1]}));
-  st.own.forEach((o,i)=>out.push({id:"o"+i,t:o}));
-  return out;
-}
-function renderFeels(){$("feels").innerHTML=FEELS.map((x,i)=>`<button type="button" class="chip${st.feels.includes(i)?" on":""}" data-i="${i}">${x[0]}</button>`).join("")+st.own.map((o,i)=>`<button type="button" class="chip on" data-o="${i}">${esc(o)} ×</button>`).join("")}
-function renderWishes(){
-  const L=wishList(); if(st.wish&&!L.some(x=>x.id===st.wish)) st.wish=null;
-  $("wishes").innerHTML=L.length?L.map(x=>`<button type="button" class="wish${x.id===st.wish?" on":""}" data-w="${x.id}">${esc(x.t)}</button>`).join(""):`<p class="empty">כשתכתבי משאלות בשלב 1, הן יופיעו כאן.</p>`;
-}
-function curWish(){const w=wishList().find(x=>x.id===st.wish);return w?w.t:""}
-function renderNote(){
-  $("nWish").textContent=curWish()||"...";
-  $("nSmall").textContent=(st.f.small||"").trim()||"...";
-  $("nBig").textContent=(st.f.big||"").trim()||"...";
+const grow=t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"};
+function render(){
   $("note").classList.toggle("hide",st.folded);$("note").classList.remove("folding");
   $("menorah").classList.toggle("show",st.folded);
   $("foldRow").classList.toggle("hide",st.folded);$("againRow").classList.toggle("hide",!st.folded);
   $("s6").classList.toggle("hide",!st.folded);
+  document.querySelectorAll(".nt").forEach(grow);
 }
-function updWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent(Q("msg").value)}
-function all(){document.querySelectorAll("[data-k]").forEach(t=>t.value=st.f[t.dataset.k]||"");renderFeels();renderWishes();renderNote();updWa();save()}
-
-document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;
-  if(k==="us")renderWishes(); if(k==="msg")updWa(); renderNote(); save()});
-$("feels").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
-  if(b.dataset.o!==undefined){st.own.splice(+b.dataset.o,1)}else{const i=+b.dataset.i;st.feels=st.feels.includes(i)?st.feels.filter(x=>x!==i):[...st.feels,i]}
-  renderFeels();renderWishes();renderNote();save()});
-function addOwn(){let v=$("ownFeel").value.trim();if(!v)return;if(!v.startsWith("להרגיש"))v="להרגיש "+v;st.own.push(v);$("ownFeel").value="";renderFeels();renderWishes();save()}
-$("ownBtn").onclick=addOwn;$("ownFeel").addEventListener("keydown",e=>{if(e.key==="Enter")addOwn()});
-$("wishes").addEventListener("click",e=>{const b=e.target.closest(".wish");if(!b)return;st.wish=b.dataset.w;
-  if(st.wish[0]==="f"){const p=FEELS[+st.wish.slice(1)][2];const typed=["how","small","big"].some(k=>(st.f[k]||"").trim());
-    if(p[0]&&(!typed||confirm("למלא את שלב 3 בדוגמה למשאלה הזאת?"))){["how","small","big"].forEach((k,j)=>{st.f[k]=p[j];const t=Q(k);t.value=p[j];t.classList.remove("pop");setTimeout(()=>{void t.offsetWidth;t.classList.add("pop")},j*140)})}}
-  renderWishes();renderNote();save()});
-$("fold").onclick=()=>{if(!curWish()){toast("קודם בחרי משאלה בשלב 2");return}
-  const n=$("note");n.classList.add("folding");setTimeout(()=>{st.folded=true;renderNote();save();$("menorah").scrollIntoView({behavior:"smooth",block:"center"})},1650)};
-$("unfold").onclick=()=>{st.folded=false;renderNote();save()};
-
+function all(){document.querySelectorAll("[data-k]").forEach(t=>t.value=st.f[t.dataset.k]||"");render();save()}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;grow(e.target);save()});
+$("fold").onclick=()=>{if(!(st.f.wish||"").trim()){toast("קודם כתבי את המשאלה");document.querySelector('[data-k="wish"]').focus();return}
+  $("note").classList.add("folding");setTimeout(()=>{st.folded=true;render();save();$("menorah").scrollIntoView({behavior:"smooth",block:"center"})},1650)};
+$("unfold").onclick=()=>{st.folded=false;render();save()};
 // candles in svg
 (function(){const g=$("cands");let h="";const C=[44,74,104,134,226,256,286,316], col=["#E3242B","#E2A7BF","#781114","#FAE08A","#E2A7BF","#E3242B","#FAE08A","#781114"];
   C.forEach((x,i)=>{h+=`<rect x="${x-6}" y="82" width="12" height="38" rx="2" fill="${col[i]}" stroke="#3A271C" stroke-width="1.5"/><ellipse class="fl" style="animation-delay:${i*.17}s" cx="${x}" cy="72" rx="6" ry="10" fill="#F5C24A"/><ellipse cx="${x}" cy="75" rx="2.6" ry="5" fill="#fff3c0"/>`});
   h+=`<rect x="173" y="40" width="14" height="32" rx="2" fill="#fff" stroke="#3A271C" stroke-width="1.5"/><ellipse class="fl" cx="180" cy="30" rx="7" ry="11" fill="#F5C24A"/><ellipse cx="180" cy="33" rx="3" ry="5.5" fill="#fff3c0"/>`;
   g.innerHTML=h;})();
-
 // save note as image
 function wrap(ctx,text,maxW){const words=text.split(/\s+/);const lines=[];let cur="";words.forEach(w=>{const t=cur?cur+" "+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
 async function saveImg(){
-  if(!curWish()){toast("קודם בחרי משאלה בשלב 2");return}
+  if(!(st.f.wish||"").trim()){toast("קודם כתבי את המשאלה");return}
   try{await document.fonts.ready}catch(e){}
   const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   x.fillStyle="#F5EEE6";x.fillRect(0,0,W,H);
@@ -274,7 +208,7 @@ async function saveImg(){
     x.fillStyle="rgba(226,167,191,.8)";x.save();x.translate(W/2,110);x.rotate(-0.05);x.fillRect(-90,-22,180,44);x.restore();
   x.direction="rtl";x.textAlign="center";x.fillStyle="#3A2419";
   x.font="900 54px Polin, sans-serif";x.fillText("המשאלה שלי",W/2,215);
-  x.fillStyle="#781114";x.font="900 50px Polin, sans-serif";let y=310;wrap(x,curWish(),760).forEach(l=>{x.fillText(l,W/2,y);y+=66});
+  x.fillStyle="#781114";x.font="900 50px Polin, sans-serif";let y=310;wrap(x,(st.f.wish||"").trim(),760).forEach(l=>{x.fillText(l,W/2,y);y+=66});
   y+=20;x.strokeStyle="#EADBCB";x.lineWidth=2;x.beginPath();x.moveTo(180,y);x.lineTo(900,y);x.stroke();y+=70;x.textAlign="right";
   [["פעם ביום",st.f.small],["פעם בשבוע",st.f.big]].forEach(([lab,val])=>{
     x.fillStyle="#3A271C";x.font="900 30px Polin, sans-serif";const lw=x.measureText(lab).width+40;
@@ -287,10 +221,6 @@ async function saveImg(){
     const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="הפתק-שלי.png";document.body.appendChild(a);a.click();a.remove();toast("נשמר 💛")},"image/png");
 }
 $("saveImg").onclick=saveImg;$("saveImg2").onclick=saveImg;
-$("copy").onclick=async()=>{const t=Q("msg").value;if(!t.trim()){toast("קודם כתבי את הבקשה");return}
-  try{await navigator.clipboard.writeText(t)}catch(e){Q("msg").select();try{document.execCommand("copy")}catch(_){}}
-  toast("הועתק 💛")};
-$("wa").addEventListener("click",e=>{if(!Q("msg").value.trim()){e.preventDefault();toast("קודם כתבי את הבקשה")}});
 $("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
 all();
 </script>
