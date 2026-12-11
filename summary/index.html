@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הסיכום שלי | 8 נרות, 8 תזוזות</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="polin.css">
+<style>
+:root{--ink:#3A2419;--soft:#7A6253;--bd:#5E4231;--brown:#3A271C;--wine:#781114;--bright:#E3242B;--rose:#E2A7BF;--bg:#F5EEE6;--blush:#EEDFD0;--butter:#FAE08A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:Polin,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.5;font-size:17px}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+b,strong{font-weight:900}
+.hl{background:linear-gradient(transparent 62%,var(--rose) 62%)}
+
+/* header */
+.candles{display:flex;gap:9px;height:46px;align-items:flex-end;margin-bottom:12px}
+.candles i{width:10px;height:32px;border-radius:3px;position:relative;background:repeating-linear-gradient(-45deg,var(--wine) 0 5px,var(--rose) 5px 8px);opacity:.25}
+.candles i.on{opacity:1}
+.candles i.on::before{content:"";position:absolute;left:50%;top:-18px;width:10px;height:15px;margin-left:-5px;background:radial-gradient(circle at 50% 70%,#fff3c0 0 30%,#F5C24A 32% 70%,var(--bright) 100%);border-radius:50%/62% 62% 38% 38%;animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candles i.on:nth-child(2)::before{animation-delay:.4s}.candles i.on:nth-child(3)::before{animation-delay:.8s}
+@keyframes fl{to{transform:scale(.9,1.08) rotate(3deg)}}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-weight:900;font-size:44px;line-height:1.05}
+.tag{background:var(--brown);color:var(--butter);font-weight:900;font-size:16px;padding:4px 14px;border-radius:30px;transform:rotate(-3deg)}
+.shift{font-size:19px;font-weight:900;margin:12px 0 4px}
+
+.intro{font-size:18px;color:var(--soft);margin-bottom:22px}
+
+/* steps */
+.step{background:#fff;border:3px solid var(--bd);border-radius:20px;padding:20px 18px;margin-bottom:18px;transition:opacity .35s,transform .35s}
+.step.locked{opacity:.38;pointer-events:none;filter:grayscale(.4)}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bright);color:#FFF4EC;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--wine)}
+.sh h2{font-size:21px;font-weight:900;line-height:1.3}
+.sh p{font-size:15px;color:var(--soft);margin-top:2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;background:var(--bg);border:2px solid var(--bd);border-radius:30px;padding:5px 14px;color:var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--brown);color:var(--butter);font-weight:900;transform:rotate(-2deg)}
+.chip.dim{opacity:.4}
+.own{display:flex;gap:8px;margin-top:12px}
+.own input{flex:1;font:inherit;font-size:16px;border:2px dashed var(--bd);border-radius:30px;padding:6px 14px;background:transparent;color:var(--ink);min-width:0}
+.own button,.btn{font:inherit;font-weight:900;cursor:pointer;border-radius:30px;border:3px solid var(--brown)}
+.own button{background:var(--butter);color:var(--ink);font-size:15px;padding:4px 14px;border-width:2px}
+.count{margin-top:12px;font-size:15px;color:var(--soft)}
+.count b{color:var(--bright)}
+
+.moment{background:var(--blush);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.moment label{display:block;font-weight:900;font-size:17px;margin-bottom:6px}
+.moment label em{font-style:normal;background:var(--brown);color:var(--butter);border-radius:20px;padding:1px 10px;margin-left:4px}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;border:2px solid var(--bd);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink);resize:vertical;min-height:62px}
+textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.msg{min-height:110px;font-size:17px;font-weight:900;background:var(--blush)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font-size:17px;padding:11px 22px;background:var(--bright);color:#FFF4EC;box-shadow:4px 4px 0 var(--brown);transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--brown)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.how{font-size:15px;line-height:1.5;margin-top:14px;padding-right:12px;border-right:4px solid var(--rose);color:var(--soft)}
+.how b{color:var(--ink)}
+
+.done{text-align:center;padding:26px 18px;background:var(--brown);color:#F6EBDD;border-color:var(--brown)}
+.done .big{font-size:26px;font-weight:900;color:var(--butter);line-height:1.25;margin-bottom:10px}
+.done p{font-size:17px}
+.go{display:inline-block;background:var(--butter);color:var(--brown);font-weight:900;padding:4px 16px;border-radius:30px;margin-top:10px;font-size:20px;transform:rotate(-2deg)}
+.hide{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brown);color:var(--butter);font-weight:900;padding:10px 20px;border-radius:30px;transition:transform .3s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.reset{display:block;margin:26px auto 0;background:none;border:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:14px}
+.sig{text-align:center;color:var(--soft);font-size:14px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.candles i.on:nth-child(4)::before{animation-delay:1.2s}.candles i.on:nth-child(5)::before{animation-delay:.2s}.candles i.on:nth-child(6)::before{animation-delay:.6s}.candles i.on:nth-child(7)::before{animation-delay:1s}.candles i.on:nth-child(8)::before{animation-delay:1.4s}
+.lead2{font-size:17px;line-height:1.55;margin:4px 0 22px;color:var(--soft)}
+.lead2 b{color:var(--ink)}
+.nights{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.night{font:inherit;text-align:right;display:flex;gap:8px;align-items:center;background:var(--bg);border:2px solid var(--bd);border-radius:14px;padding:8px 10px;cursor:pointer;color:var(--ink);font-size:15px;line-height:1.3}
+.night i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--bright);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+.night.on{background:var(--brown);color:var(--butter);font-weight:900;border-color:var(--brown)}
+.night.on i{background:var(--butter);color:var(--brown)}
+.lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
+.wins{background:var(--butter);border:3px solid var(--brown);border-radius:20px;padding:18px;margin-bottom:18px;box-shadow:5px 5px 0 var(--rose)}
+.wins h2{font-size:24px;font-weight:900;line-height:1.2;margin-bottom:4px}
+.wins p{font-size:15px;margin-bottom:10px}
+.wins textarea{background:#fff}
+.btn.sm{font-size:15px;padding:8px 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <div class="top"><h1><span class="hl">הסיכום שלי</span></h1><div class="tag">8 נרות</div></div>
+  <p class="shift">8 נרות, 8 תזוזות. <span class="hl">ואת לא עץ.</span></p>
+  <p class="lead2">שמונה ערבים של תזוזות קטנות. לפני שממשיכות הלאה, עוצרות רגע ומסתכלות אחורה. <b>מה זז אצלך?</b></p>
+
+  <section class="step">
+    <div class="sh"><div class="n">1</div><div><h2>מה עשיתי השבוע אחרת?</h2><p>משהו שעשיתי, אמרתי, או בחרתי לא לעשות.</p></div></div>
+    <textarea class="msg" data-k="diff"></textarea>
+  </section>
+
+  <section class="step">
+    <div class="sh"><div class="n">2</div><div><h2>לאיזה יום הכי התחברתי?</h2></div></div>
+    <div class="nights" id="nights"></div>
+    <p class="lbl">למה דווקא הוא?</p>
+    <textarea data-k="why"></textarea>
+  </section>
+
+  <section class="step">
+    <div class="sh"><div class="n">3</div><div><h2>מה השתנה בעקבות השינוי שלי?</h2><p>אצלי, אצלו, בינינו. גם אם זה קטן.</p></div></div>
+    <textarea class="msg" data-k="changed"></textarea>
+  </section>
+
+  <div class="wins">
+    <h2>הצלחות קטנות הן גם הצלחות.</h2>
+    <p>הצלחה קטנה אחת שאני גאה בה:</p>
+    <textarea data-k="win"></textarea>
+  </div>
+
+  <section class="step">
+    <div class="row" style="margin-top:0">
+      <button class="btn" id="saveImg" type="button">שמירה כתמונה</button>
+      <button class="btn ghost" id="copy" type="button">העתקה</button>
+      <button class="btn ghost" id="did" type="button">✓ סיימתי</button>
+    </div>
+  </section>
+
+  <section class="step done hide" id="s4">
+    <p class="big">את לא עץ.</p>
+    <p>שמונה נרות, ואת זזת. גם הצעד הכי קטן הוא תזוזה.<br>תמשיכי לבחור בזה, גם ביום רגיל לגמרי.</p>
+    <span class="go">אז יאללה, זוזי!</span>
+  </section>
+
+  <button class="reset" id="reset" type="button">להתחיל מחדש</button>
+  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="summary-v1";
+const N=["תפילת הגשטלט","אנחנו לא יודעים הכול","מה אני אוהבת בו","פשוט תודה","הזמנות לחיבור","לבקש מה כן","הסיפור שאני מספרת","ויהי אור"];
+const fresh=()=>({f:{},night:null,did:false});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+function renderN(){$("nights").innerHTML=N.map((n,i)=>`<button type="button" class="night${st.night===i?" on":""}" data-i="${i}"><i>${i+1}</i>${n}</button>`).join("")}
+function all(){renderN();document.querySelectorAll("[data-k]").forEach(t=>t.value=st.f[t.dataset.k]||"");$("s4").classList.toggle("hide",!st.did);save()}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;save()});
+$("nights").addEventListener("click",e=>{const b=e.target.closest(".night");if(!b)return;const i=+b.dataset.i;st.night=st.night===i?null:i;renderN();save()});
+const c=k=>(st.f[k]||"").trim();
+function asText(){const L=[];
+  if(c("diff"))L.push("מה עשיתי אחרת: "+c("diff"));
+  if(st.night!==null)L.push(`הכי התחברתי לנר ${st.night+1}, ${N[st.night]}`+(c("why")?": "+c("why"):""));
+  if(c("changed"))L.push("מה השתנה: "+c("changed"));
+  if(c("win"))L.push("הצלחה קטנה: "+c("win"));
+  return L.join("\n");}
+$("copy").onclick=async()=>{const t=asText();if(!t){toast("קודם כתבי משהו");return}
+  try{await navigator.clipboard.writeText(t)}catch(e){}toast("הועתק 💛")};
+$("did").onclick=()=>{st.did=true;all();toast("איזה יופי 💛");$("s4").scrollIntoView({behavior:"smooth",block:"center"})};
+function wrap(ctx,text,maxW){const out=[];String(text).split("\n").forEach(par=>{const words=par.split(/\s+/);let cur="";words.forEach(w=>{const t=cur?cur+" "+w:w;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t});out.push(cur)});return out}
+async function saveImg(){
+  if(!asText()){toast("קודם כתבי משהו");return}
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+  x.fillStyle="#F5EEE6";x.fillRect(0,0,W,H);
+  x.direction="rtl";x.textAlign="right";
+  x.fillStyle="#3A2419";x.font="900 72px Polin, sans-serif";x.fillText("הסיכום שלי",980,140);
+  x.fillStyle="#E2A7BF";x.fillRect(620,150,360,16);
+  x.fillStyle="#7A6253";x.font="300 32px Polin, sans-serif";x.fillText("8 נרות, 8 תזוזות. ואת לא עץ.",980,210);
+  let y=290;const blocks=[["מה עשיתי אחרת",c("diff")],["הנר שהכי התחברתי אליו",st.night!==null?`נר ${st.night+1}, ${N[st.night]}`+(c("why")?". "+c("why"):""):""],["מה השתנה",c("changed")]];
+  blocks.forEach(([lab,val])=>{if(!val||y>1060)return;
+    x.fillStyle="#3A271C";x.font="900 28px Polin, sans-serif";const lw=x.measureText(lab).width+36;x.beginPath();x.roundRect?x.roundRect(980-lw,y-32,lw,46,23):x.rect(980-lw,y-32,lw,46);x.fill();
+    x.fillStyle="#FAE08A";x.fillText(lab,962,y);y+=62;
+    x.fillStyle="#3A2419";x.font="300 36px Polin, sans-serif";wrap(x,val,880).slice(0,4).forEach(l=>{x.fillText(l,980,y);y+=50});y+=34});
+  if(c("win")){const top=Math.max(y,1000);x.fillStyle="#FAE08A";x.strokeStyle="#3A271C";x.lineWidth=5;x.beginPath();x.roundRect?x.roundRect(100,top-10,880,190,28):x.rect(100,top-10,880,190);x.fill();x.stroke();
+    x.fillStyle="#3A2419";x.font="900 34px Polin, sans-serif";x.fillText("הצלחות קטנות הן גם הצלחות.",940,top+44);
+    x.font="300 32px Polin, sans-serif";let yy=top+96;wrap(x,c("win"),820).slice(0,2).forEach(l=>{x.fillText(l,940,yy);yy+=44})}
+  x.textAlign="center";x.fillStyle="#7A6253";x.font="300 26px Polin, sans-serif";x.fillText("סילבי פרידמן",W/2,1290);x.direction="ltr";x.fillText("@sylvie_selfishlove",W/2,1326);
+  cv.toBlob(async b=>{const file=new File([b],"הסיכום-שלי.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"הסיכום שלי"});return}catch(e){if(e.name==="AbortError")return}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="הסיכום-שלי.png";document.body.appendChild(a);a.click();a.remove();toast("נשמר 💛")},"image/png");
+}
+$("saveImg").onclick=saveImg;
+$("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
+all();
+</script>
+</body>
+</html>
