@@ -108,6 +108,15 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .nt:focus{outline:2px dashed var(--rose);outline-offset:2px}
 .note textarea.w{font-size:21px;font-weight:900;color:var(--wine);text-align:center}
 .note p .nt{margin-top:6px;font-size:17px}
+.cal{margin-top:22px;padding-top:16px;border-top:2px dashed #E2CCB2}
+.calp{font-size:15px;color:var(--soft);margin:-4px 0 10px}
+.calrow{margin-bottom:10px;font-weight:900}
+.calrow input{font:inherit;font-size:17px;border:2px solid var(--bd);border-radius:10px;padding:4px 10px;margin-right:6px;background:#fff;color:var(--ink)}
+.calbox{background:var(--bg);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.calbox b{font-size:17px}
+.calsub{font-size:14px;color:var(--soft);margin-right:8px}
+.calbox .row{margin-top:8px}
+.btn.sm{font-size:15px;padding:7px 14px;box-shadow:3px 3px 0 var(--brown)}
 .note .sign{text-align:left;font-size:13px;color:var(--soft);margin-top:10px}
 @keyframes fold{0%{transform:none}30%{transform:perspective(700px) rotateX(70deg) scaleY(.6)}55%{transform:perspective(700px) rotateX(80deg) scale(.45,.3)}100%{transform:translateY(240px) scale(.12) rotate(-8deg);opacity:0}}
 .note.folding{animation:fold 1.7s cubic-bezier(.6,.05,.4,1) forwards}
@@ -157,8 +166,16 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
       <button class="btn ghost" id="saveImg" type="button">שמירה כתמונה</button>
     </div>
     <div class="row hide" id="againRow"><button class="btn ghost" id="unfold" type="button">לפתוח את הפתק שוב</button><button class="btn ghost" id="saveImg2" type="button">שמירה כתמונה</button></div>
+    <div class="cal">
+      <p class="lbl">תזכורת ביומן</p>
+      <p class="calp">שהצעדים לא יישארו רק על הפתק. בחרי שעה, והוסיפי ליומן:</p>
+      <div class="calrow"><label>באיזו שעה? <input type="time" id="calTime" value="20:00"></label></div>
+      <div class="calbox"><b>פעם ביום</b><span class="calsub">כל יום החל ממחר, ל־30 יום</span>
+        <div class="row"><a class="btn ghost sm" id="gDay" href="#" target="_blank" rel="noopener">Google יומן</a><button class="btn ghost sm" id="iDay" type="button">יומן אייפון / אחר</button></div></div>
+      <div class="calbox"><b>פעם בשבוע</b><span class="calsub">פעם בשבוע החל ממחר, ל־8 שבועות</span>
+        <div class="row"><a class="btn ghost sm" id="gWeek" href="#" target="_blank" rel="noopener">Google יומן</a><button class="btn ghost sm" id="iWeek" type="button">יומן אייפון / אחר</button></div></div>
+    </div>
   </section>
-
 
   <section class="step done hide" id="s6">
     <p class="big">ויהי אור.</p>
@@ -221,6 +238,23 @@ async function saveImg(){
     const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="הפתק-שלי.png";document.body.appendChild(a);a.click();a.remove();toast("נשמר 💛")},"image/png");
 }
 $("saveImg").onclick=saveImg;$("saveImg2").onclick=saveImg;
+// calendar reminders
+const pad=n=>String(n).padStart(2,"0");
+function startDate(){const [h,m]=($("calTime").value||"20:00").split(":").map(Number);const d=new Date();d.setDate(d.getDate()+1);d.setHours(h,m,0,0);return d}
+const fmt=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+function ev(kind){const d=startDate(),e=new Date(d.getTime()+15*60000);
+  const step=(st.f[kind==="day"?"small":"big"]||"").trim(), wish=(st.f.wish||"").trim();
+  return {title:(kind==="day"?"הצעד הקטן שלי: ":"הצעד הגדול שלי: ")+(step||"ויהי אור"),
+    details:(wish?"המשאלה שלי: "+wish+"\n":"")+"8 נרות, 8 תזוזות. ויהי אור.",
+    s:fmt(d),e:fmt(e),rr:kind==="day"?"RRULE:FREQ=DAILY;COUNT=30":"RRULE:FREQ=WEEKLY;COUNT=8"}}
+function gLink(kind){const x=ev(kind);return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.title)+"&details="+encodeURIComponent(x.details)+"&dates="+x.s+"/"+x.e+"&ctz=Asia/Jerusalem&recur="+encodeURIComponent(x.rr)}
+function ics(kind){const x=ev(kind),e2=t=>t.replace(/\\/g,"\\\\").replace(/[,;]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+  const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//8nerot//HE","BEGIN:VEVENT","UID:"+Date.now()+kind+"@8nerot","DTSTAMP:"+fmt(new Date()),"DTSTART:"+x.s,"DTEND:"+x.e,x.rr,"SUMMARY:"+e2(x.title),"DESCRIPTION:"+e2(x.details),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e2(x.title),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const b=new Blob([body],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(kind==="day"?"תזכורת-יומית":"תזכורת-שבועית")+".ics";document.body.appendChild(a);a.click();a.remove()}
+function needStep(kind){if(!(st.f[kind==="day"?"small":"big"]||"").trim()){toast(kind==="day"?"קודם כתבי את הצעד של פעם ביום":"קודם כתבי את הצעד של פעם בשבוע");return true}return false}
+["day","week"].forEach(k=>{const K=k==="day"?"Day":"Week";
+  $("g"+K).addEventListener("click",e=>{if(needStep(k)){e.preventDefault();return}e.currentTarget.href=gLink(k)});
+  $("i"+K).onclick=()=>{if(!needStep(k))ics(k)}});
 $("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
 all();
 </script>
