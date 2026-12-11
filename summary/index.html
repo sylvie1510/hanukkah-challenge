@@ -85,7 +85,7 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .night.on{background:var(--brown);color:var(--butter);font-weight:900;border-color:var(--brown)}
 .night.on i{background:var(--butter);color:var(--brown)}
 .lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
-.wins{background:var(--butter);border:3px solid var(--brown);border-radius:20px;padding:18px;margin-bottom:18px;box-shadow:5px 5px 0 var(--rose)}
+.wins{background:#FBEDBA;border:3px solid var(--brown);border-radius:20px;padding:18px;margin-bottom:18px;box-shadow:5px 5px 0 var(--rose)}
 .wins h2{font-size:24px;font-weight:900;line-height:1.2;margin-bottom:4px}
 .wins p{font-size:15px;margin-bottom:10px}
 .wins textarea{background:#fff}
@@ -179,7 +179,7 @@ async function saveImg(){
     x.fillStyle="#3A271C";x.font="900 28px Polin, sans-serif";const lw=x.measureText(lab).width+36;x.beginPath();x.roundRect?x.roundRect(980-lw,y-32,lw,46,23):x.rect(980-lw,y-32,lw,46);x.fill();
     x.fillStyle="#FAE08A";x.fillText(lab,962,y);y+=62;
     x.fillStyle="#3A2419";x.font="300 36px Polin, sans-serif";wrap(x,val,880).slice(0,4).forEach(l=>{x.fillText(l,980,y);y+=50});y+=34});
-  if(c("win")){const top=Math.max(y,1000);x.fillStyle="#FAE08A";x.strokeStyle="#3A271C";x.lineWidth=5;x.beginPath();x.roundRect?x.roundRect(100,top-10,880,190,28):x.rect(100,top-10,880,190);x.fill();x.stroke();
+  if(c("win")){const top=Math.max(y,1000);x.fillStyle="#FBEDBA";x.strokeStyle="#3A271C";x.lineWidth=5;x.beginPath();x.roundRect?x.roundRect(100,top-10,880,190,28):x.rect(100,top-10,880,190);x.fill();x.stroke();
     x.fillStyle="#3A2419";x.font="900 34px Polin, sans-serif";x.fillText("הצלחות קטנות הן גם הצלחות.",940,top+44);
     x.font="300 32px Polin, sans-serif";let yy=top+96;wrap(x,c("win"),820).slice(0,2).forEach(l=>{x.fillText(l,940,yy);yy+=44})}
   x.textAlign="center";x.fillStyle="#7A6253";x.font="300 26px Polin, sans-serif";x.fillText("סילבי פרידמן",W/2,1290);x.direction="ltr";x.fillText("@sylvie_selfishlove",W/2,1326);
