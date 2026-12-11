@@ -96,7 +96,7 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 <div class="wrap">
   <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   <div class="top"><h1><span class="hl">הסיכום שלי</span></h1><div class="tag">8 נרות</div></div>
-  <p class="shift">8 נרות, 8 תזוזות. <span class="hl">ואת לא עץ.</span></p>
+  <p class="shift">8 נרות, 8 תזוזות. <span class="hl">זוזי, את לא עץ.</span></p>
   <p class="lead2">שמונה ערבים של תזוזות קטנות. לפני שממשיכות הלאה, עוצרות רגע ומסתכלות אחורה. <b>מה זז אצלך?</b></p>
 
   <section class="step">
@@ -131,7 +131,7 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
   </section>
 
   <section class="step done hide" id="s4">
-    <p class="big">את לא עץ.</p>
+    <p class="big">זוזי, את לא עץ.</p>
     <p>שמונה נרות, ואת זזת. גם הצעד הכי קטן הוא תזוזה.<br>תמשיכי לבחור בזה, גם ביום רגיל לגמרי.</p>
     <span class="go">אז יאללה, זוזי!</span>
   </section>
@@ -173,7 +173,7 @@ async function saveImg(){
   x.direction="rtl";x.textAlign="right";
   x.fillStyle="#3A2419";x.font="900 72px Polin, sans-serif";x.fillText("הסיכום שלי",980,140);
   x.fillStyle="#E2A7BF";x.fillRect(620,150,360,16);
-  x.fillStyle="#7A6253";x.font="300 32px Polin, sans-serif";x.fillText("8 נרות, 8 תזוזות. ואת לא עץ.",980,210);
+  x.fillStyle="#7A6253";x.font="300 32px Polin, sans-serif";x.fillText("8 נרות, 8 תזוזות. זוזי, את לא עץ.",980,210);
   let y=290;const blocks=[["מה עשיתי אחרת",c("diff")],["הנר שהכי התחברתי אליו",st.night!==null?`נר ${st.night+1}, ${N[st.night]}`+(c("why")?". "+c("why"):""):""],["מה השתנה",c("changed")]];
   blocks.forEach(([lab,val])=>{if(!val||y>1060)return;
     x.fillStyle="#3A271C";x.font="900 28px Polin, sans-serif";const lw=x.measureText(lab).width+36;x.beginPath();x.roundRect?x.roundRect(980-lw,y-32,lw,46,23):x.rect(980-lw,y-32,lw,46);x.fill();
