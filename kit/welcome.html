@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>איזה כיף שאת כאן | 8 נרות, 8 תזוזות</title>
+<title>איזה כיף שאת כאן | 8 ימים, 8 תזוזות</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3A271C">
 <link rel="stylesheet" href="polin.css">
@@ -14,19 +14,30 @@
 .steps{text-align:right;margin:18px 0}
 .steps li{margin:8px 22px 8px 0;font-size:17px}
 </style>
+<style id="spark">
+.candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
+.candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
+.candles i::after{content:none!important;display:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
+.candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
+.candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <div class="candles" style="justify-content:center"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   <h1><span class="hl">איזה כיף שאת כאן</span></h1>
-  <p class="sub">8 נרות, 8 תזוזות. זוזי, את לא עץ.</p>
+  <p class="sub">8 ימים, 8 תזוזות. זוזי, את לא עץ.</p>
   <div class="card" style="margin-top:20px">
     <p>הקוד שלך לכניסה:</p>
     <div class="code">זוזי</div>
     <p class="soft" style="font-size:14px">שמרי אותו. צריך אותו כשנכנסים ממכשיר חדש.</p>
     <ol class="steps">
       <li>לוחצת על הכפתור למטה. הקוד כבר מוזן.</li>
-      <li>לוחצת "מתחילות היום". כל ערב נפתח נר חדש.</li>
+      <li>לוחצת "מתחילות היום". כל ערב נפתחת תזוזה חדשה.</li>
       <li>מוסיפה את האתגר למסך הבית ומכניסה תזכורת ביומן, ככה לא מפספסות ערב.</li>
     </ol>
     <a class="btn" href="./?code=zuzi" style="display:block;font-size:19px">כניסה לאתגר ←</a>

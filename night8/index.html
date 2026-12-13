@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>נר 8 | ויהי אור</title>
+<title>יום 8 | ויהי אור</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="polin.css">
 <style>
@@ -124,48 +124,60 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .glowc.show{display:block;animation:fadein .8s ease}
 @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .glowc svg{width:100%;max-width:360px;height:auto}
+.tw{animation:tw2 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}.t2{animation-delay:-1s}.t3{animation-delay:-1.8s}
+@keyframes tw2{to{transform:scale(.82) rotate(10deg)}}
 .fl{animation:fl2 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes fl2{to{transform:scale(.88,1.1) rotate(4deg)}}
 .glowc p{font-size:16px;color:var(--soft);margin-top:6px}
 .hide{display:none}
 </style>
+<style id="spark">
+.candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
+.candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
+.candles i::after{content:none!important;display:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
+.candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
+.candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-  <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 8</div></div>
-  <p class="shift">נר שמיני. <span class="hl">ויהי אור.</span></p>
+  <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">יום 8</div></div>
+  <p class="shift">יום שמיני. <span class="hl">ויהי אור.</span></p>
   <p class="lead2">בערב האחרון כותבים משאלה על פתק, ומניחים אותו ליד האור. <b>הערב נכתוב פתק כזה.</b></p>
 
 
 
 
   <section class="step" id="s4">
-    <div class="sh"><div class="n">✦</div><div><h2>הפתק שלי</h2><p>מה אני מאחלת לנו בזוגיות שלנו? ומה אני מאחלת לעצמי להרגיש בתוכה? תבחרי משאלה אחת, ומתחתיה שני צעדים. ואז תקפלי את הפתק ותניחי אותו ליד הנר.</p></div></div>
+    <div class="sh"><div class="n">✦</div><div><h2>הפתק שלי</h2><p>מה אני מאחלת לנו בזוגיות שלנו? ומה אני מאחלת לעצמי להרגיש בתוכה? תבחרי משאלה אחת, ומתחתיה שני צעדים. ואז תקפלי את הפתק ותניחי אותו באור.</p></div></div>
     <div class="stage">
       <div class="note" id="note">
         <h3>המשאלה שלי</h3>
         <textarea class="w nt" data-k="wish" rows="1" placeholder="המשאלה שלי..."></textarea>
         <p><b>פעם ביום</b><textarea class="nt" data-k="small" rows="1" placeholder="הצעד הקטן שאני יכולה לעשות כדי להרגיש קצת מזה כבר עכשיו"></textarea></p>
         <p><b>פעם בשבוע</b><textarea class="nt" data-k="big" rows="1" placeholder="הצעד הגדול יותר כדי לתת לזה מקום בינינו"></textarea></p>
-        <div class="sign">נר שמיני · ויהי אור</div>
+        <div class="sign">יום שמיני · ויהי אור</div>
       </div>
       <div class="glowc" id="glowc">
-        <svg viewBox="0 0 360 230" aria-label="נר דולק ופתק">
+        <svg viewBox="0 0 360 230" aria-label="ניצוץ של אור ופתק">
           <defs><radialGradient id="halo"><stop offset="0" stop-color="#FAE08A" stop-opacity=".95"/><stop offset=".45" stop-color="#FAE08A" stop-opacity=".45"/><stop offset="1" stop-color="#FAE08A" stop-opacity="0"/></radialGradient></defs>
-          <circle cx="180" cy="74" r="78" fill="url(#halo)"/>
-          <ellipse cx="180" cy="206" rx="74" ry="9" fill="#3A271C"/>
-          <rect x="150" y="100" width="60" height="104" rx="9" fill="#E2A7BF" stroke="#3A271C" stroke-width="2"/>
-          <path d="M150 116 Q165 124 172 114 L172 132 Q176 138 180 130" fill="none" stroke="#3A271C" stroke-width="1.5" opacity=".35"/>
-          <line x1="180" y1="100" x2="180" y2="90" stroke="#3A271C" stroke-width="2"/>
-          <ellipse class="fl" cx="180" cy="72" rx="13" ry="22" fill="#F5C24A"/><ellipse class="fl" cx="180" cy="78" rx="6" ry="12" fill="#fff3c0"/>
+          <circle cx="180" cy="104" r="96" fill="url(#halo)"/>
+          <path class="tw" d="M180 34 Q180 104 250 104 Q180 104 180 174 Q180 104 110 104 Q180 104 180 34 Z" fill="#F0B429"/>
+          <path class="tw t2" d="M122 42 Q122 58 138 58 Q122 58 122 74 Q122 58 106 58 Q122 58 122 42 Z" fill="#E2A7BF"/>
+          <path class="tw t3" d="M244 138 Q244 150 256 150 Q244 150 244 162 Q244 150 232 150 Q244 150 244 138 Z" fill="#E2A7BF"/>
+          <path class="tw t2" d="M250 43 Q250 52 259 52 Q250 52 250 61 Q250 52 241 52 Q250 52 250 43 Z" fill="#F0B429"/>
           <g transform="translate(220 190) rotate(-9)"><rect x="0" y="0" width="58" height="24" rx="2" fill="#FFFDF8" stroke="#E2CCB2"/><line x1="29" y1="0" x2="29" y2="24" stroke="#EADBCB"/><rect x="18" y="-4" width="22" height="7" fill="#E2A7BF" opacity=".8"/></g>
         </svg>
         <p>הפתק שלך ליד האור.</p>
       </div>
     </div>
     <div class="row" id="foldRow">
-      <button class="btn" id="fold" type="button">לקפל ולהניח ליד הנר</button>
+      <button class="btn" id="fold" type="button">לקפל ולהניח באור</button>
       <button class="btn ghost" id="saveImg" type="button">שמירה כתמונה</button>
     </div>
     <div class="row hide" id="againRow"><button class="btn ghost" id="unfold" type="button">לפתוח את הפתק שוב</button><button class="btn ghost" id="saveImg2" type="button">שמירה כתמונה</button></div>
@@ -182,12 +194,12 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 
   <section class="step done hide" id="s6">
     <p class="big">ויהי אור.</p>
-    <p>מחר, בתוך יום רגיל לגמרי, תעשי את הצעד הקטן הראשון שכתבת.<br><br>8 נרות. 8 תזוזות. זוזי, את לא עץ.</p>
+    <p>מחר, בתוך יום רגיל לגמרי, תעשי את הצעד הקטן הראשון שכתבת.<br><br>8 ימים. 8 תזוזות. זוזי, את לא עץ.</p>
     <span class="go">אז יאללה, זוזי!</span>
   </section>
 
   <button class="reset" id="reset" type="button">להתחיל מחדש</button>
-  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+  <p class="sig">8 ימים, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -212,7 +224,7 @@ document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset
 $("fold").onclick=()=>{if(!(st.f.wish||"").trim()){toast("קודם כתבי את המשאלה");document.querySelector('[data-k="wish"]').focus();return}
   $("note").classList.add("folding");setTimeout(()=>{st.folded=true;render();save();$("glowc").scrollIntoView({behavior:"smooth",block:"center"})},1650)};
 $("unfold").onclick=()=>{st.folded=false;render();save()};
-// candles in svg
+
 // save note as image
 function wrap(ctx,text,maxW){const words=text.split(/\s+/);const lines=[];let cur="";words.forEach(w=>{const t=cur?cur+" "+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
 async function saveImg(){
@@ -231,7 +243,7 @@ async function saveImg(){
     x.beginPath();x.roundRect?x.roundRect(900-lw,y-34,lw,48,24):x.rect(900-lw,y-34,lw,48);x.fill();
     x.fillStyle="#FAE08A";x.fillText(lab,880,y);y+=70;
     x.fillStyle="#3A2419";x.font="300 40px Polin, sans-serif";wrap(x,(val||"").trim()||"...",760).forEach(l=>{x.fillText(l,900,y);y+=58});y+=40});
-  x.textAlign="center";x.fillStyle="#7A6253";x.font="300 28px Polin, sans-serif";x.fillText("נר שמיני · ויהי אור · 8 נרות, 8 תזוזות",W/2,1225);
+  x.textAlign="center";x.fillStyle="#7A6253";x.font="300 28px Polin, sans-serif";x.fillText("יום שמיני · ויהי אור · 8 ימים, 8 תזוזות",W/2,1225);
   c.toBlob(async b=>{const file=new File([b],"הפתק-שלי.png",{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"הפתק שלי"});return}catch(e){if(e.name==="AbortError")return}}
     const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="הפתק-שלי.png";document.body.appendChild(a);a.click();a.remove();toast("נשמר 💛")},"image/png");
@@ -244,7 +256,7 @@ const fmt=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(
 function ev(kind){const d=startDate(),e=new Date(d.getTime()+15*60000);
   const step=(st.f[kind==="day"?"small":"big"]||"").trim(), wish=(st.f.wish||"").trim();
   return {title:(kind==="day"?"הצעד הקטן שלי: ":"הצעד הגדול שלי: ")+(step||"ויהי אור"),
-    details:(wish?"המשאלה שלי: "+wish+"\n":"")+"8 נרות, 8 תזוזות. ויהי אור.",
+    details:(wish?"המשאלה שלי: "+wish+"\n":"")+"8 ימים, 8 תזוזות. ויהי אור.",
     s:fmt(d),e:fmt(e),rr:kind==="day"?"RRULE:FREQ=DAILY;COUNT=30":"RRULE:FREQ=WEEKLY;COUNT=8"}}
 function gLink(kind){const x=ev(kind);return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(x.title)+"&details="+encodeURIComponent(x.details)+"&dates="+x.s+"/"+x.e+"&ctz=Asia/Jerusalem&recur="+encodeURIComponent(x.rr)}
 function ics(kind){const x=ev(kind),e2=t=>t.replace(/\\/g,"\\\\").replace(/[,;]/g,m=>"\\"+m).replace(/\n/g,"\\n");

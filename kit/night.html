@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8 נרות, 8 תזוזות</title>
+<title>8 ימים, 8 תזוזות</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3A271C">
 <link rel="manifest" href="manifest.json">
@@ -27,10 +27,21 @@
 .nav a{font-weight:900;color:var(--ink);text-decoration:none;font-size:15px}
 .lockbox{text-align:center;padding:40px 10px}
 </style>
+<style id="spark">
+.candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
+.candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
+.candles i::after{content:none!important;display:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
+.candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
+.candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="./">→ כל הנרות</a>
+  <a class="back" href="./">→ כל הימים</a>
   <div id="main"></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -43,14 +54,14 @@ if(!S.ok)location.replace("./");
 const n=Math.max(0,Math.min(9,parseInt(new URLSearchParams(location.search).get("n")||"0",10)||0));
 const x=KIT.nights[n];
 const he=d=>d.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"numeric"});
-const lab=n===0?"לפני הנר הראשון":n===9?"סיום":`נר ${n}`;
+const lab=n===0?"לפני היום הראשון":n===9?"סיום":`יום ${n}`;
 document.title=`${lab} | ${x.title}`;
 if(!S.start||!KIT.isOpen(S,n)){
-  $("main").innerHTML=`<div class="lockbox"><div class="candles" style="justify-content:center">${Array.from({length:8},()=>"<i></i>").join("")}</div><h1>${x.title}</h1><p class="soft" style="margin-top:12px">${S.start?"הנר הזה נפתח "+he(KIT.openDate(S,n))+". סבלנות, זה חלק מהקסם 🕯️":"קודם לוחצות \"מתחילות היום\" בעמוד הראשי."}</p></div>`;
+  $("main").innerHTML=`<div class="lockbox"><div class="candles" style="justify-content:center">${Array.from({length:8},()=>"<i></i>").join("")}</div><h1>${x.title}</h1><p class="soft" style="margin-top:12px">${S.start?"היום הזה נפתח "+he(KIT.openDate(S,n))+". סבלנות, זה חלק מהקסם ✨":"קודם לוחצות \"מתחילות היום\" בעמוד הראשי."}</p></div>`;
 }else{
   const lit=n===0?0:n===9?8:n;
-  const prev=n>0?`<a href="night.html?n=${n-1}">→ ${n-1===0?"לפני הנר הראשון":"נר "+(n-1)}</a>`:"<span></span>";
-  const nx=n<9&&KIT.isOpen(S,n+1)?`<a href="night.html?n=${n+1}">${n+1===9?"לסיכום":"נר "+(n+1)} ←</a>`:"<span></span>";
+  const prev=n>0?`<a href="night.html?n=${n-1}">→ ${n-1===0?"לפני היום הראשון":"יום "+(n-1)}</a>`:"<span></span>";
+  const nx=n<9&&KIT.isOpen(S,n+1)?`<a href="night.html?n=${n+1}">${n+1===9?"לסיכום":"יום "+(n+1)} ←</a>`:"<span></span>";
   $("main").innerHTML=`
     <div class="candles">${Array.from({length:8},(_,i)=>`<i class="${i<lit?"on":""}"></i>`).join("")}</div>
     <span class="tag">${lab}</span>
@@ -62,7 +73,7 @@ if(!S.start||!KIT.isOpen(S,n)){
     ${x.img.length?`<div class="cards">${x.img.map(i=>`<img src="img/${i}.jpg" alt="" loading="lazy">`).join("")}</div>`:""}
     <a class="btn go" href="${x.task}?kit=${n}">${n===9?"לדף הסיכום":"למשימה של הערב"} ←</a>
     ${x.alt?`<a class="alt" href="${x.alt.href}?kit=${n}">או: ${x.alt.label}</a>`:""}
-    <button class="btn ghost" id="mark" type="button" style="width:100%">${KIT.isDone(S,n)?"✓ עשיתי את זה":"✓ סיימתי את הנר"}</button>
+    <button class="btn ghost" id="mark" type="button" style="width:100%">${KIT.isDone(S,n)?"✓ עשיתי את זה":"✓ סיימתי את היום"}</button>
     <div class="nav">${prev}${nx}</div>`;
   document.querySelectorAll(".speed button").forEach(b=>b.onclick=()=>{document.querySelector("audio").playbackRate=+b.dataset.r;document.querySelectorAll(".speed button").forEach(z=>z.classList.toggle("on",z===b))});
   if(x.audio)fetch(`t/${x.audio}.txt`).then(r=>r.ok?r.text():"").then(t=>{if(t.trim()){$("txt").textContent=t.trim();$("tx").classList.remove("hide")}}).catch(()=>{});

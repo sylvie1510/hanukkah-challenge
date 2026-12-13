@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>הלוואי ש... | 8 נרות, 8 תזוזות</title>
+<title>הלוואי ש... | 8 ימים, 8 תזוזות</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="polin.css">
 <style>
@@ -93,11 +93,22 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .pick.on{background:var(--brown);color:var(--butter);font-weight:900}
 .wait{background:var(--blush);border-right:5px solid var(--rose);border-radius:10px;padding:10px 14px;font-size:16px;line-height:1.5;margin-top:6px}
 </style>
+<style id="spark">
+.candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
+.candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
+.candles i::after{content:none!important;display:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
+.candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
+.candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <div class="candles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="top"><h1><span class="hl">הלוואי ש...</span></h1><div class="tag">לפני הנר הראשון</div></div>
+  <div class="top"><h1><span class="hl">הלוואי ש...</span></h1><div class="tag">לפני היום הראשון</div></div>
   <p class="shift">אין "הלוואי ש...". <span class="hl">יש "אני אעשה את הכי טוב שלי".</span></p>
   <p class="lead2">כולנו מחזיקות רשימה כזאת בראש. דברים שהיינו רוצות שיקרו, שהוא יעשה, שיהיה אחרת. <b>הפעם כתבי אותה. בלי לסנן ובלי לייפות. מה שעולה, נכתב.</b></p>
 
@@ -126,7 +137,7 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
   </section>
 
   <button class="reset" id="reset" type="button">להתחיל מחדש</button>
-  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+  <p class="sig">8 ימים, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
 </div>
 <div class="toast" id="toast"></div>
 <script>

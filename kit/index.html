@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8 נרות, 8 תזוזות</title>
+<title>8 ימים, 8 תזוזות</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3A271C">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="8 נרות">
+<meta name="apple-mobile-web-app-title" content="8 תזוזות">
 <link rel="stylesheet" href="polin.css">
 <link rel="stylesheet" href="kit.css">
 <style>
@@ -38,6 +38,17 @@
 .tools .card p{font-size:15px;color:var(--soft)}
 .tools input[type=time]{font-size:17px;border:2px solid var(--bd);border-radius:10px;padding:3px 10px;background:#fff}
 </style>
+<style id="spark">
+.candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
+.candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
+.candles i::after{content:none!important;display:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
+.candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
+.candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -45,7 +56,7 @@
   <!-- gate -->
   <section class="gate hide" id="gate">
     <div class="candles" style="justify-content:center"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-    <h1><span class="hl">8 נרות, 8 תזוזות</span></h1>
+    <h1><span class="hl">8 ימים, 8 תזוזות</span></h1>
     <p class="sub">(זוזי, את לא עץ)</p>
     <p class="soft" style="margin-top:14px">הקלידי את הקוד שקיבלת אחרי ההרשמה</p>
     <input id="code" autocomplete="off" placeholder="הקוד שלך">
@@ -56,12 +67,12 @@
   <!-- home -->
   <section class="hide" id="home">
     <div class="candles" id="topCandles"></div>
-    <h1><span class="hl">8 נרות, 8 תזוזות</span></h1>
+    <h1><span class="hl">8 ימים, 8 תזוזות</span></h1>
     <p class="sub">(זוזי, את לא עץ)</p>
 
     <div class="card start hide" id="startBox">
-      <p><b>ברוכה הבאה.</b> כל ערב נפתח נר חדש: הקלטה קצרה שלי, וגלויה או משימה אינטראקטיבית. 10 דקות ביום.</p>
-      <p>היום נפתחים "לפני הנר הראשון" ונר 1. מחר נר 2, וכן הלאה.</p>
+      <p><b>ברוכה הבאה.</b> כל ערב נפתחת תזוזה חדשה: הקלטה קצרה שלי, וגלויה או משימה אינטראקטיבית. 10 דקות ביום.</p>
+      <p>היום נפתחים "לפני היום הראשון" ויום 1. מחר יום 2, וכן הלאה.</p>
       <div class="row"><button class="btn" id="startBtn" type="button">מתחילות היום</button></div>
     </div>
 
@@ -71,7 +82,7 @@
     <div class="tools" style="margin-top:22px">
       <div class="card">
         <h3>תזכורת כל ערב</h3>
-        <p>8 תזכורות ביומן, אחת לכל נר, עם קישור ישר אליו.</p>
+        <p>8 תזכורות ביומן, אחת לכל יום, עם קישור ישר אליו.</p>
         <div class="row" style="align-items:center"><label style="font-weight:900">בשעה <input type="time" id="calTime" value="20:30"></label></div>
         <div class="row"><a class="btn ghost sm" id="gCal" href="#" target="_blank" rel="noopener">Google יומן</a><button class="btn ghost sm" id="iCal" type="button">יומן אייפון / אחר</button></div>
       </div>
@@ -108,7 +119,7 @@ function render(){
   const started=!!S.start;$("startBox").classList.toggle("hide",started);$("prog").classList.toggle("hide",!started);
   const done=KIT.nights.filter(x=>x.n>=1&&x.n<=8&&KIT.isDone(S,x.n)).length;
   $("topCandles").innerHTML=Array.from({length:8},(_,i)=>`<i class="${i<done?"on":""}"></i>`).join("");
-  $("pbar").style.width=(done/8*100)+"%";$("ptxt").textContent=`${done} מתוך 8 נרות`;
+  $("pbar").style.width=(done/8*100)+"%";$("ptxt").textContent=`${done} מתוך 8 ימים`;
   const d=KIT.dayIndex(S);
   $("list").innerHTML=KIT.nights.map(x=>{
     const open=started&&KIT.isOpen(S,x.n), dn=started&&KIT.isDone(S,x.n);
@@ -118,18 +129,18 @@ function render(){
     return `<a class="ni${dn?" done":""}${open?"":" lock"}${today?" today":""}" href="night.html?n=${x.n}">${today?'<span class="flame"></span>':""}<span class="c">${lab}</span><span class="t"><b>${x.title}</b><span>${x.sub}</span></span><span class="s">${st}</span></a>`}).join("");
   if(!started)document.querySelectorAll(".ni").forEach(a=>a.classList.add("lock"));
 }
-$("startBtn").onclick=()=>{S.start=new Date().toISOString();KIT.save(S);render();toast("יאללה, מתחילות 🕯️")};
+$("startBtn").onclick=()=>{S.start=new Date().toISOString();KIT.save(S);render();toast("יאללה, מתחילות ✨")};
 // calendar
 const pad=n=>String(n).padStart(2,"0");
 const fmt=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
 const base=()=>location.href.replace(/[^/]*(\?.*)?$/,"");
 function first(){const [h,m]=($("calTime").value||"20:30").split(":").map(Number);const d=S.start?new Date(S.start):new Date();d.setHours(h,m,0,0);if(!S.start&&d<new Date())d.setDate(d.getDate()+1);return d}
 $("gCal").addEventListener("click",e=>{const d=first(),e2=new Date(d.getTime()+15*6e4);
-  e.currentTarget.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("🕯️ 8 נרות, 8 תזוזות: הנר של היום")+"&details="+encodeURIComponent("10 דקות בשבילך. "+base())+"&dates="+fmt(d)+"/"+fmt(e2)+"&ctz=Asia/Jerusalem&recur="+encodeURIComponent("RRULE:FREQ=DAILY;COUNT=8")});
+  e.currentTarget.href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("✨ 8 ימים, 8 תזוזות: התזוזה של היום")+"&details="+encodeURIComponent("10 דקות בשבילך. "+base())+"&dates="+fmt(d)+"/"+fmt(e2)+"&ctz=Asia/Jerusalem&recur="+encodeURIComponent("RRULE:FREQ=DAILY;COUNT=8")});
 $("iCal").onclick=()=>{const d0=first();const esc2=t=>t.replace(/[,;]/g,m=>"\\"+m);const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//8nerot//HE"];
   for(let i=0;i<8;i++){const n=i+1,d=new Date(d0);d.setDate(d.getDate()+(n-1));const e=new Date(d.getTime()+15*6e4);const nt=KIT.nights[n];
-    L.push("BEGIN:VEVENT","UID:kit"+n+"-"+Date.now()+"@8nerot","DTSTAMP:"+fmt(new Date()),"DTSTART:"+fmt(d),"DTEND:"+fmt(e),"SUMMARY:"+esc2(`🕯️ נר ${n}: ${nt.title}`),"URL:"+base()+"night.html?n="+n,"DESCRIPTION:"+esc2("10 דקות בשבילך. "+base()+"night.html?n="+n),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2(`נר ${n}`),"TRIGGER:PT0M","END:VALARM","END:VEVENT")}
-  L.push("END:VCALENDAR");const b=new Blob([L.join("\r\n")],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="8-נרות.ics";document.body.appendChild(a);a.click();a.remove()};
+    L.push("BEGIN:VEVENT","UID:kit"+n+"-"+Date.now()+"@8nerot","DTSTAMP:"+fmt(new Date()),"DTSTART:"+fmt(d),"DTEND:"+fmt(e),"SUMMARY:"+esc2(`✨ יום ${n}: ${nt.title}`),"URL:"+base()+"night.html?n="+n,"DESCRIPTION:"+esc2("10 דקות בשבילך. "+base()+"night.html?n="+n),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2(`יום ${n}`),"TRIGGER:PT0M","END:VALARM","END:VEVENT")}
+  L.push("END:VCALENDAR");const b=new Blob([L.join("\r\n")],{type:"text/calendar"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="8-ימים.ics";document.body.appendChild(a);a.click();a.remove()};
 // install
 let deferred=null;const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);

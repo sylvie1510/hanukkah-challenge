@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>המחברת שלי | 8 נרות, 8 תזוזות</title>
+<title>המחברת שלי | 8 ימים, 8 תזוזות</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#3A271C">
 <link rel="manifest" href="manifest.json">
@@ -28,13 +28,24 @@
   @page{margin:14mm}
 }
 </style>
+<style id="spark">
+.candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
+.candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
+.candles i::after{content:none!important;display:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
+.candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
+.candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+</style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back noprint" href="./">→ כל הנרות</a>
+  <a class="back noprint" href="./">→ כל הימים</a>
   <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   <h1><span class="hl">המחברת שלי</span></h1>
-  <p class="sub">כל מה שכתבתי ב־8 נרות, 8 תזוזות</p>
+  <p class="sub">כל מה שכתבתי ב־8 ימים, 8 תזוזות</p>
   <p class="soft noprint" style="margin:10px 0 16px">הכול נשמר רק בטלפון שלך. אף אחד אחר לא רואה. כדי לשמור לתמיד: "שמירה כ־PDF".</p>
   <div id="out"></div>
   <div class="bar noprint"><button class="btn" id="pdf" type="button" style="width:100%">שמירה כ־PDF / הדפסה</button></div>
@@ -51,7 +62,7 @@ const q=(label,v)=>t(v)?`<div class="q"><b>${label}</b><p>${esc(t(v))}</p></div>
 const chips=(label,arr)=>arr&&arr.length?`<div class="q"><b>${label}</b><div class="chips">${arr.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`:"";
 const list=(label,arr)=>{arr=(arr||[]).map(t).filter(Boolean);return arr.length?`<div class="q"><b>${label}</b><p>${arr.map(x=>"• "+esc(x)).join("<br>")}</p></div>`:""};
 const PAGES=[
- ["✦","לפני הנר הראשון: הלוואי ש...",()=>{const s=G("halevai-v1");const hv=(s.hv||[]).map(t);
+ ["✦","לפני היום הראשון: הלוואי ש...",()=>{const s=G("halevai-v1");const hv=(s.hv||[]).map(t);
    let h=hv.map((x,i)=>x?`<div class="q"><b>הלוואי ש...</b><p>${esc(x)}</p>${t((s.to||[])[i])?`<b>אני אעשה את הכי טוב שלי כדי</b><p>${esc(t(s.to[i]))}</p>`:""}${t((s.act||[])[i])?`<b>פעולה אחת</b><p>${esc(t(s.act[i]))}</p>`:""}</div>`:"").join("");
    if(s.pick!==null&&s.pick!==undefined&&t((s.act||[])[s.pick]))h+=q("הפעולה שבחרתי לשבוע הזה",s.act[s.pick]);return h}],
  [1,"תפילת הגשטלט",()=>{const f=G("night1-v1").f||{};return q("מה הוא חייב לי?",f.owe)+q("מה ביקשתי",f.ask)}],
@@ -65,7 +76,7 @@ const PAGES=[
    let h=q("מה קרה",f.ev)+q("הפרשנות שלי",f.a1)+q("מה הרגשתי",f.a2)+q("איך הגבתי",f.a3)+q("פרשנות נדיבה",f.b1)+q("רגש",f.b2)+q("תגובה",f.b3)+q("מה אעשה אחרת",f.next);
    if(t(d.ev)||t(d.a1)||t(d.b1))h+=`<div class="q"><b>הדלתות המסתובבות</b></div>`+q("מה קרה",d.ev)+q("דלת 1: הפרשנות",d.a1)+q("דלת 1: ואז מה קורה?",d.a4)+q("דלת 2: הפרשנות הנדיבה",d.b1)+q("דלת 2: ואז מה קורה?",d.b4)+q("מה אעשה אחרת",d.next);return h}],
  [8,"ויהי אור",()=>{const f=G("night8-v2").f||{};return q("המשאלה שלי",f.wish)+q("פעם ביום",f.small)+q("פעם בשבוע",f.big)}],
- ["★","הסיכום שלי",()=>{const s=G("summary-v1"),f=s.f||{};const N=KIT.nights;return q("מה עשיתי השבוע אחרת?",f.diff)+(s.night!==null&&s.night!==undefined?q("הנר שהכי התחברתי אליו",`נר ${s.night+1}, ${N[s.night+1].title}`):"")+q("למה",f.why)+q("מה השתנה?",f.changed)+q("הצלחות קטנות",f.win)}]
+ ["★","הסיכום שלי",()=>{const s=G("summary-v1"),f=s.f||{};const N=KIT.nights;return q("מה עשיתי השבוע אחרת?",f.diff)+(s.night!==null&&s.night!==undefined?q("היום שהכי התחברתי אליו",`יום ${s.night+1}, ${N[s.night+1].title}`):"")+q("למה",f.why)+q("מה השתנה?",f.changed)+q("הצלחות קטנות",f.win)}]
 ];
 document.getElementById("out").innerHTML=PAGES.map(([n,title,fn])=>{let b="";try{b=fn()}catch(e){}
   return `<section class="pg"><h2><i>${n}</i>${title}</h2>${b||'<p class="empty">עוד לא כתבתי כאן.</p>'}</section>`}).join("");

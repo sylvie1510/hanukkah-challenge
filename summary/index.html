@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>הסיכום שלי | 8 נרות, 8 תזוזות</title>
+<title>הסיכום שלי | 8 ימים, 8 תזוזות</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="polin.css">
 <style>
@@ -91,12 +91,23 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .wins textarea{background:#fff}
 .btn.sm{font-size:15px;padding:8px 16px}
 </style>
+<style id="spark">
+.candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
+.candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
+.candles i::after{content:none!important;display:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
+.candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
+.candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-  <div class="top"><h1><span class="hl">הסיכום שלי</span></h1><div class="tag">8 נרות</div></div>
-  <p class="shift">8 נרות, 8 תזוזות. <span class="hl">זוזי, את לא עץ.</span></p>
+  <div class="top"><h1><span class="hl">הסיכום שלי</span></h1><div class="tag">8 ימים</div></div>
+  <p class="shift">8 ימים, 8 תזוזות. <span class="hl">זוזי, את לא עץ.</span></p>
   <p class="lead2">שמונה ערבים של תזוזות קטנות. לפני שממשיכות הלאה, עוצרות רגע ומסתכלות אחורה. <b>מה זז אצלך?</b></p>
 
   <section class="step">
@@ -132,12 +143,12 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 
   <section class="step done hide" id="s4">
     <p class="big">זוזי, את לא עץ.</p>
-    <p>שמונה נרות, ואת זזת. גם הצעד הכי קטן הוא תזוזה.<br>תמשיכי לבחור בזה, גם ביום רגיל לגמרי.</p>
+    <p>שמונה ימים, ואת זזת. גם הצעד הכי קטן הוא תזוזה.<br>תמשיכי לבחור בזה, גם ביום רגיל לגמרי.</p>
     <span class="go">אז יאללה, זוזי!</span>
   </section>
 
   <button class="reset" id="reset" type="button">להתחיל מחדש</button>
-  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+  <p class="sig">8 ימים, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -157,7 +168,7 @@ $("nights").addEventListener("click",e=>{const b=e.target.closest(".night");if(!
 const c=k=>(st.f[k]||"").trim();
 function asText(){const L=[];
   if(c("diff"))L.push("מה עשיתי אחרת: "+c("diff"));
-  if(st.night!==null)L.push(`הכי התחברתי לנר ${st.night+1}, ${N[st.night]}`+(c("why")?": "+c("why"):""));
+  if(st.night!==null)L.push(`הכי התחברתי ליום ${st.night+1}, ${N[st.night]}`+(c("why")?": "+c("why"):""));
   if(c("changed"))L.push("מה השתנה: "+c("changed"));
   if(c("win"))L.push("הצלחה קטנה: "+c("win"));
   return L.join("\n");}
@@ -187,8 +198,8 @@ async function saveImg(){
   x.direction="rtl";x.textAlign="right";
   x.fillStyle="#3A2419";x.font="900 72px Polin, sans-serif";x.fillText("הסיכום שלי",980,140);
   x.fillStyle="#E2A7BF";x.fillRect(620,150,360,16);
-  x.fillStyle="#7A6253";x.font="300 32px Polin, sans-serif";x.fillText("8 נרות, 8 תזוזות. זוזי, את לא עץ.",980,210);
-  let y=290;const blocks=[["מה עשיתי אחרת",c("diff")],["הנר שהכי התחברתי אליו",st.night!==null?`נר ${st.night+1}, ${N[st.night]}`+(c("why")?". "+c("why"):""):""],["מה השתנה",c("changed")]];
+  x.fillStyle="#7A6253";x.font="300 32px Polin, sans-serif";x.fillText("8 ימים, 8 תזוזות. זוזי, את לא עץ.",980,210);
+  let y=290;const blocks=[["מה עשיתי אחרת",c("diff")],["היום שהכי התחברתי אליו",st.night!==null?`יום ${st.night+1}, ${N[st.night]}`+(c("why")?". "+c("why"):""):""],["מה השתנה",c("changed")]];
   blocks.forEach(([lab,val])=>{if(!val||y>1060)return;
     x.fillStyle="#3A271C";x.font="900 28px Polin, sans-serif";const lw=x.measureText(lab).width+36;x.beginPath();x.roundRect?x.roundRect(980-lw,y-32,lw,46,23):x.rect(980-lw,y-32,lw,46);x.fill();
     x.fillStyle="#FAE08A";x.fillText(lab,962,y);y+=62;

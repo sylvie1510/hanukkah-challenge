@@ -2,7 +2,7 @@
 const KIT = {
   codes: ["זוזי", "zuzi"],
   nights: [
-    {n:0, title:"לפני הנר הראשון", sub:"הלוואי ש...", audio:"intro", img:["wish-card"], task:"../halevai/", store:"halevai-v1"},
+    {n:0, title:"לפני היום הראשון", sub:"הלוואי ש...", audio:"intro", img:["wish-card"], task:"../halevai/", store:"halevai-v1"},
     {n:1, title:"תפילת הגשטלט", sub:"מחובה לבחירה", audio:"night1", img:["night1-card","night1-task"], task:"../night1/", store:"night1-v1"},
     {n:2, title:"אנחנו לא יודעים הכול", sub:"מסימני קריאה לסימני שאלה", audio:"night2", img:["night2-task"], task:"../night2/", store:"night2-v1"},
     {n:3, title:"מה אני אוהבת בו", sub:"מלחשוב טוב, להגיד טוב", audio:"night3", img:["night3-task"], task:"../night3/", store:"night3-v2"},

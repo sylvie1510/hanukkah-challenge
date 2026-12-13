@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>נר 5 | הזמנות לחיבור</title>
+<title>יום 5 | הזמנות לחיבור</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="polin.css">
 <style>
@@ -104,11 +104,22 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .r input{flex:1;min-width:0;font:inherit;font-size:16px;border:2px solid var(--bd);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink)}
 .try{font-weight:900;font-size:19px;margin-top:14px;color:var(--ink)}
 </style>
+<style id="spark">
+.candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
+.candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
+.candles i::after{content:none!important;display:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
+.candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
+.candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-  <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 5</div></div>
+  <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">יום 5</div></div>
   <p class="shift">הזמנות לחיבור. <span class="hl">לראות את ההזמנה ולהיענות.</span></p>
   <p class="intro">היום שימי לב לכל הזמנה שלו: מבט, שאלה, סרטון, נגיעה, "תראי את זה".</p>
 
@@ -152,7 +163,7 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
   </section>
 
   <button class="reset" id="reset" type="button">להתחיל מחדש</button>
-  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+  <p class="sig">8 ימים, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
 </div>
 <div class="toast" id="toast"></div>
 

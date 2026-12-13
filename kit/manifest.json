@@ -1,2 +1,2 @@
-{"name":"8 נרות, 8 תזוזות","short_name":"8 נרות","lang":"he","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#F5EEE6","theme_color":"#3A271C",
+{"name":"8 ימים, 8 תזוזות","short_name":"8 תזוזות","lang":"he","dir":"rtl","start_url":"./","scope":"./","display":"standalone","background_color":"#F5EEE6","theme_color":"#3A271C",
 "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
