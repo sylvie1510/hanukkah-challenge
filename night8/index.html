@@ -125,7 +125,9 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .glowc svg{width:100%;max-width:360px;height:auto}
 .tw{animation:tw2 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}.t2{animation-delay:-1s}.t3{animation-delay:-1.8s}
-@keyframes tw2{to{transform:scale(.82) rotate(10deg)}}
+@keyframes tw2{to{transform:scale(.86)}}
+.shoot{animation:shoot 5s ease-in 1s infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}5%{opacity:1}22%{opacity:0;transform:translate(-120px,54px)}100%{opacity:0;transform:translate(-120px,54px)}}
 .fl{animation:fl2 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes fl2{to{transform:scale(.88,1.1) rotate(4deg)}}
 .glowc p{font-size:16px;color:var(--soft);margin-top:6px}
@@ -135,12 +137,16 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
 .candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
 .candles i::after{content:none!important;display:none!important}
-.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);border-radius:0!important;animation:none!important;transform:none!important}
 .candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
 .candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
 .candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
-.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
-@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.8)}}
+.candles{position:relative!important}
+.candles::after{content:"";position:absolute;top:-6px;right:0;width:46px;height:2px;border-radius:2px;background:linear-gradient(to left,#fff8dc,rgba(240,180,41,.85) 30%,rgba(240,180,41,0));opacity:0;transform:rotate(-24deg);animation:fall 7s ease-in 2s infinite;pointer-events:none}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(-24deg)}4%{opacity:1}16%{opacity:0;transform:translate(-150px,66px) rotate(-24deg)}100%{opacity:0;transform:translate(-150px,66px) rotate(-24deg)}}
+@media (prefers-reduced-motion:reduce){.candles::after{display:none}}
 </style>
 </head>
 <body>
@@ -164,13 +170,14 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
         <div class="sign">יום שמיני · ויהי אור</div>
       </div>
       <div class="glowc" id="glowc">
-        <svg viewBox="0 0 360 230" aria-label="ניצוץ של אור ופתק">
-          <defs><radialGradient id="halo"><stop offset="0" stop-color="#FAE08A" stop-opacity=".95"/><stop offset=".45" stop-color="#FAE08A" stop-opacity=".45"/><stop offset="1" stop-color="#FAE08A" stop-opacity="0"/></radialGradient></defs>
+        <svg viewBox="0 0 360 230" aria-label="כוכבים מאירים ופתק">
+          <defs><linearGradient id="tail" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B429" stop-opacity="0"/><stop offset="1" stop-color="#F0B429"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#FAE08A" stop-opacity=".95"/><stop offset=".45" stop-color="#FAE08A" stop-opacity=".45"/><stop offset="1" stop-color="#FAE08A" stop-opacity="0"/></radialGradient></defs>
           <circle cx="180" cy="104" r="96" fill="url(#halo)"/>
-          <path class="tw" d="M180 34 Q180 104 250 104 Q180 104 180 174 Q180 104 110 104 Q180 104 180 34 Z" fill="#F0B429"/>
-          <path class="tw t2" d="M122 42 Q122 58 138 58 Q122 58 122 74 Q122 58 106 58 Q122 58 122 42 Z" fill="#E2A7BF"/>
-          <path class="tw t3" d="M244 138 Q244 150 256 150 Q244 150 244 162 Q244 150 232 150 Q244 150 244 138 Z" fill="#E2A7BF"/>
-          <path class="tw t2" d="M250 43 Q250 52 259 52 Q250 52 250 61 Q250 52 241 52 Q250 52 250 43 Z" fill="#F0B429"/>
+          <g class="shoot"><line x1="330" y1="14" x2="262" y2="44" stroke="url(#tail)" stroke-width="3" stroke-linecap="round"/><circle cx="262" cy="44" r="3.5" fill="#fff8dc"/></g>
+          <path class="tw" d="M180.0 42.0L196.3 85.6L242.8 87.6L206.4 116.6L218.8 161.4L180.0 135.7L141.2 161.4L153.6 116.6L117.2 87.6L163.7 85.6 Z" fill="#F0B429" stroke="#F0B429" stroke-width="2" stroke-linejoin="round"/>
+          <path class="tw t2" d="M110.0 46.0L113.5 55.2L123.3 55.7L115.6 61.8L118.2 71.3L110.0 65.9L101.8 71.3L104.4 61.8L96.7 55.7L106.5 55.2 Z" fill="#E2A7BF" stroke="#E2A7BF" stroke-width="2" stroke-linejoin="round"/>
+          <path class="tw t3" d="M250.0 140.0L252.5 146.6L259.5 146.9L254.0 151.3L255.9 158.1L250.0 154.2L244.1 158.1L246.0 151.3L240.5 146.9L247.5 146.6 Z" fill="#E2A7BF" stroke="#E2A7BF" stroke-width="2" stroke-linejoin="round"/>
+          <path class="tw t3" d="M76.0 142.0L78.0 147.3L83.6 147.5L79.2 151.0L80.7 156.5L76.0 153.4L71.3 156.5L72.8 151.0L68.4 147.5L74.0 147.3 Z" fill="#F0B429" stroke="#F0B429" stroke-width="2" stroke-linejoin="round"/>
           <g transform="translate(220 190) rotate(-9)"><rect x="0" y="0" width="58" height="24" rx="2" fill="#FFFDF8" stroke="#E2CCB2"/><line x1="29" y1="0" x2="29" y2="24" stroke="#EADBCB"/><rect x="18" y="-4" width="22" height="7" fill="#E2A7BF" opacity=".8"/></g>
         </svg>
         <p>הפתק שלך ליד האור.</p>

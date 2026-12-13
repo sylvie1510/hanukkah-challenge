@@ -42,12 +42,16 @@
 .candles{align-items:center!important;height:auto!important;min-height:26px;gap:8px!important}
 .candles i{background:none!important;width:18px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;border:0!important;opacity:1!important;position:relative!important;transform:none!important}
 .candles i::after{content:none!important;display:none!important}
-.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;animation:none!important;transform:none!important}
+.candles i::before{content:""!important;position:absolute!important;top:0!important;left:0!important;right:auto!important;margin:0!important;width:100%!important;height:100%!important;background:#E2A7BF!important;opacity:.45;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);border-radius:0!important;animation:none!important;transform:none!important}
 .candles i.on{filter:drop-shadow(0 0 5px rgba(240,180,41,.75))}
 .candles i.on::before{background:#F0B429!important;opacity:1;animation:twk 2.4s ease-in-out infinite alternate!important}
 .candles i:nth-child(even).on::before{animation-delay:-1.2s!important}
-.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
-@keyframes twk{to{transform:scale(.78) rotate(14deg)}}
+.ni .flame{background:#F0B429!important;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);border-radius:0!important;width:18px!important;height:18px!important;top:-9px!important;animation:twk 2s ease-in-out infinite alternate!important}
+@keyframes twk{to{transform:scale(.8)}}
+.candles{position:relative!important}
+.candles::after{content:"";position:absolute;top:-6px;right:0;width:46px;height:2px;border-radius:2px;background:linear-gradient(to left,#fff8dc,rgba(240,180,41,.85) 30%,rgba(240,180,41,0));opacity:0;transform:rotate(-24deg);animation:fall 7s ease-in 2s infinite;pointer-events:none}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(-24deg)}4%{opacity:1}16%{opacity:0;transform:translate(-150px,66px) rotate(-24deg)}100%{opacity:0;transform:translate(-150px,66px) rotate(-24deg)}}
+@media (prefers-reduced-motion:reduce){.candles::after{display:none}}
 </style>
 </head>
 <body>
