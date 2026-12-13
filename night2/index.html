@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נר 2 | מיהירות לסקרנות</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="polin.css">
+<style>
+:root{--ink:#3A2419;--soft:#7A6253;--bd:#5E4231;--brown:#3A271C;--wine:#781114;--bright:#E3242B;--rose:#E2A7BF;--bg:#F5EEE6;--blush:#EEDFD0;--butter:#FAE08A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:Polin,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:300;line-height:1.5;font-size:17px}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+b,strong{font-weight:900}
+.hl{background:linear-gradient(transparent 62%,var(--rose) 62%)}
+
+/* header */
+.candles{display:flex;gap:9px;height:46px;align-items:flex-end;margin-bottom:12px}
+.candles i{width:10px;height:32px;border-radius:3px;position:relative;background:repeating-linear-gradient(-45deg,var(--wine) 0 5px,var(--rose) 5px 8px);opacity:.25}
+.candles i.on{opacity:1}
+.candles i.on::before{content:"";position:absolute;left:50%;top:-18px;width:10px;height:15px;margin-left:-5px;background:radial-gradient(circle at 50% 70%,#fff3c0 0 30%,#F5C24A 32% 70%,var(--bright) 100%);border-radius:50%/62% 62% 38% 38%;animation:fl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candles i.on:nth-child(2)::before{animation-delay:.4s}.candles i.on:nth-child(3)::before{animation-delay:.8s}
+@keyframes fl{to{transform:scale(.9,1.08) rotate(3deg)}}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-weight:900;font-size:44px;line-height:1.05}
+.tag{background:var(--brown);color:var(--butter);font-weight:900;font-size:16px;padding:4px 14px;border-radius:30px;transform:rotate(-3deg)}
+.shift{font-size:19px;font-weight:900;margin:12px 0 4px}
+
+.intro{font-size:18px;color:var(--soft);margin-bottom:22px}
+
+/* steps */
+.step{background:#fff;border:3px solid var(--bd);border-radius:20px;padding:20px 18px;margin-bottom:18px;transition:opacity .35s,transform .35s}
+.step.locked{opacity:.38;pointer-events:none;filter:grayscale(.4)}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bright);color:#FFF4EC;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--wine)}
+.sh h2{font-size:21px;font-weight:900;line-height:1.3}
+.sh p{font-size:15px;color:var(--soft);margin-top:2px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:16px;background:var(--bg);border:2px solid var(--bd);border-radius:30px;padding:5px 14px;color:var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+.chip:active{transform:scale(.94)}
+.chip.on{background:var(--brown);color:var(--butter);font-weight:900;transform:rotate(-2deg)}
+.chip.dim{opacity:.4}
+.own{display:flex;gap:8px;margin-top:12px}
+.own input{flex:1;font:inherit;font-size:16px;border:2px dashed var(--bd);border-radius:30px;padding:6px 14px;background:transparent;color:var(--ink);min-width:0}
+.own button,.btn{font:inherit;font-weight:900;cursor:pointer;border-radius:30px;border:3px solid var(--brown)}
+.own button{background:var(--butter);color:var(--ink);font-size:15px;padding:4px 14px;border-width:2px}
+.count{margin-top:12px;font-size:15px;color:var(--soft)}
+.count b{color:var(--bright)}
+
+.moment{background:var(--blush);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.moment label{display:block;font-weight:900;font-size:17px;margin-bottom:6px}
+.moment label em{font-style:normal;background:var(--brown);color:var(--butter);border-radius:20px;padding:1px 10px;margin-left:4px}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.45;border:2px solid var(--bd);border-radius:12px;padding:9px 12px;background:#fff;color:var(--ink);resize:vertical;min-height:62px}
+textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
+
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.msg{min-height:110px;font-size:17px;font-weight:900;background:var(--blush)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font-size:17px;padding:11px 22px;background:var(--bright);color:#FFF4EC;box-shadow:4px 4px 0 var(--brown);transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--brown)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.how{font-size:15px;line-height:1.5;margin-top:14px;padding-right:12px;border-right:4px solid var(--rose);color:var(--soft)}
+.how b{color:var(--ink)}
+
+.done{text-align:center;padding:26px 18px;background:var(--brown);color:#F6EBDD;border-color:var(--brown)}
+.done .big{font-size:26px;font-weight:900;color:var(--butter);line-height:1.25;margin-bottom:10px}
+.done p{font-size:17px}
+.go{display:inline-block;background:var(--butter);color:var(--brown);font-weight:900;padding:4px 16px;border-radius:30px;margin-top:10px;font-size:20px;transform:rotate(-2deg)}
+.hide{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--brown);color:var(--butter);font-weight:900;padding:10px 20px;border-radius:30px;transition:transform .3s;z-index:9}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.reset{display:block;margin:26px auto 0;background:none;border:0;font:inherit;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:14px}
+.sig{text-align:center;color:var(--soft);font-size:14px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.candles i.on:nth-child(2)::before{animation-delay:.4s}
+.lead2{font-size:18px;font-weight:900;margin:4px 0 16px}
+.lead2 .m{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--bright);color:#fff;text-align:center;line-height:26px;font-size:16px;margin:0 3px}
+.note2{background:var(--blush);border:3px solid var(--bd);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.55;margin-bottom:16px}
+.exbtn{font:inherit;font-size:15px;font-weight:900;background:none;border:2px dashed var(--bd);border-radius:30px;padding:5px 14px;color:var(--ink);cursor:pointer;margin:0 0 14px}
+.story{background:#fff;border:2px solid var(--bd);border-radius:16px;padding:12px;margin-bottom:16px;font-size:15px;line-height:1.45}
+.story .r{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.story .r b{flex:none;min-width:44px;text-align:center;background:var(--brown);color:var(--butter);border-radius:16px;padding:1px 8px;font-size:13px}
+.story .r b.x{background:var(--bright);color:#fff}
+.story .pair{background:var(--bg);border-radius:10px;padding:7px 10px;margin-top:6px}
+.story .pair i{font-style:normal;color:var(--soft);display:block}
+.lbl{font-weight:900;font-size:17px;margin:14px 0 8px}
+.how{font-size:15px}
+.mk{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-weight:900}
+.mk span{width:26px;height:26px;border-radius:50%;background:var(--bright);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.f{margin-bottom:10px}.f label{display:block;font-weight:900;font-size:16px;margin-bottom:4px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="candles"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 2</div></div>
+  <p class="shift">אנחנו לא יודעים הכול. <span class="hl">מיהירות לסקרנות.</span></p>
+  <p class="lead2">מסימני קריאה <span class="m">!</span> לסימני שאלה <span class="m">?</span></p>
+
+  <div class="note2">זה בסדר להתאכזב. את לא נמנעת מלבקש כדי לא להרגיש רגש כואב, כי זאת ההתחלה של הצמצום שלך בקשר. <b>התפקיד שלך זה תמיד להראות את עצמך, כי את חשובה לך.</b> <span class="hl"><b>ואת מראה אותך מתוך כבוד אלייך!</b></span></div>
+
+  <button class="exbtn" id="exbtn" type="button">דוגמה מהחיים ↓</button>
+  <div class="story hide" id="story">
+    <div class="r"><b>רוצה</b><span>"אני מתה לשנץ."</span></div>
+    <div class="r"><b class="x">!</b><span>"אבל הוא בטח לא יסתדר עם הילדים עכשיו. אין טעם לבקש."</span></div>
+    <div class="r"><b>בום!</b><span>ואז אני מרגישה שאין לי מקום. נפיצה, עייפה ועצבנית.</span></div>
+    <div class="r"><b class="x">?</b><span>"אני ממש צריכה חצי שעה שנץ כדי להיות תפקודית. תוכל להיות איתם ולוודא שהם לא מפריעים?"</span></div>
+    <p style="font-weight:900;margin-top:8px">ואם הוא עונה...</p>
+    <div class="pair"><i>"מההה, גם אני עייף"</i>"אין בעיה מאמי, אתה תשנץ אחריי"</div>
+    <div class="pair"><i>"מההה, אני תמיד מוודא. זה לא אשמתי שהם מפריעים"</i>"אני יודעת שאתה תמיד משתדל, מאמי. היום יותר מתמיד, כי אני ממש גמורה"</div>
+    <div class="pair"><i>"לא, אין מצב עכשיו"</i>נושמת. הלא שלו הוא לא נגדי, אלא בעדו. "אוקיי, אני גאה בעצמי שהראיתי את עצמי."</div>
+    <p style="margin-top:10px"><span class="hl"><b>אני לא נכנסת ללופ. אני נשארת אני, ובוחרת מי להיות.</b></span></p>
+  </div>
+
+  <section class="step">
+    <div class="sh"><div class="n">1</div><div><h2>תפסי רגע אחד היום</h2><p>שבו את אומרת לעצמך "אין טעם לבקש" או "הוא בטח יגיד ש...".</p></div></div>
+    <div class="f"><label>מה אני רוצה?</label><textarea data-k="want"></textarea></div>
+    <div class="mk"><span>!</span>מה אני אומרת לעצמי?</div>
+    <textarea data-k="bang"></textarea>
+  </section>
+
+  <section class="step">
+    <div class="sh"><div class="n">2</div><div><h2>בקשי בכל זאת</h2><p>רק שימי לב:</p></div></div>
+    <div class="how"><b>איך:</b> בנחמדות ובאדיבות. לא בביקורת, בתלונה או בהאשמה.</div>
+    <div class="how"><b>מאיפה:</b> לא מתוך "אני כבר יודעת...", אלא מתוך "וואלה, בוא נגלה".</div>
+    <div class="mk" style="margin-top:14px"><span>?</span>הבקשה שלי:</div>
+    <textarea class="msg" data-k="ask"></textarea>
+    <div class="row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>
+  </section>
+
+  <section class="step">
+    <div class="sh"><div class="n">3</div><div><h2>ואם הוא מגיב ב"לא" או בהתנגדות?</h2></div></div>
+    <p style="font-size:17px;line-height:1.5">את נושמת ומתרגלת: הלא שלו הוא לא נגדי, אלא בעדו.</p>
+    <div class="how">ולא נשאבת ללופ של "ידעתי", אלא של <b>"אוקיי, אני גאה בעצמי שהראיתי את עצמי."</b></div>
+  </section>
+
+  <section class="step">
+    <div class="sh"><div class="n">4</div><div><h2>בערב, בפנקס הזהב</h2></div></div>
+    <div class="f"><label>מה חשבתי שהוא יגיד?</label><textarea data-k="thought"></textarea></div>
+    <div class="f"><label>מה הוא אמר בפועל?</label><textarea data-k="said"></textarea></div>
+    <div class="f"><label>איך הרגשתי, כשפעלתי לא מתוך פחד אלא מתוך חיבור לעצמי, בלי קשר לתשובה שלו?</label><textarea data-k="felt"></textarea></div>
+    <div class="row"><button class="btn" id="did" type="button">✓ הראיתי את עצמי</button></div>
+  </section>
+
+  <section class="step done hide" id="s4">
+    <p class="big">הראית את עצמך.</p>
+    <p>כל עוד הכול נשאר בראש שלי, שם הכי חשוך.</p>
+    <span class="go">אז יאללה, זוזי!</span>
+  </section>
+
+  <button class="reset" id="reset" type="button">להתחיל מחדש</button>
+  <p class="sig">8 נרות, 8 תזוזות · סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY="night2-v1";
+const fresh=()=>({f:{},did:false});
+let st=fresh();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const Q=k=>document.querySelector(`[data-k="${k}"]`);
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+function updWa(){$("wa").href="https://wa.me/?text="+encodeURIComponent(Q("ask").value)}
+function all(){document.querySelectorAll("[data-k]").forEach(t=>t.value=st.f[t.dataset.k]||"");$("s4").classList.toggle("hide",!st.did);updWa();save()}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;if(k==="ask")updWa();save()});
+$("exbtn").onclick=()=>{const h=$("story").classList.toggle("hide");$("exbtn").textContent=h?"דוגמה מהחיים ↓":"להסתיר את הדוגמה ↑"};
+$("wa").addEventListener("click",e=>{if(!Q("ask").value.trim()){e.preventDefault();toast("קודם כתבי את הבקשה")}});
+$("did").onclick=()=>{st.did=true;all();toast("איזה יופי 💛");$("s4").scrollIntoView({behavior:"smooth",block:"center"})};
+$("reset").onclick=()=>{if(!confirm("למחוק הכול ולהתחיל מחדש?"))return;st=fresh();all();scrollTo({top:0,behavior:"smooth"})};
+all();
+</script>
+<script>/*kit-back*/(function(){try{var p=new URLSearchParams(location.search).get("kit");if(p!==null)sessionStorage.setItem("kit-from",p);p=sessionStorage.getItem("kit-from");if(p===null)return;var a=document.createElement("a");a.href="../kit/night.html?n="+encodeURIComponent(p);a.textContent="→ חזרה לאתגר";a.style.cssText="position:fixed;top:10px;right:10px;z-index:50;background:#3A271C;color:#FAE08A;font-weight:900;font-size:14px;padding:6px 14px;border-radius:20px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2);font-family:inherit";document.body.appendChild(a)}catch(e){}})();</script>
+</body>
+</html>

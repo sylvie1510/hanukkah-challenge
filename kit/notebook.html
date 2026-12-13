@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המחברת שלי | 8 נרות, 8 תזוזות</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3A271C">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="polin.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+.back{display:inline-block;font-weight:900;font-size:15px;color:var(--ink);text-decoration:none;margin-bottom:12px}
+.pg{background:#fff;border:3px solid var(--bd);border-radius:18px;padding:16px 18px;margin-bottom:14px;break-inside:avoid}
+.pg h2{font-size:21px;font-weight:900;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.pg h2 i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--bright);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.q{margin-top:10px}
+.q b{display:block;font-size:14px;color:var(--soft)}
+.q p{font-size:17px;white-space:pre-line;line-height:1.5}
+.empty{color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{background:var(--blush);border-radius:20px;padding:2px 12px;font-size:15px;font-weight:900}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:12px 0}
+@media print{
+  .noprint,.back,.bar,.toast{display:none!important}
+  body{background:#fff}
+  .pg{border-width:2px}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back noprint" href="./">→ כל הנרות</a>
+  <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <h1><span class="hl">המחברת שלי</span></h1>
+  <p class="sub">כל מה שכתבתי ב־8 נרות, 8 תזוזות</p>
+  <p class="soft noprint" style="margin:10px 0 16px">הכול נשמר רק בטלפון שלך. אף אחד אחר לא רואה. כדי לשמור לתמיד: "שמירה כ־PDF".</p>
+  <div id="out"></div>
+  <div class="bar noprint"><button class="btn" id="pdf" type="button" style="width:100%">שמירה כ־PDF / הדפסה</button></div>
+  <p class="sig">סילבי פרידמן · <span dir="ltr">@sylvie_selfishlove</span></p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="kit.js"></script>
+<script>
+const S=KIT.state();if(!S.ok)location.replace("./");
+const G=k=>KIT.get(k)||{};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const t=v=>(v||"").toString().trim();
+const q=(label,v)=>t(v)?`<div class="q"><b>${label}</b><p>${esc(t(v))}</p></div>`:"";
+const chips=(label,arr)=>arr&&arr.length?`<div class="q"><b>${label}</b><div class="chips">${arr.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`:"";
+const list=(label,arr)=>{arr=(arr||[]).map(t).filter(Boolean);return arr.length?`<div class="q"><b>${label}</b><p>${arr.map(x=>"• "+esc(x)).join("<br>")}</p></div>`:""};
+const PAGES=[
+ ["✦","לפני הנר הראשון: הלוואי ש...",()=>{const s=G("halevai-v1");const hv=(s.hv||[]).map(t);
+   let h=hv.map((x,i)=>x?`<div class="q"><b>הלוואי ש...</b><p>${esc(x)}</p>${t((s.to||[])[i])?`<b>אני אעשה את הכי טוב שלי כדי</b><p>${esc(t(s.to[i]))}</p>`:""}${t((s.act||[])[i])?`<b>פעולה אחת</b><p>${esc(t(s.act[i]))}</p>`:""}</div>`:"").join("");
+   if(s.pick!==null&&s.pick!==undefined&&t((s.act||[])[s.pick]))h+=q("הפעולה שבחרתי לשבוע הזה",s.act[s.pick]);return h}],
+ [1,"תפילת הגשטלט",()=>{const f=G("night1-v1").f||{};return q("מה הוא חייב לי?",f.owe)+q("מה ביקשתי",f.ask)}],
+ [2,"אנחנו לא יודעים הכול",()=>{const f=G("night2-v1").f||{};return q("מה אני רוצה?",f.want)+q("מה אני אומרת לעצמי",f.bang)+q("הבקשה שלי",f.ask)+q("מה חשבתי שהוא יגיד?",f.thought)+q("מה הוא אמר בפועל?",f.said)+q("איך הרגשתי",f.felt)}],
+ [3,"מה אני אוהבת בו",()=>{const s=G("night3-v2");const m=s.moments||{};return chips("התכונות שבחרתי",s.sel)+(s.sel||[]).map(w=>q(w,m[w])).join("")+q("מה אמרתי לו",s.msg)}],
+ [4,"פשוט תודה",()=>{const c=G("night4-v4").cats||{};const L={me:"בשבילי",home:"בשביל הבית",kids:"בשביל הילדים"};return Object.keys(L).map(k=>list("מחוות "+L[k],(c[k]||[]).map(x=>x&&x.t))).join("")+q("ההודעה שלי",G("night4-v4").msg)}],
+ [5,"הזמנות לחיבור",()=>{const s=G("night5-v1");const lg=(s.log||[]).filter(x=>x.r===true||x.r===false);const yes=lg.filter(x=>x.r===true).length;
+   return (lg.length?`<div class="q"><b>הזמנות ששמתי לב אליהן (נעניתי ל־${yes} מתוך ${lg.length})</b><p>${lg.map(x=>(x.r?"✓ ":"○ ")+esc(x.t)).join("<br>")}</p></div>`:"")+q("ההזמנה שתכננתי",s.plan)+q("ההודעה שלי",s.msg)}],
+ [6,"לבקש מה כן",()=>{const s=G("night6-v1");return q("התלונה",s.complaint)+q("מה אני באמת צריכה",s.need)+q("הבקשה שלי",s.msg)}],
+ [7,"הסיפור שאני מספרת",()=>{const f=G("night7c-v1").f||{},d=G("night7-v2").f||{};
+   let h=q("מה קרה",f.ev)+q("הפרשנות שלי",f.a1)+q("מה הרגשתי",f.a2)+q("איך הגבתי",f.a3)+q("פרשנות נדיבה",f.b1)+q("רגש",f.b2)+q("תגובה",f.b3)+q("מה אעשה אחרת",f.next);
+   if(t(d.ev)||t(d.a1)||t(d.b1))h+=`<div class="q"><b>הדלתות המסתובבות</b></div>`+q("מה קרה",d.ev)+q("דלת 1: הפרשנות",d.a1)+q("דלת 1: ואז מה קורה?",d.a4)+q("דלת 2: הפרשנות הנדיבה",d.b1)+q("דלת 2: ואז מה קורה?",d.b4)+q("מה אעשה אחרת",d.next);return h}],
+ [8,"ויהי אור",()=>{const f=G("night8-v2").f||{};return q("המשאלה שלי",f.wish)+q("פעם ביום",f.small)+q("פעם בשבוע",f.big)}],
+ ["★","הסיכום שלי",()=>{const s=G("summary-v1"),f=s.f||{};const N=KIT.nights;return q("מה עשיתי השבוע אחרת?",f.diff)+(s.night!==null&&s.night!==undefined?q("הנר שהכי התחברתי אליו",`נר ${s.night+1}, ${N[s.night+1].title}`):"")+q("למה",f.why)+q("מה השתנה?",f.changed)+q("הצלחות קטנות",f.win)}]
+];
+document.getElementById("out").innerHTML=PAGES.map(([n,title,fn])=>{let b="";try{b=fn()}catch(e){}
+  return `<section class="pg"><h2><i>${n}</i>${title}</h2>${b||'<p class="empty">עוד לא כתבתי כאן.</p>'}</section>`}).join("");
+document.getElementById("pdf").onclick=()=>window.print();
+</script>
+</body>
+</html>
