@@ -120,13 +120,13 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
 .note .sign{text-align:left;font-size:13px;color:var(--soft);margin-top:10px}
 @keyframes fold{0%{transform:none}30%{transform:perspective(700px) rotateX(70deg) scaleY(.6)}55%{transform:perspective(700px) rotateX(80deg) scale(.45,.3)}100%{transform:translateY(240px) scale(.12) rotate(-8deg);opacity:0}}
 .note.folding{animation:fold 1.7s cubic-bezier(.6,.05,.4,1) forwards}
-.menorah{display:none;text-align:center;padding-top:6px}
-.menorah.show{display:block;animation:fadein .8s ease}
+.glowc{display:none;text-align:center;padding-top:6px}
+.glowc.show{display:block;animation:fadein .8s ease}
 @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.menorah svg{width:100%;max-width:360px;height:auto}
+.glowc svg{width:100%;max-width:360px;height:auto}
 .fl{animation:fl2 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes fl2{to{transform:scale(.88,1.1) rotate(4deg)}}
-.menorah p{font-size:16px;color:var(--soft);margin-top:6px}
+.glowc p{font-size:16px;color:var(--soft);margin-top:6px}
 .hide{display:none}
 </style>
 </head>
@@ -135,13 +135,13 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
   <div class="candles"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   <div class="top"><h1><span class="hl">המשימה</span></h1><div class="tag">נר 8</div></div>
   <p class="shift">נר שמיני. <span class="hl">ויהי אור.</span></p>
-  <p class="lead2">יש מנהג ששמעתי עליו: בלילה של הנר השמיני כותבים משאלה על פתק, ומשאירים אותו מתחת לחנוכייה אחרי שהנרות כבו. <b>הערב נכתוב פתק כזה.</b></p>
+  <p class="lead2">בערב האחרון כותבים משאלה על פתק, ומניחים אותו ליד האור. <b>הערב נכתוב פתק כזה.</b></p>
 
 
 
 
   <section class="step" id="s4">
-    <div class="sh"><div class="n">✦</div><div><h2>הפתק שלי</h2><p>מה אני מאחלת לנו בזוגיות שלנו? ומה אני מאחלת לעצמי להרגיש בתוכה? תבחרי משאלה אחת, ומתחתיה שני צעדים. ואז תקפלי את הפתק ותשאירי אותו מתחת לחנוכייה.</p></div></div>
+    <div class="sh"><div class="n">✦</div><div><h2>הפתק שלי</h2><p>מה אני מאחלת לנו בזוגיות שלנו? ומה אני מאחלת לעצמי להרגיש בתוכה? תבחרי משאלה אחת, ומתחתיה שני צעדים. ואז תקפלי את הפתק ותניחי אותו ליד הנר.</p></div></div>
     <div class="stage">
       <div class="note" id="note">
         <h3>המשאלה שלי</h3>
@@ -150,19 +150,22 @@ textarea:focus,input:focus{outline:3px solid var(--rose);outline-offset:1px}
         <p><b>פעם בשבוע</b><textarea class="nt" data-k="big" rows="1" placeholder="הצעד הגדול יותר כדי לתת לזה מקום בינינו"></textarea></p>
         <div class="sign">נר שמיני · ויהי אור</div>
       </div>
-      <div class="menorah" id="menorah">
-        <svg viewBox="0 0 360 230" aria-label="חנוכייה עם פתק">
-          <g id="cands"></g>
-          <rect x="28" y="118" width="304" height="9" rx="4" fill="#3A271C"/>
-          <line x1="180" y1="70" x2="180" y2="196" stroke="#3A271C" stroke-width="6"/>
-          <path d="M140 210 L220 210 L200 196 L160 196 Z" fill="#3A271C"/>
-          <g transform="translate(222 200) rotate(-9)"><rect x="0" y="0" width="58" height="24" rx="2" fill="#FFFDF8" stroke="#E2CCB2"/><line x1="29" y1="0" x2="29" y2="24" stroke="#EADBCB"/><rect x="18" y="-4" width="22" height="7" fill="#E2A7BF" opacity=".8"/></g>
+      <div class="glowc" id="glowc">
+        <svg viewBox="0 0 360 230" aria-label="נר דולק ופתק">
+          <defs><radialGradient id="halo"><stop offset="0" stop-color="#FAE08A" stop-opacity=".95"/><stop offset=".45" stop-color="#FAE08A" stop-opacity=".45"/><stop offset="1" stop-color="#FAE08A" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="180" cy="74" r="78" fill="url(#halo)"/>
+          <ellipse cx="180" cy="206" rx="74" ry="9" fill="#3A271C"/>
+          <rect x="150" y="100" width="60" height="104" rx="9" fill="#E2A7BF" stroke="#3A271C" stroke-width="2"/>
+          <path d="M150 116 Q165 124 172 114 L172 132 Q176 138 180 130" fill="none" stroke="#3A271C" stroke-width="1.5" opacity=".35"/>
+          <line x1="180" y1="100" x2="180" y2="90" stroke="#3A271C" stroke-width="2"/>
+          <ellipse class="fl" cx="180" cy="72" rx="13" ry="22" fill="#F5C24A"/><ellipse class="fl" cx="180" cy="78" rx="6" ry="12" fill="#fff3c0"/>
+          <g transform="translate(220 190) rotate(-9)"><rect x="0" y="0" width="58" height="24" rx="2" fill="#FFFDF8" stroke="#E2CCB2"/><line x1="29" y1="0" x2="29" y2="24" stroke="#EADBCB"/><rect x="18" y="-4" width="22" height="7" fill="#E2A7BF" opacity=".8"/></g>
         </svg>
-        <p>הפתק שלך מתחת לחנוכייה.</p>
+        <p>הפתק שלך ליד האור.</p>
       </div>
     </div>
     <div class="row" id="foldRow">
-      <button class="btn" id="fold" type="button">לקפל ולהניח מתחת לחנוכייה</button>
+      <button class="btn" id="fold" type="button">לקפל ולהניח ליד הנר</button>
       <button class="btn ghost" id="saveImg" type="button">שמירה כתמונה</button>
     </div>
     <div class="row hide" id="againRow"><button class="btn ghost" id="unfold" type="button">לפתוח את הפתק שוב</button><button class="btn ghost" id="saveImg2" type="button">שמירה כתמונה</button></div>
@@ -199,7 +202,7 @@ function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");
 const grow=t=>{t.style.height="auto";t.style.height=t.scrollHeight+"px"};
 function render(){
   $("note").classList.toggle("hide",st.folded);$("note").classList.remove("folding");
-  $("menorah").classList.toggle("show",st.folded);
+  $("glowc").classList.toggle("show",st.folded);
   $("foldRow").classList.toggle("hide",st.folded);$("againRow").classList.toggle("hide",!st.folded);
   $("s6").classList.toggle("hide",!st.folded);
   document.querySelectorAll(".nt").forEach(grow);
@@ -207,13 +210,9 @@ function render(){
 function all(){document.querySelectorAll("[data-k]").forEach(t=>t.value=st.f[t.dataset.k]||"");render();save()}
 document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;st.f[k]=e.target.value;grow(e.target);save()});
 $("fold").onclick=()=>{if(!(st.f.wish||"").trim()){toast("קודם כתבי את המשאלה");document.querySelector('[data-k="wish"]').focus();return}
-  $("note").classList.add("folding");setTimeout(()=>{st.folded=true;render();save();$("menorah").scrollIntoView({behavior:"smooth",block:"center"})},1650)};
+  $("note").classList.add("folding");setTimeout(()=>{st.folded=true;render();save();$("glowc").scrollIntoView({behavior:"smooth",block:"center"})},1650)};
 $("unfold").onclick=()=>{st.folded=false;render();save()};
 // candles in svg
-(function(){const g=$("cands");let h="";const C=[44,74,104,134,226,256,286,316], col=["#E3242B","#E2A7BF","#781114","#FAE08A","#E2A7BF","#E3242B","#FAE08A","#781114"];
-  C.forEach((x,i)=>{h+=`<rect x="${x-6}" y="82" width="12" height="38" rx="2" fill="${col[i]}" stroke="#3A271C" stroke-width="1.5"/><ellipse class="fl" style="animation-delay:${i*.17}s" cx="${x}" cy="72" rx="6" ry="10" fill="#F5C24A"/><ellipse cx="${x}" cy="75" rx="2.6" ry="5" fill="#fff3c0"/>`});
-  h+=`<rect x="173" y="40" width="14" height="32" rx="2" fill="#fff" stroke="#3A271C" stroke-width="1.5"/><ellipse class="fl" cx="180" cy="30" rx="7" ry="11" fill="#F5C24A"/><ellipse cx="180" cy="33" rx="3" ry="5.5" fill="#fff3c0"/>`;
-  g.innerHTML=h;})();
 // save note as image
 function wrap(ctx,text,maxW){const words=text.split(/\s+/);const lines=[];let cur="";words.forEach(w=>{const t=cur?cur+" "+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});if(cur)lines.push(cur);return lines}
 async function saveImg(){

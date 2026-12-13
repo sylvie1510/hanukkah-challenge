@@ -10,7 +10,7 @@ const KIT = {
     {n:5, title:"הזמנות לחיבור", sub:"לראות את ההזמנה ולהיענות", audio:"night5", img:[], task:"../night5/", store:"night5-v1"},
     {n:6, title:"לבקש מה כן", sub:"מתלונה לבקשה", audio:"night6", img:[], task:"../night6/", store:"night6-v1"},
     {n:7, title:"הסיפור שאני מספרת", sub:"מעובדה לפרשנות נדיבה", audio:"night7", img:[], task:"../night7b/", store:"night7c-v1", alt:{label:"גרסת הדלתות המסתובבות", href:"../night7/"}},
-    {n:8, title:"ויהי אור", sub:"הפתק מתחת לחנוכייה", audio:"night8", img:[], task:"../night8/", store:"night8-v2"},
+    {n:8, title:"ויהי אור", sub:"פתק של משאלה, ליד האור", audio:"night8", img:[], task:"../night8/", store:"night8-v2"},
     {n:9, title:"הסיכום שלי", sub:"זוזי, את לא עץ", audio:null, img:[], task:"../summary/", store:"summary-v1"}
   ],
   get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},
